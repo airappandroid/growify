@@ -22,6 +22,10 @@ body{background:radial-gradient(ellipse at 50% -15%,rgba(72,105,180,.2),transpar
 .updated-top{margin-left:auto;color:var(--muted);font-weight:500;letter-spacing:0;white-space:nowrap}
 .match-title{font-size:19px;font-weight:850;margin-top:14px;line-height:1.3;letter-spacing:-.3px}
 .match-note{font-size:12px;color:#aebbd2;margin-top:5px;line-height:1.5}
+.timer-box{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 13px;border-radius:13px;background:rgba(5,11,23,.48);border:1px solid rgba(251,191,36,.24)}
+.timer-box[hidden]{display:none}
+.timer-label{font-size:11px;font-weight:700;color:#c8d4ea}
+.timer-clock{font-size:16px;font-weight:900;color:var(--yellow);font-variant-numeric:tabular-nums;letter-spacing:.6px}
 .banner-note{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,177,132,.1);border:1px solid rgba(255,177,132,.25);color:var(--accent2);font-size:12px;font-weight:700}
 .teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
 .team-box{min-width:0;background:rgba(5,11,23,.42);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px}
@@ -69,20 +73,24 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
   <section class="match-card">
     <div class="status-row">
       <span class="dot" id="statusDot"></span>
-      <span id="statusStr">LIVE</span>
-      <span class="status-sub" id="gameState">· Rain Delay</span>
-      <span class="updated-top" id="updatedTop">17:01:09</span>
+      <span id="statusStr">UPCOMING</span>
+      <span class="status-sub" id="gameState">· 29th Nov, 1:45 PM IST</span>
+      <span class="updated-top" id="updatedTop">Syncing...</span>
     </div>
-    <div class="match-title" id="matchTitle">Australia vs England · 3rd Match</div>
-    <div class="match-note" id="matchNote">England tour of Australia · Match #7 · T20I</div>
-    <div class="banner-note" id="tossBanner">ENG need 56 runs in 84 balls · England elected to bowl</div>
+    <div class="match-title" id="matchTitle">Australia vs England · 4th T20I</div>
+    <div class="match-note" id="matchNote">T20I · Starts 29 Nov 2026, 1:45 PM IST</div>
+    <div class="timer-box" id="countdownBox">
+      <span class="timer-label">Starts in (1:45 PM IST)</span>
+      <span class="timer-clock" id="countdownClock">00:00:00</span>
+    </div>
+    <div class="banner-note" id="tossBanner">Match #96702 · Starts 29th Nov, 1:45 PM IST</div>
     <div class="teams" id="teamsGrid"></div>
   </section>
 
   <section class="panel">
     <div class="panel-head">
       <div class="panel-title">Batting</div>
-      <div class="panel-meta" id="batInnMeta">ENG Inning</div>
+      <div class="panel-meta" id="batInnMeta">—</div>
     </div>
     <div class="filters" id="inningTabs"></div>
     <div class="table-wrap">
@@ -98,7 +106,7 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
   <section class="panel">
     <div class="panel-head">
       <div class="panel-title">Bowling</div>
-      <div class="panel-meta" id="bowlInnMeta">ENG Inning</div>
+      <div class="panel-meta" id="bowlInnMeta">—</div>
     </div>
     <div class="table-wrap">
       <table class="score-table">
@@ -112,8 +120,8 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
 
   <section class="panel">
     <div class="panel-head">
-      <div class="panel-title" id="inningTitle">England Inning</div>
-      <div class="panel-meta" id="inningScore">53/3 (6 ov)</div>
+      <div class="panel-title" id="inningTitle">Innings Summary</div>
+      <div class="panel-meta" id="inningScore">—</div>
     </div>
     <div class="metrics" id="metricsGrid"></div>
     <div class="info-strip" id="extraInfo"></div>
@@ -122,7 +130,7 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
   <section class="panel">
     <div class="panel-head">
       <div class="panel-title">Venue &amp; Conditions</div>
-      <div class="panel-meta" id="startIstLabel">2026-11-27 13:45:00</div>
+      <div class="panel-meta" id="startIstLabel">2026-11-29 13:45:00</div>
     </div>
     <div class="metrics" id="conditionsGrid"></div>
   </section>
@@ -140,18 +148,36 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
     <div class="squad-grid" id="squadGrid"></div>
   </section>
 
-  <div class="footer" id="footerText">Feed: 2026-11-27 17:01:09 · Auto refresh every 2 minutes</div>
+  <div class="footer" id="footerText">Match ID: 96702 · Auto refresh every 2 minutes</div>
 </main>
 
 <script>
 (function(){
 'use strict';
 
-const MATCH_ID = '96701';
+const MATCH_ID = '96702';
 const API_URL = `https://bdcr2.aminurmarch.workers.dev/?id=${MATCH_ID}`;
+const START_ISO = '2026-11-29T13:45:00+05:30';
 const REFRESH_MS = 2 * 60 * 1000;
 
-const INITIAL_DATA = {"status":"ok","response":{"match_id":96701,"title":"Australia vs England","short_title":"AUS vs ENG","subtitle":"3rd Match","match_number":"7","format":3,"format_str":"T20I","status":3,"status_str":"Live","status_note":"ENG need 56 runs in 84 balls","game_state":11,"game_state_str":"Rain Delay","competition":{"cid":130004,"title":"England tour of Australia","abbr":"AUS vs ENG","type":"tour","category":"international","match_format":"mixed","season":"2026","status":"live"},"teama":{"team_id":5,"name":"Australia","short_name":"AUS","logo_url":"https://gcdnimages.entitysport.com/assets/uploads/2025/09/AUS.webp","scores_full":"108/10 (16.5 ov)","scores":"108/10","overs":"16.5"},"teamb":{"team_id":490,"name":"England","short_name":"ENG","logo_url":"https://gcdnimages.entitysport.com/assets/uploads/2025/09/ENG.webp","scores_full":"*53/3 (6 ov)","scores":"53/3","overs":"6"},"date_start_ist":"2026-11-27 13:45:00","venue":{"venue_id":"110","name":"The Gabba","location":"Brisbane","country":"Australia"},"live":"ENG need 56 runs in 84 balls","latest_inning_number":2,"weather":{"weather":"Clouds","weather_desc":"overcast clouds","temp":23.02,"humidity":84,"wind_speed":"5.01","clouds":100},"pitch":{"pitch_condition":"Green Pitch","batting_condition":"Average","pace_bowling_condition":"Pace & Bounce","spine_bowling_condition":"Sharp Turn"},"toss":{"text":"England elected to bowl","winner":490,"decision":2},"innings":[{"iid":217756,"number":1,"name":"Australia Inning","short_name":"AUS Inning","status":2,"batting_team_id":5,"fielding_team_id":490,"scores":"108/10","scores_full":"108/10 (16.5 ov)","batsmen":[{"name":"Mitchell Marsh","batting":"false","role_str":"(C)","runs":"11","balls_faced":"8","fours":"1","sixes":"1","how_out":"c J Overton b L Dawson","strike_rate":"137.50"},{"name":"Jake Fraser-McGurk","batting":"false","runs":"22","balls_faced":"11","fours":"1","sixes":"2","how_out":"c T Banton b J Overton","strike_rate":"200.00"},{"name":"Sam Harper","batting":"false","role_str":"(WK)","runs":"26","balls_faced":"14","fours":"1","sixes":"3","how_out":"c J Overton b L Dawson","strike_rate":"185.71"},{"name":"Nikhil Chaudhary","batting":"false","runs":"19","balls_faced":"22","fours":"2","sixes":"0","how_out":"c T Banton b J Overton","strike_rate":"86.36"},{"name":"Tim David","batting":"false","runs":"6","balls_faced":"7","fours":"1","sixes":"0","how_out":"c H T Crocombe b J Overton","strike_rate":"85.71"},{"name":"Joel Davies","batting":"false","runs":"3","balls_faced":"6","fours":"0","sixes":"0","how_out":"c S Curran b J Overton","strike_rate":"50.00"},{"name":"Mitchell Owen","batting":"false","runs":"17","balls_faced":"13","fours":"1","sixes":"1","how_out":"runout (J Cox / P Salt)","strike_rate":"130.77"},{"name":"Ben Dwarshuis","batting":"false","runs":"0","balls_faced":"4","fours":"0","sixes":"0","how_out":"c J Cox b J Overton","strike_rate":"0.00"},{"name":"Adam Zampa","batting":"false","runs":"3","balls_faced":"9","fours":"0","sixes":"0","how_out":"c J Cox b L Dawson","strike_rate":"33.33"},{"name":"Riley Meredith","batting":"true","position":"non striker","runs":"0","balls_faced":"3","fours":"0","sixes":"0","how_out":"Not out","strike_rate":"0.00"},{"name":"Billy Stanlake","batting":"true","position":"striker","runs":"0","balls_faced":"4","fours":"0","sixes":"0","how_out":"b S Curran","strike_rate":"0.00"}],"bowlers":[{"name":"James Coles","overs":"2","maidens":"0","runs_conceded":"23","wickets":"0","econ":"11.50"},{"name":"Liam Dawson","overs":"3","maidens":"1","runs_conceded":"16","wickets":"3","econ":"5.33"},{"name":"Henry Thomas Crocombe","overs":"2","maidens":"0","runs_conceded":"22","wickets":"0","econ":"11.00"},{"name":"Sam Curran","overs":"1.5","maidens":"0","runs_conceded":"17","wickets":"1","econ":"9.27"},{"name":"Jamie Overton","overs":"4","maidens":"1","runs_conceded":"12","wickets":"5","econ":"3.00"},{"name":"Adil Rashid","overs":"4","maidens":"0","runs_conceded":"17","wickets":"0","econ":"4.25"}],"last_wicket":{"name":"Billy Stanlake","runs":"0","balls":"4","how_out":"b S Curran","score_at_dismissal":108,"overs_at_dismissal":"16.5"},"extra_runs":{"byes":0,"legbyes":1,"wides":0,"noballs":0,"total":1},"equations":{"runs":108,"wickets":10,"overs":"16.5","runrate":"6.42"},"powerplay":{"p1":{"startover":"0.1","endover":"6"}},"did_not_bat":[]},{"iid":217757,"number":2,"name":"England Inning","short_name":"ENG Inning","status":3,"batting_team_id":490,"fielding_team_id":5,"scores":"53/3","scores_full":"53/3 (6 ov)","batsmen":[{"name":"Phil Salt","batting":"false","runs":"5","balls_faced":"7","fours":"0","sixes":"0","how_out":"c MJ Owen b RP Meredith","strike_rate":"71.43"},{"name":"Aneurin Donald","batting":"false","runs":"32","balls_faced":"13","fours":"5","sixes":"1","how_out":"c N Chaudhary b RP Meredith","strike_rate":"246.15"},{"name":"Harry Brook","batting":"false","role_str":"(C)","runs":"9","balls_faced":"8","fours":"0","sixes":"1","how_out":"c M Marsh b RP Meredith","strike_rate":"112.50"},{"name":"Tom Banton","batting":"true","position":"non striker","runs":"3","balls_faced":"4","fours":"0","sixes":"0","how_out":"Not out","strike_rate":"75.00"},{"name":"Jordan Cox","batting":"true","position":"striker","role_str":"(WK)","runs":"1","balls_faced":"4","fours":"0","sixes":"0","how_out":"Not out","strike_rate":"25.00"}],"bowlers":[{"name":"Riley Meredith","position":"last bowler","overs":"3","maidens":"0","runs_conceded":"22","wickets":"3","econ":"7.33"},{"name":"Billy Stanlake","position":"active bowler","overs":"3","maidens":"0","runs_conceded":"29","wickets":"0","econ":"9.67"}],"last_wicket":{"name":"Aneurin Donald","runs":"32","balls":"13","how_out":"c N Chaudhary b RP Meredith","score_at_dismissal":49,"overs_at_dismissal":"4.5"},"extra_runs":{"byes":1,"legbyes":1,"wides":1,"noballs":0,"total":3},"equations":{"runs":53,"wickets":3,"overs":"6","runrate":"8.83"},"current_partnership":{"runs":4,"balls":7,"overs":"1.1","batsmen":[{"name":"Jordan Cox","runs":1,"balls":4},{"name":"Tom Banton","runs":2,"balls":3}]},"powerplay":{"p1":{"startover":"0.1","endover":"6"}},"did_not_bat":[{"name":"James Coles"},{"name":"Sam Curran"},{"name":"Liam Dawson"},{"name":"Jamie Overton"},{"name":"Adil Rashid"},{"name":"Henry Thomas Crocombe"}],"target":"109"}],"players":[{"title":"Mitchell Marsh","role_str":"(C)","playing_role":"bat","country":"au","nationality":"Australia","batting_style":"Right Hand Bat","bowling_style":"Right Arm Medium"},{"title":"Sam Curran","playing_role":"all","country":"en","nationality":"England","batting_style":"Left hand Bat","bowling_style":"Left Arm Medium Fast"},{"title":"Aneurin Donald","playing_role":"wk","country":"en","nationality":"England","batting_style":"Right Hand Bat","bowling_style":"Right Arm Off Break"},{"title":"Adil Rashid","playing_role":"bowl","country":"en","nationality":"England","batting_style":"Right Hand Bat","bowling_style":"Right Arm Leg Spin"},{"title":"Liam Dawson","playing_role":"all","country":"en","nationality":"England","batting_style":"Left hand Bat","bowling_style":"Left Arm Orthodox"},{"title":"Adam Zampa","playing_role":"bowl","country":"au","nationality":"Australia","batting_style":"Right Hand Bat","bowling_style":"Right Arm Leg Spin"},{"title":"Jamie Overton","playing_role":"all","country":"en","nationality":"England","batting_style":"Right Hand Bat","bowling_style":"Right Arm Fast"},{"title":"Billy Stanlake","playing_role":"bowl","country":"au","nationality":"Australia","batting_style":"Left hand Bat","bowling_style":"Right Arm Fast"},{"title":"Ben Dwarshuis","playing_role":"bowl","country":"au","nationality":"Australia","batting_style":"Left hand Bat","bowling_style":"Left Arm Fast Medium"},{"title":"Sam Harper","role_str":"(WK)","playing_role":"wk","country":"au","nationality":"Australia","batting_style":"Right Hand Bat","bowling_style":""},{"title":"Phil Salt","playing_role":"wk","country":"en","nationality":"England","batting_style":"Right Hand Bat","bowling_style":"Right Arm Off Break"},{"title":"Luke Wood","playing_role":"bowl","country":"en","nationality":"England","batting_style":"Left hand Bat","bowling_style":"Left Arm Fast Medium"},{"title":"Tom Banton","playing_role":"bat","country":"en","nationality":"England","batting_style":"Right Hand Bat","bowling_style":"Right Arm Medium"},{"title":"Will Jacks","playing_role":"all","country":"en","nationality":"England","batting_style":"Right Hand Bat","bowling_style":"Right Arm Off Break"},{"title":"Henry Thornton","playing_role":"bowl","country":"au","nationality":"Australia","batting_style":"Right Hand Bat","bowling_style":"Right Arm Fast"},{"title":"Jake Fraser-McGurk","playing_role":"bat","country":"au","nationality":"Australia","batting_style":"Right Hand Bat","bowling_style":"Right Arm Leg Spin"},{"title":"Xavier Bartlett","playing_role":"bowl","country":"au","nationality":"Australia","batting_style":"Right Hand Bat","bowling_style":"Right Arm Fast Medium"},{"title":"Nikhil Chaudhary","playing_role":"all","country":"au","nationality":"Australia","batting_style":"Right Hand Bat","bowling_style":"Right Arm Off Break"},{"title":"Harry Brook","role_str":"(C)","playing_role":"bat","country":"en","nationality":"England","batting_style":"Right Hand Bat","bowling_style":"Right Arm Medium"},{"title":"Riley Meredith","playing_role":"bowl","country":"au","nationality":"Australia","batting_style":"Right Hand Bat","bowling_style":"Right Arm Fast"},{"title":"Spencer Johnson","playing_role":"bowl","country":"au","nationality":"Australia","batting_style":"Left hand Bat","bowling_style":"Left Arm Medium Fast"},{"title":"Tim David","playing_role":"bat","country":"au","nationality":"Australia","batting_style":"Right Hand Bat","bowling_style":"Right Arm Off Break"},{"title":"Jack Edwards","playing_role":"all","country":"au","nationality":"Australia","batting_style":"Right Hand Bat","bowling_style":"Right Arm Medium"},{"title":"Jordan Cox","role_str":"(WK)","playing_role":"wk","country":"en","nationality":"England","batting_style":"Right Hand Bat","bowling_style":"Right Arm Off Break"},{"title":"Henry Thomas Crocombe","playing_role":"bowl","country":"en","nationality":"England","batting_style":"Right Hand Bat","bowling_style":"Right Arm Medium Fast"},{"title":"James Coles","playing_role":"all","country":"en","nationality":"England","batting_style":"Right Hand Bat","bowling_style":"Left Arm Orthodox"},{"title":"Mitchell Owen","playing_role":"all","country":"au","nationality":"Australia","batting_style":"Right Hand Bat","bowling_style":"Right Arm Medium"},{"title":"Lachlan Shaw","playing_role":"bat","country":"au","nationality":"Australia","batting_style":"Right Hand Bat","bowling_style":"Right Arm Medium"},{"title":"Eddie Jack","playing_role":"bowl","country":"en","nationality":"England","batting_style":"Left hand Bat","bowling_style":"Right Arm Fast Medium"},{"title":"Mahli Beardman","playing_role":"bowl","country":"au","nationality":"Australia","batting_style":"Right Hand Bat","bowling_style":"Right Arm Medium Fast"},{"title":"Joel Davies","playing_role":"all","country":"au","nationality":"Australia","batting_style":"Left hand Bat","bowling_style":"Left Arm Orthodox"},{"title":"Thomas Rew","playing_role":"wk","country":"en","nationality":"England","batting_style":"Right Hand Bat","bowling_style":""}],"match_notes":[["1st inn:- Australia Inning","Score:- Reached 50 runs (4.6 overs)","Powerplay-1:- 64/2 (0.1 - 6)","Drinks:- Australia 86/4 in 9.6 overs (Nikhil Chaudhary 17 (15), Joel Davies 3 (5))","Score:- Reached 100 runs (14.4 overs)","Review:- England review in over 15.1 resulted in Umpire’s Call","Innings Break:- Australia 108/10 in 16.5 overs"],["2nd inn:- England Inning","Score:- Reached 50 runs (5.1 overs)","Powerplay-1:- 53/3 (0.1 - 6)"]]},"modified":"2026-11-27 16:53:34","datetime":"2026-11-27 17:01:09"};
+const INITIAL_DATA = {
+  status: 'ok',
+  response: {
+    match_id: 96702,
+    title: 'Australia vs England',
+    short_title: 'AUS vs ENG',
+    subtitle: '4th T20I',
+    format_str: 'T20I',
+    status_str: 'Upcoming',
+    status_note: 'Starts 29th Nov, 1:45 PM IST',
+    game_state_str: '29th Nov, 1:45 PM IST',
+    date_start_ist: '2026-11-29 13:45:00',
+    teama: { team_id: 5, name: 'Australia', short_name: 'AUS', scores_full: 'Yet to bat' },
+    teamb: { team_id: 490, name: 'England', short_name: 'ENG', scores_full: 'Yet to bat' },
+    innings: [],
+    players: []
+  }
+};
 
 const ROLE_LABELS = {bat:'Batter',bowl:'Bowler',all:'All-rounder',wk:'Wicketkeeper'};
 const $ = id => document.getElementById(id);
@@ -159,13 +185,44 @@ const esc = v => String(v === null || v === undefined || v === '' ? '—' : v)
   .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
 let busy = false;
-let latestPayload = null;
+let latestPayload = INITIAL_DATA;
 let latestStamp = '';
 let selectedInnNum = null;
 let currentPlayers = [];
 let team1Keys = ['au','australia','aus'];
 let team2Keys = ['gb','en','england','eng'];
 let activeTeamFilter = 'all';
+let countdownFinished = false;
+
+function formatCountdown(ms){
+  const totalSec = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  return [h, m, s].map(n => String(n).padStart(2, '0')).join(':');
+}
+
+function getCountdownRemainingMs(){
+  const target = new Date(START_ISO).getTime();
+  return Number.isFinite(target) ? target - Date.now() : 0;
+}
+
+function syncCountdown(){
+  const diff = getCountdownRemainingMs();
+  if(diff > 0){
+    countdownFinished = false;
+    $('countdownBox').hidden = false;
+    $('countdownClock').textContent = formatCountdown(diff);
+    $('updatedTop').textContent = formatCountdown(diff);
+  }else{
+    $('countdownBox').hidden = true;
+    if(!countdownFinished){
+      countdownFinished = true;
+      if(latestPayload) renderData(latestPayload, latestStamp);
+      fetchMatch();
+    }
+  }
+}
 
 function isBatterAtCrease(b){
   const batFlag = String(b.batting || '').toLowerCase();
@@ -190,7 +247,7 @@ function renderSquad(){
 
   $('squadCount').textContent = `${filtered.length} players`;
   if(!filtered.length){
-    $('squadGrid').innerHTML = '<div class="empty-box" style="grid-column:1/-1">No squad players</div>';
+    $('squadGrid').innerHTML = '<div class="empty-box" style="grid-column:1/-1">No squad players available yet</div>';
     return;
   }
   $('squadGrid').innerHTML = filtered.map(p => {
@@ -262,28 +319,32 @@ function renderData(payload, stamp){
     || {};
   const eq = activeInn.equations || {};
 
-  const statusStr = String(r.status_str || 'Live');
-  const gameStateStr = String(r.game_state_str || '');
-  const isDelay = /delay|rain|interrupted/i.test(gameStateStr + ' ' + statusStr);
+  const beforeStart = getCountdownRemainingMs() > 0;
+  const statusStr = beforeStart ? 'UPCOMING' : String(r.status_str || 'Live');
+  const gameStateStr = beforeStart ? '29th Nov, 1:45 PM IST' : String(r.game_state_str || '');
+  const isLive = !beforeStart && /^live$/i.test(statusStr);
+  const isDelay = !beforeStart && /delay|rain|interrupted/i.test(gameStateStr + ' ' + statusStr);
   $('statusStr').textContent = statusStr.toUpperCase();
   $('gameState').textContent = gameStateStr ? `· ${gameStateStr}` : '';
-  $('statusDot').style.background = isDelay ? 'var(--yellow)' : 'var(--green)';
-  $('statusStr').style.color = isDelay ? 'var(--yellow)' : 'var(--green)';
+  $('statusDot').style.background = isLive && !isDelay ? 'var(--green)' : 'var(--yellow)';
+  $('statusStr').style.color = isLive && !isDelay ? 'var(--green)' : 'var(--yellow)';
 
   const baseTitle = r.title || `${ta.name} vs ${tb.name}`;
   $('matchTitle').textContent = r.subtitle ? `${baseTitle} · ${r.subtitle}` : baseTitle;
-  $('matchNote').textContent = [comp.title, r.match_number ? `Match #${r.match_number}` : '', r.format_str].filter(Boolean).join(' · ');
+  $('matchNote').textContent = [comp.title, r.match_number ? `Match #${r.match_number}` : '', r.format_str].filter(Boolean).join(' · ') || 'T20I · 29th Nov, 1:45 PM IST';
 
-  const notes = [r.status_note, toss.text, r.live].filter(Boolean)
-    .filter((item, idx, arr) => arr.findIndex(x => String(x).toLowerCase() === String(item).toLowerCase()) === idx);
-  $('tossBanner').textContent = notes.join(' · ') || '—';
+  const notes = beforeStart
+    ? [r.status_note || 'Starts 29th Nov, 1:45 PM IST', toss.text].filter(Boolean)
+    : [r.status_note, toss.text, r.live].filter(Boolean);
+  const dedupedNotes = notes.filter((item, idx, arr) => arr.findIndex(x => String(x).toLowerCase() === String(item).toLowerCase()) === idx);
+  $('tossBanner').textContent = dedupedNotes.join(' · ') || 'Waiting for live scorecard feed';
 
   const liveInnObj = innings.find(i => Number(i.number) === liveInnNum) || activeInn;
-  const batTeamId = Number(liveInnObj.batting_team_id || (toss.decision === 1 ? toss.winner : 0) || 0);
+  const batTeamId = beforeStart ? 0 : Number((liveInnObj && liveInnObj.batting_team_id) || (toss.decision === 1 ? toss.winner : 0) || 0);
   $('teamsGrid').innerHTML = [ta, tb].map(t => {
     const isBatting = batTeamId && Number(t.team_id) === batTeamId;
-    const roleTag = isBatting ? 'BATTING' : (t.short_name || 'FIELDING');
-    const cleanScore = String(t.scores_full || '').replace(/^\*\s*/, '').trim() || 'Yet to bat';
+    const roleTag = isBatting ? 'BATTING' : (t.short_name || 'TEAM');
+    const cleanScore = beforeStart ? 'Yet to bat' : (String(t.scores_full || '').replace(/^\*\s*/, '').trim() || 'Yet to bat');
     return `
       <div class="team-box">
         <div class="team-head">
@@ -316,7 +377,7 @@ function renderData(payload, stamp){
         <td>${esc(b.sixes)}</td>
         <td>${esc(b.strike_rate)}</td>
       </tr>`;
-  }).join('') : `<tr><td colspan="6" style="text-align:center;color:var(--muted)">No batters listed</td></tr>`;
+  }).join('') : `<tr><td colspan="6" style="text-align:center;color:var(--muted)">No batting data yet</td></tr>`;
 
   const bowlers = Array.isArray(activeInn.bowlers) ? activeInn.bowlers : [];
   $('bowlBody').innerHTML = bowlers.length ? bowlers.map(bw => `
@@ -328,13 +389,13 @@ function renderData(payload, stamp){
       <td><strong>${esc(bw.wickets)}</strong></td>
       <td>${esc(bw.econ)}</td>
     </tr>
-  `).join('') : `<tr><td colspan="6" style="text-align:center;color:var(--muted)">No bowlers listed</td></tr>`;
+  `).join('') : `<tr><td colspan="6" style="text-align:center;color:var(--muted)">No bowling data yet</td></tr>`;
 
   const runs = eq.runs ?? activeInn.scores ?? '—';
   const overs = eq.overs ?? activeInn.overs ?? '—';
   const rr = eq.runrate ?? '—';
-  $('inningTitle').textContent = activeInn.name || 'Inning';
-  $('inningScore').textContent = activeInn.scores_full || `${runs} (${overs} ov)`;
+  $('inningTitle').textContent = activeInn.name || 'Innings Summary';
+  $('inningScore').textContent = activeInn.scores_full || (innings.length ? `${runs} (${overs} ov)` : '—');
 
   const pship = activeInn.current_partnership;
   const pshipBatters = Array.isArray(pship && pship.batsmen) ? pship.batsmen.map(b => `${b.name} ${b.runs} (${b.balls})`).join(' & ') : '';
@@ -346,7 +407,7 @@ function renderData(payload, stamp){
   const extrasText = `Total ${ex.total ?? 0} (b ${ex.byes ?? 0}, lb ${ex.legbyes ?? 0}, w ${ex.wides ?? 0}, nb ${ex.noballs ?? 0})`;
 
   $('metricsGrid').innerHTML = `
-    <div class="metric"><div class="metric-label">Score &amp; Overs</div><div class="metric-val">${esc(activeInn.scores_full || `${runs} (${overs} ov)`)}</div></div>
+    <div class="metric"><div class="metric-label">Score &amp; Overs</div><div class="metric-val">${esc(activeInn.scores_full || (innings.length ? `${runs} (${overs} ov)` : '—'))}</div></div>
     <div class="metric"><div class="metric-label">Run Rate</div><div class="metric-val">${esc(rr)}</div></div>
     <div class="metric"><div class="metric-label">Partnership</div><div class="metric-val">${esc(pshipText)}</div></div>
     <div class="metric"><div class="metric-label">Powerplay / Extras</div><div class="metric-val">${esc(ppText)} · ${esc(extrasText)}</div></div>
@@ -363,9 +424,9 @@ function renderData(payload, stamp){
   if(lwText) infoLines.push(`<div><strong>Last Wicket:</strong> ${esc(lwText)}</div>`);
   if(mNotes.length) infoLines.push(`<div><strong>Match Notes:</strong> <span class="chips">${mNotes.map(n => `<span class="chip">${esc(n)}</span>`).join('')}</span></div>`);
   if(dnb.length) infoLines.push(`<div><strong>Yet to Bat:</strong> ${esc(dnb.join(', '))}</div>`);
-  $('extraInfo').innerHTML = infoLines.join('<div style="height:8px"></div>') || '<div><strong>Status:</strong> Live feed active</div>';
+  $('extraInfo').innerHTML = infoLines.join('<div style="height:8px"></div>') || '<div><strong>Status:</strong> Countdown active until 1:45 PM IST</div>';
 
-  $('startIstLabel').textContent = r.date_start_ist || '—';
+  $('startIstLabel').textContent = r.date_start_ist || '2026-11-29 13:45:00';
   const venueStr = [venue.name, venue.location, venue.country].filter(Boolean).join(', ') || '—';
   const weatherStr = weather.weather_desc
     ? `${weather.weather_desc}${weather.temp !== undefined ? ` (${weather.temp}°C)` : ''} · Hum ${weather.humidity ?? '—'}%`
@@ -384,9 +445,11 @@ function renderData(payload, stamp){
   renderSquad();
 
   const fStamp = stamp || payload.datetime || payload.modified || '';
-  const timePart = fStamp.split(' ')[1] || new Date().toLocaleTimeString('en-IN', {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+  const timePart = beforeStart
+    ? formatCountdown(getCountdownRemainingMs())
+    : (fStamp.split(' ')[1] || new Date().toLocaleTimeString('en-IN', {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}));
   $('updatedTop').textContent = timePart;
-  $('footerText').textContent = `${fStamp ? `Feed: ${fStamp} · ` : ''}Auto refresh every 2 minutes`;
+  $('footerText').textContent = `${fStamp ? `Feed: ${fStamp} · ` : ''}Match ID: ${MATCH_ID} · Auto refresh every 2 minutes`;
 }
 
 document.querySelectorAll('#squadFilters .filter-btn').forEach(btn => {
@@ -399,7 +462,7 @@ document.querySelectorAll('#squadFilters .filter-btn').forEach(btn => {
 });
 
 async function fetchMatch(){
-  if(busy || document.hidden) return;
+  if(busy || document.hidden || getCountdownRemainingMs() > 0) return;
   busy = true;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 9000);
@@ -410,7 +473,9 @@ async function fetchMatch(){
     if(!json || !json.response) throw new Error('Invalid JSON');
     renderData(json, json.datetime || json.modified);
   }catch(_){
-    $('updatedTop').textContent = 'Cached · 2m';
+    if(getCountdownRemainingMs() <= 0){
+      $('updatedTop').textContent = 'Pending · 2m';
+    }
   }finally{
     clearTimeout(timer);
     busy = false;
@@ -418,10 +483,13 @@ async function fetchMatch(){
 }
 
 renderData(INITIAL_DATA, INITIAL_DATA.datetime);
+syncCountdown();
 fetchMatch();
+setInterval(syncCountdown, 1000);
 setInterval(fetchMatch, REFRESH_MS);
 document.addEventListener('visibilitychange', () => {
-  if(!document.hidden) fetchMatch();
+  syncCountdown();
+  if(!document.hidden && getCountdownRemainingMs() <= 0) fetchMatch();
 });
 })();
 </script>
