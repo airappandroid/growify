@@ -509,47 +509,47 @@ function getUKDateTime() {
     return { year, month, day, minutesNow: (hour * 60) + minute };
 }
 
-// BBC Radio 5 Sports Extra Schedule (Sat, 28 Nov 2026 | UK Time)
+// BBC Radio 5 Sports Extra Schedule (Sun, 29 Nov 2026 | UK Time)
 const EVENTS_CONFIG = [
     {
         sport: "CRICKET",
-        program: "Women's Big Bash League: Sydney Thunder v Sydney Sixers",
-        title: "Women's Big Bash League: Sydney Thunder v Sydney Sixers",
-        timeDisplay: "8:00 AM",
-        dateDisplay: "Sat, 28 Nov",
+        program: "Cricket Commentary: Australia v England – 4th T20",
+        title: "Cricket Commentary: Australia v England – 4th T20",
+        timeDisplay: "7:30 AM",
+        dateDisplay: "Sun, 29 Nov",
         year: 2026,
         month: 11,
-        day: 28,
-        startMin: 480,   // 8:00 AM UK time
+        day: 29,
+        startMin: 450,   // 7:30 AM UK time
         endMin: 690      // 11:30 AM UK time
     },
     {
         sport: "FOOTBALL",
-        program: "Premier League Football: Leeds United v Coventry City",
-        title: "Premier League Football: Leeds United v Coventry City",
-        timeDisplay: "2:55 PM",
-        dateDisplay: "Sat, 28 Nov",
+        program: "Premier League Football: Sunderland v Tottenham Hotspur",
+        title: "Premier League Football: Sunderland v Tottenham Hotspur",
+        timeDisplay: "2:00 PM",
+        dateDisplay: "Sun, 29 Nov",
         year: 2026,
         month: 11,
-        day: 28,
-        startMin: 895,   // 2:55 PM UK time
-        endMin: 1020     // 5:00 PM UK time
+        day: 29,
+        startMin: 840,   // 2:00 PM UK time
+        endMin: 960      // 4:00 PM UK time
     },
     {
-        sport: "FOOTBALL",
-        program: "Premier League Football: Ipswich Town v Aston Villa",
-        title: "Premier League Football: Ipswich Town v Aston Villa",
-        timeDisplay: "5:25 PM",
-        dateDisplay: "Sat, 28 Nov",
+        sport: "RUGBY UNION",
+        program: "Rugby Union: South Africa v France (Nations Championship Final, Twickenham)",
+        title: "Rugby Union: South Africa v France (Nations Championship Final, Twickenham)",
+        timeDisplay: "4:05 PM",
+        dateDisplay: "Sun, 29 Nov",
         year: 2026,
         month: 11,
-        day: 28,
-        startMin: 1045,  // 5:25 PM UK time
-        endMin: 1170     // 7:30 PM UK time
+        day: 29,
+        startMin: 965,   // 4:05 PM UK time
+        endMin: 1095     // 6:15 PM UK time
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a589baf5a2a46d5d3506fcf";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a6db66978dcf065703144fa";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
