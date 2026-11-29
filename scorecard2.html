@@ -333,10 +333,19 @@ function renderData(payload, stamp){
   $('matchTitle').textContent = r.subtitle ? `${baseTitle} · ${r.subtitle}` : baseTitle;
   $('matchNote').textContent = [comp.title, r.match_number ? `Match #${r.match_number}` : '', r.format_str].filter(Boolean).join(' · ') || 'T20I · 29th Nov, 1:45 PM IST';
 
-  const notes = beforeStart
-    ? [r.status_note || 'Starts 29th Nov, 1:45 PM IST', toss.text].filter(Boolean)
-    : [r.status_note, toss.text, r.live].filter(Boolean);
-  const dedupedNotes = notes.filter((item, idx, arr) => arr.findIndex(x => String(x).toLowerCase() === String(item).toLowerCase()) === idx);
+  const rawNotes = beforeStart
+    ? [r.status_note || 'Starts 29th Nov, 1:45 PM IST', toss.text]
+    : [r.status_note, toss.text, r.live];
+  const dedupedNotes = [];
+  for (const item of rawNotes) {
+    if (!item) continue;
+    const norm = String(item).trim().toLowerCase().replace(/\beng\b/g, 'england');
+    const alreadyExists = dedupedNotes.some(existing => {
+      const exNorm = String(existing).trim().toLowerCase().replace(/\beng\b/g, 'england');
+      return exNorm === norm || exNorm.includes(norm) || norm.includes(exNorm);
+    });
+    if (!alreadyExists) dedupedNotes.push(String(item).trim());
+  }
   $('tossBanner').textContent = dedupedNotes.join(' · ') || 'Waiting for live scorecard feed';
 
   const liveInnObj = innings.find(i => Number(i.number) === liveInnNum) || activeInn;
