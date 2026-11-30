@@ -3,460 +3,316 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1020">
-<title>Cricket Voice Commentary</title>
+<meta name="theme-color" content="#080d19">
+<title>New Zealand vs India — 2nd Test Live Scorecard</title>
 <style>
-
 :root{
- --bg:#080d18;--surface:#111b2d;--surface2:#17243a;--surface3:#202f49;
- --text:#f7f9ff;--muted:#9aabc5;--accent:#ff875c;--accent2:#ffb184;
- --green:#42df9a;--yellow:#f5c451;--line:rgba(205,220,255,.11);--blue:#8fb5ff;
+  --bg:#080d19;--card:#111a2b;--card2:#18243a;--text:#f5f7ff;
+  --muted:#91a0bb;--accent:#ff8757;--accent2:#ffb184;
+  --green:#4ade80;--yellow:#fbbf24;--line:rgba(255,255,255,.085);
 }
 *{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;color:var(--text);font:14px Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 15% -10%,rgba(73,112,190,.24),transparent 38%),radial-gradient(ellipse at 100% 35%,rgba(255,117,77,.09),transparent 34%),var(--bg);min-height:100vh;-webkit-tap-highlight-color:transparent}
-button{font:inherit;cursor:pointer}
-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.topbar{padding:13px 12px 14px;background:rgba(8,13,24,.91);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(16px)}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:8px;width:min(100%,650px);margin:auto}
-.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
-.brand-icon{width:34px;height:34px;flex-shrink:0;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#ffad82,#f56e48);box-shadow:0 6px 18px rgba(255,125,83,.26)}
-.logo{width:46px;height:46px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#ffad82,#f56e48);font-size:24px;box-shadow:0 8px 25px rgba(255,125,83,.23)}
-.name{font-size:clamp(16px,4.5vw,20px);font-weight:900;letter-spacing:-.5px;line-height:1.18;white-space:normal;word-break:break-word}
-.actions{display:flex;gap:6px;flex-shrink:0}
-.icon-btn{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:#17243a;border:1px solid var(--line);color:#eaf0ff}
-.match-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px auto 0;width:min(100%,650px)}
-.match-switch button{min-height:42px;padding:9px 8px;border:1px solid var(--line);border-radius:13px;background:#17243a;color:#c5d2e8;font-size:11px;font-weight:850;line-height:1.25}
-.match-switch button.active{background:linear-gradient(105deg,#ffad82,#ff7954);border-color:transparent;color:#1b1c25;box-shadow:0 7px 18px rgba(255,126,83,.16)}
-.container{width:min(100%,650px);margin:auto;padding:22px 15px 30px}
-.eyebrow{font-size:10px;letter-spacing:1.7px;color:var(--accent2);font-weight:900;text-transform:uppercase;margin:4px 0 8px}
-.page-title{font-size:23px;font-weight:900;letter-spacing:-.8px;margin:0 0 5px}
-.page-subtitle{font-size:12px;color:var(--muted);margin:0 0 18px}
-.card{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:linear-gradient(145deg,rgba(25,39,62,.97),rgba(14,23,39,.98));box-shadow:0 20px 55px rgba(0,0,0,.28)}
-.match-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:15px 17px;border-bottom:1px solid var(--line);background:linear-gradient(100deg,rgba(255,135,92,.12),rgba(122,157,230,.06))}
-.match-head-left{display:flex;flex-direction:column;min-width:0}
-.live{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:11px;font-weight:900;letter-spacing:1.1px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--accent2);box-shadow:0 0 12px currentColor}
-.live-text{color:var(--accent2)}
-.status{font-size:10px;font-weight:800;letter-spacing:1px;color:#c3d0e5}
-.status[hidden]{display:none}
-.inline-audio-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:12px;background:linear-gradient(105deg,#ffad82,#ff7954);border:0;color:#1b1c25;font-size:12px;font-weight:900;line-height:1;box-shadow:0 5px 16px rgba(255,126,83,.24)}
-.inline-audio-btn[hidden]{display:none}
-.note{font-size:11px;color:var(--muted);margin-top:7px}
-.timer-bar{display:flex;align-items:center;justify-content:center;padding:10px 17px;background:rgba(255,255,255,.025);border-bottom:1px solid var(--line);font-size:12px}
-.timer-bar[hidden]{display:none}
-.timer-pill{font-weight:900;color:var(--accent2);font-variant-numeric:tabular-nums;letter-spacing:.4px}
-.scorecard-btn{width:calc(100% - 34px);margin:0 17px 17px;padding:14px;border-radius:14px;background:linear-gradient(100deg,rgba(255,135,92,.18),rgba(255,135,92,.07));border:1px solid rgba(255,155,117,.4);color:#ffad8a;font-size:13px;font-weight:900}
-.innings{padding:18px}
-.teamline{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.team{font-size:17px;font-weight:900}
-.score{font-size:31px;font-weight:950;letter-spacing:-1px;font-variant-numeric:tabular-nums}
-.small{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0 13px;padding-top:15px;border-top:1px solid var(--line)}
-.stat{min-width:0;padding:12px 9px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.055)}
-.stat-label{font-size:10px;color:var(--muted)}
-.stat-value{font-size:16px;font-weight:900;margin-top:7px;overflow-wrap:anywhere}
-.center{text-align:center;padding:25px 13px;color:var(--muted);line-height:1.6}
-.footer{text-align:center;color:#7f90aa;font-size:11px;padding:20px 5px}
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:100;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}
-.modal-backdrop.show{display:flex}
-.modal{width:100%;max-width:360px;max-height:80vh;overflow:auto;background:#17243a;border:1px solid #3b4d6b;border-radius:20px;padding:20px;box-shadow:0 18px 50px #0009}
-.modal-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.modal h2{font-size:18px;margin:0}
-.close-btn{background:#30415d;border:0;color:white;border-radius:10px;padding:7px 12px;font-size:18px}
-.modal p{color:#d3dbea;font-size:13px;line-height:1.7;margin:15px 0 0}
-@media(max-width:360px){.container{padding:17px 11px 24px}.topbar{padding-left:10px;padding-right:10px}.brand{gap:7px}.brand-icon{width:30px;height:30px;border-radius:9px}.brand-icon svg{width:18px;height:18px}.name{font-size:15.5px;letter-spacing:-.4px}.actions{gap:5px}.icon-btn{width:33px;height:33px}.stats{gap:5px}.stat{padding:10px 6px}}
-
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+.container{width:100%;max-width:680px;margin:0 auto;padding:16px 13px 32px}
+.match-card{background:#131f35;border:1px solid rgba(155,180,255,.15);border-radius:22px;padding:18px;margin-bottom:14px}
+.status-row{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:1px;color:var(--green)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0}
+.status-sub{color:#c8d4ea;font-weight:700;letter-spacing:.4px}
+.updated-top{margin-left:auto;color:var(--muted);font-weight:500;letter-spacing:0;white-space:nowrap}
+.match-title{font-size:19px;font-weight:850;margin-top:14px;line-height:1.3;letter-spacing:-.3px}
+.match-note{font-size:12px;color:#aebbd2;margin-top:5px;line-height:1.5}
+.banner-note{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,177,132,.1);border:1px solid rgba(255,177,132,.25);color:var(--accent2);font-size:12px;font-weight:700}
+.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.team-box{min-width:0;background:#091120;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px}
+.team-head{display:flex;align-items:center;gap:8px}
+.team-logo{width:30px;height:30px;object-fit:contain;flex-shrink:0;border-radius:8px;background:rgba(255,255,255,.05);padding:2px}
+.team-name{font-size:13px;font-weight:800;overflow-wrap:anywhere}
+.team-role{font-size:10px;color:var(--accent2);font-weight:700;margin-top:2px}
+.team-score{font-size:19px;font-weight:900;margin-top:9px;font-variant-numeric:tabular-nums;color:var(--text)}
+.inn-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.inn-tab{flex:1 1 160px;border:1px solid var(--line);background:var(--card);color:#c5d2e8;border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer}
+.inn-tab.active{background:#ff8d63;border-color:transparent;color:#1b1c25}
+.inn-tab-title{font-size:12px;font-weight:800;line-height:1.25}
+.inn-tab-sub{font-size:11px;font-weight:700;opacity:.85;margin-top:2px;font-variant-numeric:tabular-nums}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;overflow:hidden;margin-bottom:14px;contain:layout style}
+.panel-head{padding:13px 14px;background:#18253c;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.panel-title{font-weight:800;font-size:14px}
+.panel-meta{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:12px}
+.score-table th{background:rgba(255,255,255,.025);color:var(--muted);font-size:10px;font-weight:700;text-align:right;padding:10px 6px;white-space:nowrap}
+.score-table td{padding:11px 6px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.score-table th:first-child,.score-table td:first-child{text-align:left;padding-left:14px}
+.score-table th:last-child,.score-table td:last-child{padding-right:14px}
+.player-name{font-weight:750;color:var(--text)}
+.player-sub{font-size:10px;color:var(--muted);margin-top:2px;font-weight:600}
+.player-sub.not-out{color:var(--green);font-weight:700}
+.footer{text-align:center;color:#7686a3;font-size:11px;padding:12px 6px 20px}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="topline">
-    <div class="brand">
-      <div class="brand-icon" aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none">
-          <circle cx="9.5" cy="12" r="7" stroke="#181b26" stroke-width="2"/>
-          <path d="M6.8 5.7c2.1 2.5 2.1 10.1 0 12.6" stroke="#181b26" stroke-width="1.6" stroke-linecap="round"/>
-          <path d="M12.2 5.7c-2.1 2.5-2.1 10.1 0 12.6" stroke="#181b26" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1.6 1.8"/>
-          <path d="M18.6 8.8a4.5 4.5 0 0 1 0 6.4" stroke="#181b26" stroke-width="2" stroke-linecap="round"/>
-          <path d="M21.2 6.2a8.2 8.2 0 0 1 0 11.6" stroke="#181b26" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <div class="name">Cricket Voice Commentary</div>
-    </div>
-    <div class="actions">
-      <button class="icon-btn" id="privacyBtn" type="button" aria-label="Privacy Policy" title="Privacy Policy">
-        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
-          <path d="m9 12 2 2 4-4"/>
-        </svg>
-      </button>
-      <button class="icon-btn" id="shareBtn" type="button" aria-label="Share App" title="Share App">
-        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="18" cy="5" r="3"/>
-          <circle cx="6" cy="12" r="3"/>
-          <circle cx="18" cy="19" r="3"/>
-          <path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/>
-        </svg>
-      </button>
-    </div>
-  </div>
-  <div class="match-switch" role="group" aria-label="Select match">
-    <button type="button" id="matchAUSENG" aria-pressed="false">🇦🇺 Australia vs England</button>
-    <button type="button" id="matchNZIND" class="active" aria-pressed="true">🇳🇿 New Zealand vs India</button>
-  </div>
-</header>
-
 <main class="container">
-  
-  <section class="card">
-    <div class="match-head">
-      <div class="match-head-left">
-        <div class="live"><span class="dot" id="liveDot"></span><span class="live-text" id="liveLabel">MATCH UPDATE</span><span class="status" id="status">Loading...</span></div>
-        <div class="note" id="matchNote">NEW ZEALAND vs INDIA · 2nd Test</div>
-      </div>
-      <button class="inline-audio-btn" id="audioBtn" type="button" aria-label="New Zealand vs India, 2nd Test Audio Commentary">🎙️ Audio</button>
+  <section class="match-card">
+    <div class="status-row">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusStr">LIVE</span>
+      <span class="status-sub" id="gameState">· Play Ongoing</span>
+      <span class="updated-top" id="updatedTop">Syncing...</span>
     </div>
-    <div class="timer-bar" id="timerBar" hidden>
-      <span class="timer-pill" id="matchTimer">00:00</span>
-    </div>
-    <div id="scoreContent" class="center">Loading live score...</div>
-    <button class="scorecard-btn" id="scorecardBtn" type="button">Full Scorecard →</button>
+    <div class="match-title" id="matchTitle">New Zealand vs India · 2nd Test</div>
+    <div class="match-note" id="matchNote">2nd Test · Test</div>
+    <div class="banner-note" id="tossBanner">New Zealand vs India · 2nd Test</div>
+    <div class="teams" id="teamsGrid"></div>
   </section>
-  
-  
-  <div class="footer" id="updated">Cricket Voice Commentary</div>
+
+  <div class="inn-tabs" id="inningsTabs"></div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="panel-title">Batting</div>
+      <div class="panel-meta" id="batPanelMeta">Scorecard</div>
+    </div>
+    <div class="table-wrap">
+      <table class="score-table">
+        <thead>
+          <tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>
+        </thead>
+        <tbody id="batBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="panel-title">Bowling</div>
+      <div class="panel-meta" id="bowlPanelMeta">Spell</div>
+    </div>
+    <div class="table-wrap">
+      <table class="score-table">
+        <thead>
+          <tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>Econ</th></tr>
+        </thead>
+        <tbody id="bowlBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="footer" id="footerText">Auto refresh every 2 minutes</div>
 </main>
-
-<div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" aria-hidden="true">
-  <div class="modal">
-    <div class="modal-top"><h2 id="privacyTitle">Privacy Policy</h2><button class="close-btn" id="closePrivacy" type="button" aria-label="Close">×</button></div>
-    <p>Cricket Voice Commentary displays cricket information from an external score service. The app does not require account registration. Match data is requested from a third-party score service, which may receive technical information such as your IP address. We do not directly request or store your personal details through this page.
-
-For privacy questions, contact the app developer: aminurmarch4@gmail.com</p>
-  </div>
-</div>
 
 <script>
 (function(){
 'use strict';
 
-const MATCHES={
-  auseng:{
-    url:'https://bdcr.aminurmarch.workers.dev/?id=96702',
-    id:'96702',
-    name:'Australia vs England, 4th T20I',
-    team1:{flag:'🇦🇺',name:'Australia',code:'AUS'},
-    team2:{flag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',name:'England',code:'ENG'},
-    fallback:'AUSTRALIA vs ENGLAND · 4th T20I · 29th Nov · 1:45 PM IST',
-    startLabel:'1:45 PM IST',
-    startIso:'2026-11-29T13:45:00+05:30'
-  },
-  nzind:{
-    url:'https://bdcr.aminurmarch.workers.dev/?id=98450',
-    id:'98450',
-    name:'New Zealand vs India, 2nd Test',
-    team1:{flag:'🇳🇿',name:'New Zealand',code:'NZ'},
-    team2:{flag:'🇮🇳',name:'India',code:'IND'},
-    fallback:'NEW ZEALAND vs INDIA · 2nd Test',
-    startLabel:'',
-    startIso:''
+const API_URL = 'https://bdcr2.aminurmarch.workers.dev/?id=98450';
+const REFRESH_MS = 120000;
+
+const FALLBACK_DATA = {
+  status: 'ok',
+  response: {
+    match_id: 98450,
+    title: 'New Zealand vs India',
+    short_title: 'NZ vs IND',
+    subtitle: '2nd Test',
+    match_number: '2',
+    format: 1,
+    format_str: 'Test',
+    status: 3,
+    status_str: 'Live',
+    status_note: 'New Zealand vs India · 2nd Test',
+    game_state: 3,
+    game_state_str: 'Play Ongoing',
+    competition: { title: '2nd Test', abbr: 'NZ vs IND' },
+    teama: { team_id: 1, name: 'New Zealand', short_name: 'NZ', logo_url: '', scores_full: '', scores: '' },
+    teamb: { team_id: 2, name: 'India', short_name: 'IND', logo_url: '', scores_full: '', scores: '' },
+    toss: {},
+    latest_inning_number: 1,
+    innings: []
   }
 };
-const REFRESH_MS=2 * 60 * 1000; // Auto-refresh score every 2 minutes
-let currentMatch=MATCHES.nzind;
-let latestData=null;
-let countdownReachedZero=false;
-const $=id=>document.getElementById(id);
-const text=v=>(v===null||v===undefined||v===''?'—':String(v));
-const esc=v=>text(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-const first=(...values)=>values.find(v=>v!==undefined&&v!==null&&v!=='');
-let busy=false,hasData=false,controller=null;
 
-function formatCountdown(ms){
-  const totalSec=Math.max(0,Math.floor(ms/1000));
-  const h=Math.floor(totalSec/3600);
-  const m=Math.floor((totalSec%3600)/60);
-  const s=totalSec%60;
-  if(h>0){
-    return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
-  }
-  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+const el = {};
+['statusDot','statusStr','gameState','updatedTop','matchTitle','matchNote','tossBanner','teamsGrid','inningsTabs','batPanelMeta','bowlPanelMeta','batBody','bowlBody','footerText']
+  .forEach(id => { el[id] = document.getElementById(id); });
+
+const esc = v => String(v == null || v === '' ? '—' : v)
+  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+let busy = false;
+let hasLiveData = false;
+let latestStamp = '';
+let selectedInningNumber = null;
+let lastKnownLatestInn = null;
+let currentResponse = null;
+let currentInnings = [];
+
+function normalizeNoteKey(str){
+  return String(str || '')
+    .toLowerCase()
+    .replace(/\b(india|ind)\b/g, 'teamind')
+    .replace(/\b(new zealand|nz)\b/g, 'teamnz')
+    .replace(/\b(australia|aus)\b/g, 'teamaus')
+    .replace(/\b(england|eng)\b/g, 'teameng')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
 }
 
-function isMatchBeforeStart(match=currentMatch){
-  if(!match || !match.startIso)return false;
-  const diff=new Date(match.startIso).getTime()-Date.now();
-  return diff>0;
-}
-
-function renderCountdownView(){
-  const diff=new Date(currentMatch.startIso).getTime()-Date.now();
-  const label=currentMatch.startLabel || 'Match Time';
-  $('timerBar').hidden=false;
-  $('matchTimer').textContent=formatCountdown(diff);
-  setStatusBadge('MATCH UPDATE', label, 'var(--yellow)');
-  $('matchNote').textContent=currentMatch.fallback;
-  $('scoreContent').className='center';
-  $('scoreContent').innerHTML=
-    '<div class="innings">'+
-      '<div class="teamline"><div><div class="team">'+esc(currentMatch.name)+'</div><div class="small">Starts at '+esc(label)+'</div></div><div class="score">'+esc(formatCountdown(diff))+'</div></div>'+
-    '</div>';
-}
-
-function syncMatchTimer(){
-  if(!currentMatch || !currentMatch.startIso){
-    $('timerBar').hidden=true;
-    return;
-  }
-  const diff=new Date(currentMatch.startIso).getTime()-Date.now();
-  if(diff>0){
-    countdownReachedZero=false;
-    renderCountdownView();
-  }else{
-    $('timerBar').hidden=true;
-    if(!countdownReachedZero){
-      countdownReachedZero=true;
-      if(latestData){
-        render(latestData);
-      }
-      update();
+function buildBannerText(items){
+  const kept = [];
+  const seenKeys = [];
+  for(const raw of items){
+    const part = String(raw || '').trim();
+    if(!part) continue;
+    const key = normalizeNoteKey(part);
+    if(!key) continue;
+    if(!seenKeys.some(prev => prev === key || prev.includes(key) || key.includes(prev))){
+      seenKeys.push(key);
+      kept.push(part);
     }
   }
+  return kept.join(' · ') || 'Live match update';
 }
 
-function syncMatchAudioButton(){
-  const btn=$('audioBtn');
-  btn.hidden=false;
-  btn.setAttribute('aria-label',currentMatch.name+' Audio Commentary');
-}
-
-function setStatusBadge(liveLabelText, statusText, dotColor){
-  $('liveLabel').textContent = liveLabelText;
-  $('liveDot').style.background = dotColor;
-  const cleanStatus = String(statusText || '').trim();
-  if(!cleanStatus || cleanStatus.toUpperCase() === liveLabelText.toUpperCase()){
-    $('status').textContent = '';
-    $('status').hidden = true;
-  }else{
-    $('status').textContent = cleanStatus;
-    $('status').hidden = false;
+function isPlayerNotOut(b){
+  const pos = String(b.position || '').toLowerCase();
+  const howOut = String(b.how_out || '').toLowerCase().trim();
+  if(pos === 'striker' || pos === 'non striker' || pos === 'non-striker' || String(b.batting || '').toLowerCase() === 'true') return true;
+  if(!howOut) return false;
+  if(/\b(c & b|c\b|b\b|lbw|run out|stumped|hit wicket|retired out|retired hurt)\b/i.test(howOut) && !/not\s*out/i.test(howOut)){
+    return false;
   }
+  return /not\s*out/i.test(howOut);
 }
 
-function selectMatch(key){
-  const next=MATCHES[key];
-  if(!next||next===currentMatch)return;
-  currentMatch=next;hasData=false;latestData=null;countdownReachedZero=false;
-  if(controller)controller.abort();
-  controller=null;busy=false;
-  $('matchAUSENG').classList.toggle('active',key==='auseng');
-  $('matchNZIND').classList.toggle('active',key==='nzind');
-  $('matchAUSENG').setAttribute('aria-pressed',String(key==='auseng'));
-  $('matchNZIND').setAttribute('aria-pressed',String(key==='nzind'));
-  syncMatchAudioButton();
-  if(isMatchBeforeStart(currentMatch)){
-    renderCountdownView();
-  }else{
-    $('timerBar').hidden=true;
-    setStatusBadge('MATCH UPDATE', 'Loading...', 'var(--accent2)');
-    $('matchNote').textContent=currentMatch.fallback;
-    $('scoreContent').className='center';$('scoreContent').textContent='Loading match score...';
-  }
-  $('scorecardBtn').textContent='Full Scorecard →';
-  update();
-}
-$('matchAUSENG').onclick=()=>selectMatch('auseng');
-$('matchNZIND').onclick=()=>selectMatch('nzind');
-
-$('scorecardBtn').onclick=()=>{location.href=currentMatch===MATCHES.auseng?'go:card1':'go:card';};
-$('audioBtn').onclick=()=>{location.href='go:commentary';};
-$('shareBtn').onclick=()=>{location.href='http://action_share';};
-
-function showPrivacy(show){
-  $('privacyModal').classList.toggle('show',show);
-  $('privacyModal').setAttribute('aria-hidden',String(!show));
-}
-$('privacyBtn').onclick=()=>showPrivacy(true);
-$('closePrivacy').onclick=()=>showPrivacy(false);
-$('privacyModal').onclick=e=>{if(e.target===$('privacyModal'))showPrivacy(false);};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')showPrivacy(false);});
-
-function render(data){
-  const m = data?.responseData?.result ||
-            data?.response?.responseData?.result ||
-            data?.response ||
-            data?.data ||
-            data?.result ||
-            data;
-
-  if(!m || typeof m !== 'object') throw new Error('Invalid match response');
-
-  const apiTime = data?.datetime || data?.modified;
-  $('updated').textContent = 'Last updated: '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})+(apiTime?' · Feed: '+esc(apiTime):'');
-
-  if(isMatchBeforeStart(currentMatch)){
-    renderCountdownView();
-    return;
+function renderSelectedInning(r, innings){
+  const latestNum = Number(r.latest_inning_number || (innings.length && innings[innings.length - 1].number) || 1);
+  if(lastKnownLatestInn !== latestNum || selectedInningNumber === null){
+    selectedInningNumber = latestNum;
+    lastKnownLatestInn = latestNum;
   }
 
-  $('timerBar').hidden=true;
+  el.inningsTabs.innerHTML = innings.map(inn => {
+    const num = Number(inn.number);
+    const active = num === Number(selectedInningNumber);
+    const label = String(inn.short_name || inn.name || `Inning ${num}`).trim();
+    const score = String(inn.scores_full || inn.scores || '').trim() || '—';
+    return `<button type="button" class="inn-tab${active ? ' active' : ''}" data-inn="${esc(num)}"><div class="inn-tab-title">${esc(label)}</div><div class="inn-tab-sub">${esc(score)}</div></button>`;
+  }).join('');
 
-  const teamsObj = m.teams && !Array.isArray(m.teams) ? m.teams : null;
-  const teamsArr = Array.isArray(m.teams) ? m.teams : null;
-  const settings = m.settingObj || {};
-  const currentTeamKey = String(settings.currentTeam || '').toLowerCase() ||
-    (Number(m.currentBattingOrder) === 2 ? 'b' : 'a');
-  const currentInning = Number(settings.currentInning || m.live_inning_number || 1);
+  const activeInn = innings.find(i => Number(i.number) === Number(selectedInningNumber))
+    || innings[innings.length - 1]
+    || {};
+  const isCurrentLiveInn = Number(activeInn.number) === latestNum;
 
-  let batting = first(m.team_batting,m.batting_team);
-  let bowling = first(m.team_bowling,m.bowling_team);
-  let scoreRuns, scoreWickets, overs, rr, rrr;
+  el.batPanelMeta.textContent = isCurrentLiveInn ? 'Current Crease' : (activeInn.short_name || activeInn.name || 'Inning');
+  el.bowlPanelMeta.textContent = isCurrentLiveInn ? 'Current Spell' : 'Bowling Figures';
 
-  if(teamsObj){
-    const teamA = teamsObj.a || {};
-    const teamB = teamsObj.b || {};
-    const activeTeam = currentTeamKey === 'b' ? teamB : teamA;
-    const otherTeam = currentTeamKey === 'b' ? teamA : teamB;
+  const batsmen = Array.isArray(activeInn.batsmen) ? activeInn.batsmen : [];
+  el.batBody.innerHTML = batsmen.length ? batsmen.map(b => {
+    const notOut = isPlayerNotOut(b);
+    const posTag = b.position === 'striker' ? 'striker*' : (notOut ? 'not out' : (b.how_out || 'out'));
+    const roleBadge = b.role_str ? ` ${b.role_str}` : '';
+    return `<tr><td><div class="player-name">${esc(b.name)}${esc(roleBadge)}</div><div class="player-sub${notOut ? ' not-out' : ''}">${esc(posTag)}</div></td><td><strong>${esc(b.runs)}</strong></td><td>${esc(b.balls_faced)}</td><td>${esc(b.fours)}</td><td>${esc(b.sixes)}</td><td>${esc(b.strike_rate)}</td></tr>`;
+  }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted)">No batters available</td></tr>';
 
-    batting = first(activeTeam.name,activeTeam.shortName,batting,'—');
-    bowling = first(otherTeam.name,otherTeam.shortName,bowling,'—');
-
-    const scoreKey = `${currentTeamKey || 'a'}_${currentInning}_score`;
-    let inningScore = activeTeam[scoreKey];
-
-    if(!inningScore){
-      const availableScoreKey = Object.keys(activeTeam).find(key =>
-        /^([ab])_\d+_score$/.test(key) &&
-        activeTeam[key] && typeof activeTeam[key] === 'object'
-      );
-      if(availableScoreKey) inningScore = activeTeam[availableScoreKey];
-    }
-
-    if(!inningScore){
-      inningScore = activeTeam.score || activeTeam.live_score || {};
-    }
-
-    scoreRuns = first(inningScore.runs,inningScore.run);
-    scoreWickets = first(inningScore.wickets,inningScore.wicket);
-    overs = first(inningScore.overs,inningScore.over);
-    rr = first(inningScore.run_rate,inningScore.runrate,m.now?.run_rate);
-    rrr = first(inningScore.required_run_rate,inningScore.required_run_rate,m.now?.req_run_rate);
-
-    const readyScore = first(inningScore.run_str,inningScore.score_str);
-    if(readyScore){
-      const parsed = String(readyScore).match(/(\d+)\s*\/\s*(\d+)/);
-      if(parsed){
-        scoreRuns = parsed[1];
-        scoreWickets = parsed[2];
-      }
-      const overMatch = String(readyScore).match(/\bin\s+([0-9]+(?:\.[0-9]+)?)/i);
-      if(overMatch) overs = overMatch[1];
-    }
-  }else{
-    const s = m.live_score || m.live_inning?.equations || m.score || {};
-    scoreRuns = first(s.runs,m.runs);
-    scoreWickets = first(s.wickets,m.wickets);
-    overs = first(s.overs,m.overs);
-    rr = first(s.runrate,s.run_rate,s.crr,m.live_inning?.equations?.runrate,m.now?.run_rate);
-    rrr = first(s.required_run_rate,s.rrr,m.now?.req_run_rate);
-
-    if(teamsArr && teamsArr.length >= 2){
-      const batTid = m.live_inning?.batting_team_id;
-      const bowlTid = m.live_inning?.fielding_team_id;
-      const batTeam = teamsArr.find(t => String(t.tid) === String(batTid)) ||
-                      teamsArr.find(t => t.title === batting || t.abbr === batting);
-      const bowlTeam = teamsArr.find(t => String(t.tid) === String(bowlTid)) ||
-                       teamsArr.find(t => t.title === bowling || t.abbr === bowling);
-      if(!batting && batTeam) batting = first(batTeam.title,batTeam.abbr);
-      if(!bowling && bowlTeam) bowling = first(bowlTeam.title,bowlTeam.abbr);
-    }
-  }
-
-  const state = first(m.status_str,m.match_status,m.status,'Live');
-  const gameState = String(first(m.game_state_str,''));
-  const note = first(m.status_note,m.announcement1,m.note,m.match_title,m.title,'Match update');
-  const inningBreak = /inning\s*break|innings\s*break/i.test(gameState+' '+String(note));
-  const isStumps = /\bstumps\b|\bday\s*end\b|\bend\s*of\s*day\b/i.test(String(state)+' '+gameState+' '+String(note));
-  const statusText = String(state).toLowerCase()+' '+gameState.toLowerCase();
-  const live = !isStumps && !inningBreak && /live|ongoing|in progress|started/i.test(statusText);
-
-  const hasScore = scoreRuns !== undefined && scoreWickets !== undefined && scoreRuns !== '' && scoreWickets !== '';
-
-  const nextLiveLabel = inningBreak ? 'INNINGS BREAK' : (isStumps ? 'STUMPS' : (live ? 'LIVE' : 'MATCH UPDATE'));
-  const nextStatus = inningBreak ? 'Innings Break' : (isStumps ? '' : text(state).toUpperCase());
-  const nextDot = live ? 'var(--green)' : ((inningBreak || isStumps) ? 'var(--yellow)' : '#8996b2');
-
-  setStatusBadge(nextLiveLabel, nextStatus, nextDot);
-  $('matchNote').textContent = text(note);
-
-  const score = hasScore
-    ? String(scoreRuns)+'/'+String(scoreWickets)
-    : '—';
-  const showRRR = rrr !== undefined && rrr!=='' && Number.isFinite(Number(rrr)) && Number(rrr)>0;
-  const rrDisplay = (rr !== undefined && rr !== '') ? rr : '—';
-
-  $('scoreContent').className = '';
-  $('scoreContent').innerHTML =
-    '<div class="innings">'+
-      '<div class="teamline"><div><div class="team">'+esc(batting || 'Batting team')+'</div><div class="small">Batting</div></div><div class="score">'+esc(score)+'</div></div>'+
-      (overs!==undefined && overs!==''?'<div class="small">Overs: '+esc(overs)+'</div>':'')+
-      '<div class="stats">'+
-        '<div class="stat"><div class="stat-label">Run Rate</div><div class="stat-value">'+esc(rrDisplay)+'</div></div>'+
-        '<div class="stat"><div class="stat-label">Required RR</div><div class="stat-value">'+(showRRR?esc(rrr):'—')+'</div></div>'+
-      '</div>'+
-      '<div class="small">Bowling: '+esc(bowling || '—')+'</div>'+
-    '</div>';
-
-  $('scorecardBtn').textContent='Full Scorecard →';
+  const bowlers = Array.isArray(activeInn.bowlers) ? activeInn.bowlers : [];
+  el.bowlBody.innerHTML = bowlers.length ? bowlers.map(bw => (
+    `<tr><td><div class="player-name">${esc(bw.name)}</div><div class="player-sub">${esc(bw.position || 'bowler')}</div></td><td>${esc(bw.overs)}</td><td>${esc(bw.maidens)}</td><td>${esc(bw.runs_conceded)}</td><td><strong>${esc(bw.wickets)}</strong></td><td>${esc(bw.econ)}</td></tr>`
+  )).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted)">No bowlers available</td></tr>';
 }
 
-async function update(){
-  if(busy||document.hidden||isMatchBeforeStart(currentMatch))return;
-  busy=true;
-  const requestedMatch=currentMatch;
-  const requestController=new AbortController();
-  controller=requestController;
-  const timeout=setTimeout(()=>requestController.abort(),8000);
+el.inningsTabs.addEventListener('click', e => {
+  const btn = e.target.closest('.inn-tab');
+  if(!btn || !currentResponse) return;
+  selectedInningNumber = Number(btn.dataset.inn);
+  renderSelectedInning(currentResponse, currentInnings);
+});
+
+function renderData(payload, feedStamp){
+  const r = payload && payload.response ? payload.response : payload;
+  if(!r || typeof r !== 'object') return;
+  if(feedStamp) latestStamp = feedStamp;
+
+  const ta = r.teama || {};
+  const tb = r.teamb || {};
+  const comp = r.competition || {};
+  const toss = r.toss || {};
+  const innings = Array.isArray(r.innings) ? r.innings : [];
+  currentResponse = r;
+  currentInnings = innings;
+
+  const activeInn = innings.find(i => Number(i.number) === Number(r.latest_inning_number)) || innings[innings.length - 1] || {};
+
+  const statusStr = String(r.status_str || 'Live');
+  const gameStateStr = String(r.game_state_str || '');
+  const statusNoteStr = String(r.status_note || '');
+  const isStumps = /\bstumps\b|\bday\s*end\b|\bend\s*of\s*day\b/i.test(statusStr + ' ' + gameStateStr + ' ' + statusNoteStr);
+  const isLive = !isStumps && /live|ongoing|in progress/i.test(statusStr + ' ' + gameStateStr);
+  const badgeColor = isLive ? 'var(--green)' : 'var(--yellow)';
+
+  el.statusStr.textContent = isStumps ? 'STUMPS' : statusStr.toUpperCase();
+  el.statusStr.style.color = badgeColor;
+  el.gameState.textContent = (isStumps && !/stumps/i.test(gameStateStr) && gameStateStr)
+    ? `· ${gameStateStr}`
+    : (gameStateStr && !isStumps ? `· ${gameStateStr}` : '');
+  el.statusDot.style.background = badgeColor;
+
+  const baseTitle = r.title || `${ta.name || 'New Zealand'} vs ${tb.name || 'India'}`;
+  el.matchTitle.textContent = r.subtitle ? `${baseTitle} · ${r.subtitle}` : baseTitle;
+  el.matchNote.textContent = [
+    comp.title,
+    r.match_number ? `Match #${r.match_number}` : '',
+    r.format_str
+  ].filter(Boolean).join(' · ') || 'NZ vs IND · 2nd Test';
+
+  el.tossBanner.textContent = buildBannerText([r.status_note, toss.text, r.live]);
+
+  const batTeamId = Number(activeInn.batting_team_id || (toss.decision === 1 ? toss.winner : 0) || 0);
+  el.teamsGrid.innerHTML = [ta, tb].map(t => {
+    const isBatting = batTeamId && Number(t.team_id) === batTeamId;
+    const roleTag = isBatting ? 'BATTING' : (t.short_name || 'FIELDING');
+    const cleanScore = String(t.scores_full || '').replace(/^\*\s*/, '').trim() || (isBatting && activeInn.scores_full ? activeInn.scores_full : 'Yet to bat');
+    return `<div class="team-box"><div class="team-head">${t.logo_url ? `<img class="team-logo" loading="lazy" decoding="async" src="${esc(t.logo_url)}" alt="${esc(t.short_name || t.name)}" onerror="this.style.display='none'">` : ''}<div><div class="team-name">${esc(t.name || t.short_name)}</div><div class="team-role">${esc(roleTag)}</div></div></div><div class="team-score">${esc(cleanScore)}</div></div>`;
+  }).join('');
+
+  renderSelectedInning(r, innings);
+
+  const nowStr = new Date().toLocaleTimeString('en-IN', {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+  const stamp = latestStamp || payload.datetime || payload.modified || '';
+  el.updatedTop.textContent = nowStr;
+  el.footerText.textContent = `Last updated: ${nowStr}${stamp ? ` · Feed: ${stamp}` : ''} · Auto refresh every 2 minutes`;
+}
+
+async function fetchMatch(){
+  if(busy || document.hidden) return;
+  busy = true;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 9000);
   try{
-    const res=await fetch(requestedMatch.url,{cache:'no-store',signal:requestController.signal});
-    if(!res.ok)throw new Error('HTTP '+res.status);
-    const data=await res.json();
-    if(currentMatch!==requestedMatch)return;
-    const m=data && (data.responseData?.result || data.response?.responseData?.result || data.response || data.data || data.result || data);
-    if(!m||typeof m!=='object') throw new Error('Invalid match response');
-    latestData=data;
-    render(data);
-    hasData=true;
-  }catch(e){
-    if(currentMatch!==requestedMatch)return;
-    if(isMatchBeforeStart(currentMatch)){
-      renderCountdownView();
-      return;
-    }
-    if(hasData){
-      $('updated').textContent='Connection issue — showing last available score';
+    const res = await fetch(API_URL, {cache:'no-store', signal:ctrl.signal});
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    if(!json || !json.response) throw new Error('Invalid JSON');
+    hasLiveData = true;
+    renderData(json, json.datetime || json.modified);
+  }catch(_){
+    if(!hasLiveData){
+      renderData(FALLBACK_DATA, FALLBACK_DATA.datetime || 'Snapshot');
+      el.updatedTop.textContent = 'Offline sample';
+      el.footerText.textContent = 'Showing sample fallback data · Auto refresh every 2 minutes';
     }else{
-      $('scoreContent').className='center';
-      $('scoreContent').innerHTML='<div class="innings"><div class="teamline"><div><div class="team">'+esc(requestedMatch.name)+'</div><div class="small">Score currently unavailable</div></div><div class="score">—</div></div></div>';
-      $('matchNote').textContent=requestedMatch.fallback;
-      setStatusBadge('MATCH UPDATE', 'Unavailable', '#8996b2');
+      el.updatedTop.textContent = 'Retry in 2m';
     }
   }finally{
-    clearTimeout(timeout);
-    if(controller===requestController){controller=null;busy=false;}
+    clearTimeout(timer);
+    busy = false;
   }
 }
 
-syncMatchAudioButton();
-syncMatchTimer();
-update();
-setInterval(syncMatchTimer,1000);
-setInterval(update,REFRESH_MS);
-document.addEventListener('visibilitychange',()=>{
-  syncMatchTimer();
-  if(!document.hidden && !isMatchBeforeStart(currentMatch))update();
-});
+renderData(FALLBACK_DATA, FALLBACK_DATA.datetime || 'Snapshot');
+fetchMatch();
+setInterval(fetchMatch, REFRESH_MS);
+document.addEventListener('visibilitychange', () => { if(!document.hidden) fetchMatch(); });
 })();
 </script>
 </body>
