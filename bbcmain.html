@@ -509,47 +509,35 @@ function getUKDateTime() {
     return { year, month, day, minutesNow: (hour * 60) + minute };
 }
 
-// BBC Radio 5 Sports Extra Schedule (Sun, 29 Nov 2026 | UK Time)
+// BBC Radio 5 Sports Extra Schedule (Tue, 1 Dec 2026 | UK Time)
 const EVENTS_CONFIG = [
     {
         sport: "CRICKET",
-        program: "Cricket Commentary: Australia v England – 4th T20",
-        title: "Cricket Commentary: Australia v England – 4th T20",
-        timeDisplay: "7:30 AM",
-        dateDisplay: "Sun, 29 Nov",
+        program: "Women's Big Bash League – The Knockout",
+        title: "Women's Big Bash League – The Knockout",
+        timeDisplay: "8:00 AM",
+        dateDisplay: "Tue, 1 Dec",
         year: 2026,
-        month: 11,
-        day: 29,
-        startMin: 450,   // 7:30 AM UK time
-        endMin: 690      // 11:30 AM UK time
+        month: 12,
+        day: 1,
+        startMin: 480,   // 8:00 AM UK time
+        endMin: 720      // 12:00 PM UK time
     },
     {
         sport: "FOOTBALL",
-        program: "Premier League Football: Sunderland v Tottenham Hotspur",
-        title: "Premier League Football: Sunderland v Tottenham Hotspur",
-        timeDisplay: "2:00 PM",
-        dateDisplay: "Sun, 29 Nov",
+        program: "Women's International Football: Ukraine v England (1st Leg – Women's World Cup Qualifier)",
+        title: "Women's International Football: Ukraine v England (1st Leg – Women's World Cup Qualifier)",
+        timeDisplay: "4:45 PM",
+        dateDisplay: "Tue, 1 Dec",
         year: 2026,
-        month: 11,
-        day: 29,
-        startMin: 840,   // 2:00 PM UK time
-        endMin: 960      // 4:00 PM UK time
-    },
-    {
-        sport: "RUGBY UNION",
-        program: "Rugby Union: South Africa v France (Nations Championship Final, Twickenham)",
-        title: "Rugby Union: South Africa v France (Nations Championship Final, Twickenham)",
-        timeDisplay: "4:05 PM",
-        dateDisplay: "Sun, 29 Nov",
-        year: 2026,
-        month: 11,
-        day: 29,
-        startMin: 965,   // 4:05 PM UK time
-        endMin: 1095     // 6:15 PM UK time
+        month: 12,
+        day: 1,
+        startMin: 1005,  // 4:45 PM UK time
+        endMin: 1125     // 6:45 PM UK time
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a6db66978dcf065703144fa";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a6db66978dcf065703144f";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
