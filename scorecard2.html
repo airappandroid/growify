@@ -79,7 +79,7 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
       <span class="timer-label">Starts in (2 Dec, 1:45 PM IST)</span>
       <span class="timer-clock" id="countdownClock">00:00:00</span>
     </div>
-    <div class="banner-note" id="tossBanner">Match #96702 · Starts 2nd Dec, 1:45 PM IST</div>
+    <div class="banner-note" id="tossBanner">Match #96703 · Starts 2nd Dec, 1:45 PM IST</div>
     <div class="teams" id="teamsGrid"></div>
   </section>
 
@@ -140,20 +140,20 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
     <div class="squad-grid" id="squadGrid"></div>
   </section>
 
-  <div class="footer" id="footerText">Match ID: 96702 · Auto refresh every 2 minutes</div>
+  <div class="footer" id="footerText">Match ID: 96703 · Auto refresh every 2 minutes</div>
 </main>
 
 <script>
 (()=>{
 'use strict';
-const MATCH_ID='96702',
+const MATCH_ID='96703',
 API_URL=`https://bdcr2.aminurmarch.workers.dev/?id=${MATCH_ID}`,
 TARGET_MS=Date.parse('2026-12-02T13:45:00+05:30'),
 REFRESH_MS=12e4,
 ROLES={bat:'Batter',bowl:'Bowler',all:'All-rounder',wk:'Wicketkeeper'},
 $=id=>document.getElementById(id),
 esc=v=>String(v==null||v===''?'—':v).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])),
-INITIAL_DATA={status:'ok',response:{match_id:96702,title:'Australia vs England',short_title:'AUS vs ENG',subtitle:'5th T20I',format_str:'T20I',status_str:'Upcoming',status_note:'Starts 2nd Dec, 1:45 PM IST',game_state_str:'2nd Dec, 1:45 PM IST',date_start_ist:'2026-12-02 13:45:00',teama:{team_id:5,name:'Australia',short_name:'AUS',scores_full:'Yet to bat'},teamb:{team_id:490,name:'England',short_name:'ENG',scores_full:'Yet to bat'},innings:[],players:[]}};
+INITIAL_DATA={status:'ok',response:{match_id:96703,title:'Australia vs England',short_title:'AUS vs ENG',subtitle:'5th T20I',format_str:'T20I',status_str:'Upcoming',status_note:'Starts 2nd Dec, 1:45 PM IST',game_state_str:'2nd Dec, 1:45 PM IST',date_start_ist:'2026-12-02 13:45:00',teama:{team_id:5,name:'Australia',short_name:'AUS',scores_full:'Yet to bat'},teamb:{team_id:490,name:'England',short_name:'ENG',scores_full:'Yet to bat'},innings:[],players:[]}};
 
 let busy=false,latestPayload=INITIAL_DATA,latestStamp='',selectedInn=null,players=[],t1Keys=['au','australia','aus'],t2Keys=['gb','en','england','eng'],teamFilter='all',cdDone=false,lastSec=-1;
 
