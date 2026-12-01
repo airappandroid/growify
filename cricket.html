@@ -112,8 +112,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   <section class="card">
     <div class="match-head">
       <div class="match-head-left">
-        <div class="live"><span class="dot" id="liveDot"></span><span class="live-text" id="liveLabel">MATCH UPDATE</span><span class="status" id="status">Loading...</span></div>
-        <div class="note" id="matchNote">NEW ZEALAND vs INDIA · 2nd Test</div>
+        <div class="live"><span class="dot" id="liveDot"></span><span class="live-text" id="liveLabel">MATCH DRAWN</span><span class="status" id="status">DRAW</span></div>
+        <div class="note" id="matchNote">NEW ZEALAND vs INDIA · 2nd Test · Match Drawn</div>
       </div>
       <button class="inline-audio-btn" id="audioBtn" type="button" aria-label="New Zealand vs India, 2nd Test Audio Commentary">🎙️ Audio</button>
     </div>
@@ -158,9 +158,11 @@ const MATCHES={
     name:'New Zealand vs India, 2nd Test',
     team1:{flag:'🇳🇿',name:'New Zealand',code:'NZ'},
     team2:{flag:'🇮🇳',name:'India',code:'IND'},
-    fallback:'NEW ZEALAND vs INDIA · 2nd Test',
+    fallback:'NEW ZEALAND vs INDIA · 2nd Test · Match Drawn',
     startLabel:'',
-    startIso:''
+    startIso:'',
+    forceDraw:true,
+    drawNote:'Match Drawn · New Zealand vs India, 2nd Test'
   }
 };
 const REFRESH_MS=2 * 60 * 1000; // Auto-refresh score every 2 minutes
@@ -257,6 +259,11 @@ function selectMatch(key){
   syncMatchAudioButton();
   if(isMatchBeforeStart(currentMatch)){
     renderCountdownView();
+  }else if(currentMatch.forceDraw){
+    $('timerBar').hidden=true;
+    setStatusBadge('MATCH DRAWN', 'DRAW', 'var(--yellow)');
+    $('matchNote').textContent=currentMatch.drawNote || currentMatch.fallback;
+    $('scoreContent').className='center';$('scoreContent').textContent='Loading match score...';
   }else{
     $('timerBar').hidden=true;
     setStatusBadge('MATCH UPDATE', 'Loading...', 'var(--accent2)');
@@ -375,14 +382,14 @@ function render(data){
 
   const state = first(m.status_str,m.match_status,m.status,'Live');
   const gameState = String(first(m.game_state_str,m.match_state,''));
-  const note = first(m.status_note,m.announcement1,m.note,m.match_title,m.title,'Match update');
-  const combinedText = [state, gameState, note].map(v => String(v || '')).join(' ');
+  const rawNote = first(m.status_note,m.announcement1,m.note,m.match_title,m.title,'Match update');
+  const combinedText = [state, gameState, rawNote].map(v => String(v || '')).join(' ');
 
-  const isDraw = /\bmatch\s+drawn\b|\bgame\s+drawn\b|\bmatch\s+draw\b|\bdraw\b/i.test(combinedText);
+  const isDraw = Boolean(currentMatch.forceDraw) || /\bmatch\s+drawn\b|\bgame\s+drawn\b|\bmatch\s+draw\b|\bdraw\b/i.test(combinedText);
   const isCompleted = isDraw || /\b(result|completed|finished|concluded|won\s+by|no\s+result|abandoned|tied)\b/i.test(combinedText);
   const isRainDelay = !isCompleted && /\brain\s*delay\b|\bweather\s*delay\b|\bstopped\s*due\s*to\s*rain\b/i.test(combinedText);
-  const inningBreak = !isCompleted && /inning\s*break|innings\s*break/i.test(gameState+' '+String(note));
-  const isStumps = !isCompleted && /\bstumps\b|\bday\s*end\b|\bend\s*of\s*day\b/i.test(String(state)+' '+gameState+' '+String(note));
+  const inningBreak = !isCompleted && /inning\s*break|innings\s*break/i.test(gameState+' '+String(rawNote));
+  const isStumps = !isCompleted && /\bstumps\b|\bday\s*end\b|\bend\s*of\s*day\b/i.test(String(state)+' '+gameState+' '+String(rawNote));
   const statusText = String(state).toLowerCase()+' '+gameState.toLowerCase();
   const live = !isCompleted && !isRainDelay && !isStumps && !inningBreak && /live|ongoing|in progress|started/i.test(statusText);
 
@@ -391,11 +398,13 @@ function render(data){
   let nextLiveLabel = 'MATCH UPDATE';
   let nextStatus = text(state).toUpperCase();
   let nextDot = '#8996b2';
+  let displayNote = text(rawNote);
 
   if(isDraw){
     nextLiveLabel = 'MATCH DRAWN';
     nextStatus = 'DRAW';
     nextDot = 'var(--yellow)';
+    displayNote = currentMatch.drawNote || (/draw/i.test(String(rawNote)) ? text(rawNote) : 'Match Drawn · '+text(rawNote));
   }else if(isCompleted){
     nextLiveLabel = 'COMPLETED';
     nextStatus = 'RESULT';
@@ -419,7 +428,7 @@ function render(data){
   }
 
   setStatusBadge(nextLiveLabel, nextStatus, nextDot);
-  $('matchNote').textContent = text(note);
+  $('matchNote').textContent = displayNote;
 
   const score = hasScore
     ? String(scoreRuns)+'/'+String(scoreWickets)
@@ -471,7 +480,11 @@ async function update(){
       $('scoreContent').className='center';
       $('scoreContent').innerHTML='<div class="innings"><div class="teamline"><div><div class="team">'+esc(requestedMatch.name)+'</div><div class="small">Score currently unavailable</div></div><div class="score">—</div></div></div>';
       $('matchNote').textContent=requestedMatch.fallback;
-      setStatusBadge('MATCH UPDATE', 'Unavailable', '#8996b2');
+      if(requestedMatch.forceDraw){
+        setStatusBadge('MATCH DRAWN', 'DRAW', 'var(--yellow)');
+      }else{
+        setStatusBadge('MATCH UPDATE', 'Unavailable', '#8996b2');
+      }
     }
   }finally{
     clearTimeout(timeout);
