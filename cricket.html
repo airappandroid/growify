@@ -380,10 +380,11 @@ function render(data){
 
   const isDraw = /\bmatch\s+drawn\b|\bgame\s+drawn\b|\bmatch\s+draw\b|\bdraw\b/i.test(combinedText);
   const isCompleted = isDraw || /\b(result|completed|finished|concluded|won\s+by|no\s+result|abandoned|tied)\b/i.test(combinedText);
+  const isRainDelay = !isCompleted && /\brain\s*delay\b|\bweather\s*delay\b|\bstopped\s*due\s*to\s*rain\b/i.test(combinedText);
   const inningBreak = !isCompleted && /inning\s*break|innings\s*break/i.test(gameState+' '+String(note));
   const isStumps = !isCompleted && /\bstumps\b|\bday\s*end\b|\bend\s*of\s*day\b/i.test(String(state)+' '+gameState+' '+String(note));
   const statusText = String(state).toLowerCase()+' '+gameState.toLowerCase();
-  const live = !isCompleted && !isStumps && !inningBreak && /live|ongoing|in progress|started/i.test(statusText);
+  const live = !isCompleted && !isRainDelay && !isStumps && !inningBreak && /live|ongoing|in progress|started/i.test(statusText);
 
   const hasScore = scoreRuns !== undefined && scoreWickets !== undefined && scoreRuns !== '' && scoreWickets !== '';
 
@@ -399,6 +400,10 @@ function render(data){
     nextLiveLabel = 'COMPLETED';
     nextStatus = 'RESULT';
     nextDot = 'var(--accent2)';
+  }else if(isRainDelay){
+    nextLiveLabel = 'RAIN DELAY';
+    nextStatus = '';
+    nextDot = 'var(--yellow)';
   }else if(inningBreak){
     nextLiveLabel = 'INNINGS BREAK';
     nextStatus = 'Innings Break';
