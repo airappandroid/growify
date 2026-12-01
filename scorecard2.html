@@ -70,16 +70,16 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
     <div class="status-row">
       <span class="dot" id="statusDot"></span>
       <span id="statusStr">UPCOMING</span>
-      <span class="status-sub" id="gameState">· 29th Nov, 1:45 PM IST</span>
+      <span class="status-sub" id="gameState">· 2nd Dec, 1:45 PM IST</span>
       <span class="updated-top" id="updatedTop">Syncing...</span>
     </div>
-    <div class="match-title" id="matchTitle">Australia vs England · 4th T20I</div>
-    <div class="match-note" id="matchNote">T20I · Starts 29 Nov 2026, 1:45 PM IST</div>
+    <div class="match-title" id="matchTitle">Australia vs England · 5th T20I</div>
+    <div class="match-note" id="matchNote">T20I · Starts 2 Dec 2026, 1:45 PM IST</div>
     <div class="timer-box" id="countdownBox">
-      <span class="timer-label">Starts in (1:45 PM IST)</span>
+      <span class="timer-label">Starts in (2 Dec, 1:45 PM IST)</span>
       <span class="timer-clock" id="countdownClock">00:00:00</span>
     </div>
-    <div class="banner-note" id="tossBanner">Match #96702 · Starts 29th Nov, 1:45 PM IST</div>
+    <div class="banner-note" id="tossBanner">Match #96702 · Starts 2nd Dec, 1:45 PM IST</div>
     <div class="teams" id="teamsGrid"></div>
   </section>
 
@@ -122,7 +122,7 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
   <section class="panel">
     <div class="panel-head">
       <div class="panel-title">Venue &amp; Conditions</div>
-      <div class="panel-meta" id="startIstLabel">2026-11-29 13:45:00</div>
+      <div class="panel-meta" id="startIstLabel">2026-12-02 13:45:00</div>
     </div>
     <div class="metrics" id="conditionsGrid"></div>
   </section>
@@ -148,12 +148,12 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
 'use strict';
 const MATCH_ID='96702',
 API_URL=`https://bdcr2.aminurmarch.workers.dev/?id=${MATCH_ID}`,
-TARGET_MS=Date.parse('2026-11-29T13:45:00+05:30'),
+TARGET_MS=Date.parse('2026-12-02T13:45:00+05:30'),
 REFRESH_MS=12e4,
 ROLES={bat:'Batter',bowl:'Bowler',all:'All-rounder',wk:'Wicketkeeper'},
 $=id=>document.getElementById(id),
 esc=v=>String(v==null||v===''?'—':v).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])),
-INITIAL_DATA={status:'ok',response:{match_id:96702,title:'Australia vs England',short_title:'AUS vs ENG',subtitle:'4th T20I',format_str:'T20I',status_str:'Upcoming',status_note:'Starts 29th Nov, 1:45 PM IST',game_state_str:'29th Nov, 1:45 PM IST',date_start_ist:'2026-11-29 13:45:00',teama:{team_id:5,name:'Australia',short_name:'AUS',scores_full:'Yet to bat'},teamb:{team_id:490,name:'England',short_name:'ENG',scores_full:'Yet to bat'},innings:[],players:[]}};
+INITIAL_DATA={status:'ok',response:{match_id:96702,title:'Australia vs England',short_title:'AUS vs ENG',subtitle:'5th T20I',format_str:'T20I',status_str:'Upcoming',status_note:'Starts 2nd Dec, 1:45 PM IST',game_state_str:'2nd Dec, 1:45 PM IST',date_start_ist:'2026-12-02 13:45:00',teama:{team_id:5,name:'Australia',short_name:'AUS',scores_full:'Yet to bat'},teamb:{team_id:490,name:'England',short_name:'ENG',scores_full:'Yet to bat'},innings:[],players:[]}};
 
 let busy=false,latestPayload=INITIAL_DATA,latestStamp='',selectedInn=null,players=[],t1Keys=['au','australia','aus'],t2Keys=['gb','en','england','eng'],teamFilter='all',cdDone=false,lastSec=-1;
 
@@ -236,7 +236,7 @@ function renderData(payload,stamp){
   const inn=innings.find(i=>Number(i.number)===selectedInn)||innings.find(i=>Number(i.number)===liveNum)||innings[innings.length-1]||{},
   eq=inn.equations||{},beforeStart=remMs()>0,
   statusStr=beforeStart?'UPCOMING':String(r.status_str||'Live'),
-  gameState=beforeStart?'29th Nov, 1:45 PM IST':String(r.game_state_str||''),
+  gameState=beforeStart?'2nd Dec, 1:45 PM IST':String(r.game_state_str||''),
   isLive=!beforeStart&&/^live$/i.test(statusStr)&&!/delay|rain|interrupted/i.test(gameState+' '+statusStr);
 
   $('statusStr').textContent=statusStr.toUpperCase();
@@ -245,10 +245,10 @@ function renderData(payload,stamp){
 
   const title=r.title||`${ta.name} vs ${tb.name}`;
   $('matchTitle').textContent=r.subtitle?`${title} · ${r.subtitle}`:title;
-  $('matchNote').textContent=[comp.title,r.match_number?`Match #${r.match_number}`:'',r.format_str].filter(Boolean).join(' · ')||'T20I · 29th Nov, 1:45 PM IST';
+  $('matchNote').textContent=[comp.title,r.match_number?`Match #${r.match_number}`:'',r.format_str].filter(Boolean).join(' · ')||'T20I · 2nd Dec, 1:45 PM IST';
 
   const notes=[];
-  for(const item of(beforeStart?[r.status_note||'Starts 29th Nov, 1:45 PM IST',toss.text]:[r.status_note,toss.text,r.live])){
+  for(const item of(beforeStart?[r.status_note||'Starts 2nd Dec, 1:45 PM IST',toss.text]:[r.status_note,toss.text,r.live])){
     if(!item)continue;
     const norm=String(item).trim().toLowerCase().replace(/\beng\b/g,'england');
     if(!notes.some(x=>{const e=x.toLowerCase().replace(/\beng\b/g,'england');return e===norm||e.includes(norm)||norm.includes(e);})){
@@ -296,9 +296,9 @@ function renderData(payload,stamp){
   if(lwStr)lines.push(`<div><strong>Last Wicket:</strong> ${esc(lwStr)}</div>`);
   if(mNotes.length)lines.push(`<div><strong>Match Notes:</strong> <span class="chips">${mNotes.map(n=>`<span class="chip">${esc(n)}</span>`).join('')}</span></div>`);
   if(dnb.length)lines.push(`<div><strong>Yet to Bat:</strong> ${esc(dnb.join(', '))}</div>`);
-  $('extraInfo').innerHTML=lines.join('<div style="height:8px"></div>')||'<div><strong>Status:</strong> Countdown active until 1:45 PM IST</div>';
+  $('extraInfo').innerHTML=lines.join('<div style="height:8px"></div>')||'<div><strong>Status:</strong> Countdown active until 2 Dec, 1:45 PM IST</div>';
 
-  $('startIstLabel').textContent=r.date_start_ist||'2026-11-29 13:45:00';
+  $('startIstLabel').textContent=r.date_start_ist||'2026-12-02 13:45:00';
   $('conditionsGrid').innerHTML=`<div class="metric"><div class="metric-label">Venue</div><div class="metric-val">${esc([venue.name,venue.location,venue.country].filter(Boolean).join(', ')||'—')}</div></div><div class="metric"><div class="metric-label">Weather</div><div class="metric-val">${esc(weather.weather_desc?`${weather.weather_desc}${weather.temp!==undefined?' ('+weather.temp+'°C)':''} · Hum ${weather.humidity??'—'}%`:'—')}</div></div><div class="metric"><div class="metric-label">Pitch</div><div class="metric-val">${esc([pitch.pitch_condition,pitch.batting_condition].filter(Boolean).join(' · ')||'—')}</div></div><div class="metric"><div class="metric-label">Bowling Surface</div><div class="metric-val">${esc([pitch.pace_bowling_condition,pitch.spine_bowling_condition].filter(Boolean).join(' · ')||'—')}</div></div>`;
 
   players=Array.isArray(r.players)?r.players:[];
