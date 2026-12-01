@@ -374,18 +374,44 @@ function render(data){
   }
 
   const state = first(m.status_str,m.match_status,m.status,'Live');
-  const gameState = String(first(m.game_state_str,''));
+  const gameState = String(first(m.game_state_str,m.match_state,''));
   const note = first(m.status_note,m.announcement1,m.note,m.match_title,m.title,'Match update');
-  const inningBreak = /inning\s*break|innings\s*break/i.test(gameState+' '+String(note));
-  const isStumps = /\bstumps\b|\bday\s*end\b|\bend\s*of\s*day\b/i.test(String(state)+' '+gameState+' '+String(note));
+  const combinedText = [state, gameState, note].map(v => String(v || '')).join(' ');
+
+  const isDraw = /\bmatch\s+drawn\b|\bgame\s+drawn\b|\bmatch\s+draw\b|\bdraw\b/i.test(combinedText);
+  const isCompleted = isDraw || /\b(result|completed|finished|concluded|won\s+by|no\s+result|abandoned|tied)\b/i.test(combinedText);
+  const inningBreak = !isCompleted && /inning\s*break|innings\s*break/i.test(gameState+' '+String(note));
+  const isStumps = !isCompleted && /\bstumps\b|\bday\s*end\b|\bend\s*of\s*day\b/i.test(String(state)+' '+gameState+' '+String(note));
   const statusText = String(state).toLowerCase()+' '+gameState.toLowerCase();
-  const live = !isStumps && !inningBreak && /live|ongoing|in progress|started/i.test(statusText);
+  const live = !isCompleted && !isStumps && !inningBreak && /live|ongoing|in progress|started/i.test(statusText);
 
   const hasScore = scoreRuns !== undefined && scoreWickets !== undefined && scoreRuns !== '' && scoreWickets !== '';
 
-  const nextLiveLabel = inningBreak ? 'INNINGS BREAK' : (isStumps ? 'STUMPS' : (live ? 'LIVE' : 'MATCH UPDATE'));
-  const nextStatus = inningBreak ? 'Innings Break' : (isStumps ? '' : text(state).toUpperCase());
-  const nextDot = live ? 'var(--green)' : ((inningBreak || isStumps) ? 'var(--yellow)' : '#8996b2');
+  let nextLiveLabel = 'MATCH UPDATE';
+  let nextStatus = text(state).toUpperCase();
+  let nextDot = '#8996b2';
+
+  if(isDraw){
+    nextLiveLabel = 'MATCH DRAWN';
+    nextStatus = 'DRAW';
+    nextDot = 'var(--yellow)';
+  }else if(isCompleted){
+    nextLiveLabel = 'COMPLETED';
+    nextStatus = 'RESULT';
+    nextDot = 'var(--accent2)';
+  }else if(inningBreak){
+    nextLiveLabel = 'INNINGS BREAK';
+    nextStatus = 'Innings Break';
+    nextDot = 'var(--yellow)';
+  }else if(isStumps){
+    nextLiveLabel = 'STUMPS';
+    nextStatus = '';
+    nextDot = 'var(--yellow)';
+  }else if(live){
+    nextLiveLabel = 'LIVE';
+    nextStatus = text(state).toUpperCase();
+    nextDot = 'var(--green)';
+  }
 
   setStatusBadge(nextLiveLabel, nextStatus, nextDot);
   $('matchNote').textContent = text(note);
@@ -393,7 +419,7 @@ function render(data){
   const score = hasScore
     ? String(scoreRuns)+'/'+String(scoreWickets)
     : '—';
-  const showRRR = rrr !== undefined && rrr!=='' && Number.isFinite(Number(rrr)) && Number(rrr)>0;
+  const showRRR = !isCompleted && rrr !== undefined && rrr!=='' && Number.isFinite(Number(rrr)) && Number(rrr)>0;
   const rrDisplay = (rr !== undefined && rr !== '') ? rr : '—';
 
   $('scoreContent').className = '';
