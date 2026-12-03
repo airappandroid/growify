@@ -477,35 +477,23 @@ function getUKDateTime() {
     return { year, month, day, minutesNow: hour * 60 + minute };
 }
 
-// BBC Radio 5 Sports Extra Schedule (Wed, 2 Dec 2026 | UK Time)
+// BBC Radio 5 Sports Extra Schedule (Thu, 3 Dec 2026 | UK Time)
 const EVENTS_CONFIG = [
     {
         sport: "CRICKET",
-        program: "Cricket Commentary",
-        title: "Australia v England – 5th T20 (Manuka Oval)",
+        program: "Women's Big Bash League",
+        title: "The Challenger: Perth Scorchers v Brisbane Heat",
         timeDisplay: "8:00 AM",
-        dateDisplay: "Wed, 2 Dec",
+        dateDisplay: "Thu, 3 Dec",
         year: 2026,
         month: 12,
-        day: 2,
+        day: 3,
         startMin: 480,
         endMin: 720
-    },
-    {
-        sport: "FOOTBALL",
-        program: "Sportsound",
-        title: "Scottish Premiership – Rangers v Dundee United",
-        timeDisplay: "7:30 PM",
-        dateDisplay: "Wed, 2 Dec",
-        year: 2026,
-        month: 12,
-        day: 2,
-        startMin: 1170,
-        endMin: 1290
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a6db66178dcf065703144f4";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a589bca5a2a46d5d3506fe4";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
