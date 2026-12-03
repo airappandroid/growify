@@ -477,19 +477,43 @@ function getUKDateTime() {
     return { year, month, day, minutesNow: hour * 60 + minute };
 }
 
-// BBC Radio 5 Sports Extra Schedule (Thu, 3 Dec 2026 | UK Time)
+// BBC Radio 5 Sports Extra Schedule (Fri, 4 Dec 2026 | UK Time)
 const EVENTS_CONFIG = [
     {
-        sport: "CRICKET",
-        program: "Women's Big Bash League",
-        title: "The Challenger: Perth Scorchers v Brisbane Heat",
-        timeDisplay: "8:00 AM",
-        dateDisplay: "Thu, 3 Dec",
+        sport: "FORMULA 1",
+        program: "Formula 1: Abu Dhabi",
+        title: "Practice 1",
+        timeDisplay: "9:25 AM",
+        dateDisplay: "Fri, 4 Dec",
         year: 2026,
         month: 12,
-        day: 3,
-        startMin: 480,
-        endMin: 720
+        day: 4,
+        startMin: 565,
+        endMin: 655
+    },
+    {
+        sport: "FORMULA 1",
+        program: "Formula 1: Abu Dhabi",
+        title: "Practice 2",
+        timeDisplay: "12:55 PM",
+        dateDisplay: "Fri, 4 Dec",
+        year: 2026,
+        month: 12,
+        day: 4,
+        startMin: 775,
+        endMin: 865
+    },
+    {
+        sport: "FOOTBALL",
+        program: "FA Cup Football (2nd Round)",
+        title: "Wycombe Wanderers v MK Dons",
+        timeDisplay: "7:00 PM",
+        dateDisplay: "Fri, 4 Dec",
+        year: 2026,
+        month: 12,
+        day: 4,
+        startMin: 1140,
+        endMin: 1275
     }
 ];
 
