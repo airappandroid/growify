@@ -539,9 +539,7 @@ async function fetchLiveCricketScore() {
             lastCricketScoreHtml = `<span class="score-line">🏏 ${nameA} vs ${nameB}</span>`;
         }
 
-        if (DOM.bannerTag?.textContent.includes("CRICKET")) {
-            setHtml(DOM.bannerScore, lastCricketScoreHtml);
-        }
+        updateBannerUI();
     } catch (_) {
         // Keep last known score
     } finally {
@@ -579,7 +577,11 @@ function updateBannerUI() {
         if (currentLive.sport === "CRICKET") {
             if (DOM.badgeEl) DOM.badgeEl.style.display = 'none';
             DOM.bannerScore.style.display = 'block';
-            setHtml(DOM.bannerScore, lastCricketScoreHtml || `<span class="score-line">Loading live score...</span>`);
+            if (lastCricketScoreHtml) {
+                setHtml(DOM.bannerScore, lastCricketScoreHtml);
+            } else {
+                setText(DOM.bannerScore, "Score updates when available");
+            }
         } else {
             DOM.bannerScore.style.display = 'none';
             if (DOM.badgeEl) DOM.badgeEl.style.display = 'inline-flex';
@@ -595,7 +597,11 @@ function updateBannerUI() {
         if (nextUpcoming.sport === "CRICKET") {
             if (DOM.badgeEl) DOM.badgeEl.style.display = 'none';
             DOM.bannerScore.style.display = 'block';
-            setText(DOM.bannerScore, "Score updates when available");
+            if (lastCricketScoreHtml) {
+                setHtml(DOM.bannerScore, lastCricketScoreHtml);
+            } else {
+                setText(DOM.bannerScore, "Score updates when available");
+            }
         } else {
             DOM.bannerScore.style.display = 'none';
             if (DOM.badgeEl) DOM.badgeEl.style.display = 'inline-flex';
