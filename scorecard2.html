@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080d19">
-<title>Australia vs England — Live Scorecard</title>
+<title>South Africa vs Bangladesh — Live Scorecard</title>
 <style>
 :root{--bg:#080d19;--card:#111a2b;--card2:#18243a;--text:#f5f7ff;--muted:#91a0bb;--accent:#ff8757;--accent2:#ffb184;--green:#4ade80;--yellow:#fbbf24;--line:rgba(255,255,255,.085)}
 *{box-sizing:border-box}
@@ -70,16 +70,16 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
     <div class="status-row">
       <span class="dot" id="statusDot"></span>
       <span id="statusStr">UPCOMING</span>
-      <span class="status-sub" id="gameState">· 2nd Dec, 1:45 PM IST</span>
+      <span class="status-sub" id="gameState">· 4 Dec, 5:00 PM IST</span>
       <span class="updated-top" id="updatedTop">Syncing...</span>
     </div>
-    <div class="match-title" id="matchTitle">Australia vs England · 5th T20I</div>
-    <div class="match-note" id="matchNote">T20I · Starts 2 Dec 2026, 1:45 PM IST</div>
+    <div class="match-title" id="matchTitle">South Africa vs Bangladesh · 2nd ODI</div>
+    <div class="match-note" id="matchNote">ODI · Starts 4 Dec 2026, 5:00 PM IST</div>
     <div class="timer-box" id="countdownBox">
-      <span class="timer-label">Starts in (2 Dec, 1:45 PM IST)</span>
+      <span class="timer-label">Starts in (4 Dec, 5:00 PM IST)</span>
       <span class="timer-clock" id="countdownClock">00:00:00</span>
     </div>
-    <div class="banner-note" id="tossBanner">Match #96703 · Starts 2nd Dec, 1:45 PM IST</div>
+    <div class="banner-note" id="tossBanner">Match #98454 · Starts 4 Dec, 5:00 PM IST</div>
     <div class="teams" id="teamsGrid"></div>
   </section>
 
@@ -122,7 +122,7 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
   <section class="panel">
     <div class="panel-head">
       <div class="panel-title">Venue &amp; Conditions</div>
-      <div class="panel-meta" id="startIstLabel">2026-12-02 13:45:00</div>
+      <div class="panel-meta" id="startIstLabel">2026-12-04 17:00:00</div>
     </div>
     <div class="metrics" id="conditionsGrid"></div>
   </section>
@@ -134,28 +134,28 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
     </div>
     <div class="filters" id="squadFilters">
       <button type="button" class="filter-btn active" data-team="all">All</button>
-      <button type="button" class="filter-btn" data-team="team1">Australia (AUS)</button>
-      <button type="button" class="filter-btn" data-team="team2">England (ENG)</button>
+      <button type="button" class="filter-btn" data-team="team1">South Africa (SA)</button>
+      <button type="button" class="filter-btn" data-team="team2">Bangladesh (BAN)</button>
     </div>
     <div class="squad-grid" id="squadGrid"></div>
   </section>
 
-  <div class="footer" id="footerText">Match ID: 96703 · Auto refresh every 2 minutes</div>
+  <div class="footer" id="footerText">Match ID: 98454 · Auto refresh every 2 minutes</div>
 </main>
 
 <script>
 (()=>{
 'use strict';
-const MATCH_ID='96703',
+const MATCH_ID='98454',
 API_URL=`https://bdcr2.aminurmarch.workers.dev/?id=${MATCH_ID}`,
-TARGET_MS=Date.parse('2026-12-02T13:45:00+05:30'),
+TARGET_MS=Date.parse('2026-12-04T17:00:00+05:30'),
 REFRESH_MS=12e4,
 ROLES={bat:'Batter',bowl:'Bowler',all:'All-rounder',wk:'Wicketkeeper'},
 $=id=>document.getElementById(id),
 esc=v=>String(v==null||v===''?'—':v).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])),
-INITIAL_DATA={status:'ok',response:{match_id:96703,title:'Australia vs England',short_title:'AUS vs ENG',subtitle:'5th T20I',format_str:'T20I',status_str:'Upcoming',status_note:'Starts 2nd Dec, 1:45 PM IST',game_state_str:'2nd Dec, 1:45 PM IST',date_start_ist:'2026-12-02 13:45:00',teama:{team_id:5,name:'Australia',short_name:'AUS',scores_full:'Yet to bat'},teamb:{team_id:490,name:'England',short_name:'ENG',scores_full:'Yet to bat'},innings:[],players:[]}};
+INITIAL_DATA={status:'ok',response:{match_id:98454,title:'South Africa vs Bangladesh',short_title:'SA vs BAN',subtitle:'2nd ODI',format_str:'ODI',status_str:'Upcoming',status_note:'Starts 4 Dec, 5:00 PM IST',game_state_str:'4 Dec, 5:00 PM IST',date_start_ist:'2026-12-04 17:00:00',teama:{team_id:11,name:'South Africa',short_name:'SA',scores_full:'Yet to bat'},teamb:{team_id:6,name:'Bangladesh',short_name:'BAN',scores_full:'Yet to bat'},innings:[],players:[]}};
 
-let busy=false,latestPayload=INITIAL_DATA,latestStamp='',selectedInn=null,players=[],t1Keys=['au','australia','aus'],t2Keys=['gb','en','england','eng'],teamFilter='all',cdDone=false,lastSec=-1;
+let busy=false,latestPayload=INITIAL_DATA,latestStamp='',selectedInn=null,players=[],t1Keys=['za','south africa','sa'],t2Keys=['bd','bangladesh','ban'],teamFilter='all',cdDone=false,lastSec=-1;
 
 const remMs=()=>Number.isFinite(TARGET_MS)?TARGET_MS-Date.now():0;
 const fmtCd=ms=>{
@@ -210,13 +210,13 @@ function renderData(payload,stamp){
   const r=payload&&payload.response?payload.response:payload;
   if(!r||typeof r!=='object')return;
 
-  const ta=r.teama||{name:'Australia',short_name:'AUS'},tb=r.teamb||{name:'England',short_name:'ENG'};
-  t1Keys=[ta.name,ta.short_name,'au','australia'].filter(Boolean).map(s=>String(s).toLowerCase());
-  t2Keys=[tb.name,tb.short_name,'gb','en','england'].filter(Boolean).map(s=>String(s).toLowerCase());
+  const ta=r.teama||{name:'South Africa',short_name:'SA'},tb=r.teamb||{name:'Bangladesh',short_name:'BAN'};
+  t1Keys=[ta.name,ta.short_name,'za','south africa'].filter(Boolean).map(s=>String(s).toLowerCase());
+  t2Keys=[tb.name,tb.short_name,'bd','bangladesh'].filter(Boolean).map(s=>String(s).toLowerCase());
 
   const fBtns=$('squadFilters').children;
-  if(fBtns[1])fBtns[1].textContent=`${ta.name||'Australia'} (${ta.short_name||'AUS'})`;
-  if(fBtns[2])fBtns[2].textContent=`${tb.name||'England'} (${tb.short_name||'ENG'})`;
+  if(fBtns[1])fBtns[1].textContent=`${ta.name||'South Africa'} (${ta.short_name||'SA'})`;
+  if(fBtns[2])fBtns[2].textContent=`${tb.name||'Bangladesh'} (${tb.short_name||'BAN'})`;
 
   const comp=r.competition||{},venue=r.venue||{},weather=r.weather||{},pitch=r.pitch||{},toss=r.toss||{},
   innings=Array.isArray(r.innings)?r.innings:[],
@@ -236,7 +236,7 @@ function renderData(payload,stamp){
   const inn=innings.find(i=>Number(i.number)===selectedInn)||innings.find(i=>Number(i.number)===liveNum)||innings[innings.length-1]||{},
   eq=inn.equations||{},beforeStart=remMs()>0,
   statusStr=beforeStart?'UPCOMING':String(r.status_str||'Live'),
-  gameState=beforeStart?'2nd Dec, 1:45 PM IST':String(r.game_state_str||''),
+  gameState=beforeStart?'4 Dec, 5:00 PM IST':String(r.game_state_str||''),
   isLive=!beforeStart&&/^live$/i.test(statusStr)&&!/delay|rain|interrupted/i.test(gameState+' '+statusStr);
 
   $('statusStr').textContent=statusStr.toUpperCase();
@@ -245,13 +245,13 @@ function renderData(payload,stamp){
 
   const title=r.title||`${ta.name} vs ${tb.name}`;
   $('matchTitle').textContent=r.subtitle?`${title} · ${r.subtitle}`:title;
-  $('matchNote').textContent=[comp.title,r.match_number?`Match #${r.match_number}`:'',r.format_str].filter(Boolean).join(' · ')||'T20I · 2nd Dec, 1:45 PM IST';
+  $('matchNote').textContent=[comp.title,r.match_number?`Match #${r.match_number}`:'',r.format_str].filter(Boolean).join(' · ')||'ODI · 4 Dec, 5:00 PM IST';
 
   const notes=[];
-  for(const item of(beforeStart?[r.status_note||'Starts 2nd Dec, 1:45 PM IST',toss.text]:[r.status_note,toss.text,r.live])){
+  for(const item of(beforeStart?[r.status_note||'Starts 4 Dec, 5:00 PM IST',toss.text]:[r.status_note,toss.text,r.live])){
     if(!item)continue;
-    const norm=String(item).trim().toLowerCase().replace(/\beng\b/g,'england');
-    if(!notes.some(x=>{const e=x.toLowerCase().replace(/\beng\b/g,'england');return e===norm||e.includes(norm)||norm.includes(e);})){
+    const norm=String(item).trim().toLowerCase().replace(/\bban\b/g,'bangladesh');
+    if(!notes.some(x=>{const e=x.toLowerCase().replace(/\bban\b/g,'bangladesh');return e===norm||e.includes(norm)||norm.includes(e);})){
       notes.push(String(item).trim());
     }
   }
@@ -296,9 +296,9 @@ function renderData(payload,stamp){
   if(lwStr)lines.push(`<div><strong>Last Wicket:</strong> ${esc(lwStr)}</div>`);
   if(mNotes.length)lines.push(`<div><strong>Match Notes:</strong> <span class="chips">${mNotes.map(n=>`<span class="chip">${esc(n)}</span>`).join('')}</span></div>`);
   if(dnb.length)lines.push(`<div><strong>Yet to Bat:</strong> ${esc(dnb.join(', '))}</div>`);
-  $('extraInfo').innerHTML=lines.join('<div style="height:8px"></div>')||'<div><strong>Status:</strong> Countdown active until 2 Dec, 1:45 PM IST</div>';
+  $('extraInfo').innerHTML=lines.join('<div style="height:8px"></div>')||'<div><strong>Status:</strong> Countdown active until 4 Dec, 5:00 PM IST</div>';
 
-  $('startIstLabel').textContent=r.date_start_ist||'2026-12-02 13:45:00';
+  $('startIstLabel').textContent=r.date_start_ist||'2026-12-04 17:00:00';
   $('conditionsGrid').innerHTML=`<div class="metric"><div class="metric-label">Venue</div><div class="metric-val">${esc([venue.name,venue.location,venue.country].filter(Boolean).join(', ')||'—')}</div></div><div class="metric"><div class="metric-label">Weather</div><div class="metric-val">${esc(weather.weather_desc?`${weather.weather_desc}${weather.temp!==undefined?' ('+weather.temp+'°C)':''} · Hum ${weather.humidity??'—'}%`:'—')}</div></div><div class="metric"><div class="metric-label">Pitch</div><div class="metric-val">${esc([pitch.pitch_condition,pitch.batting_condition].filter(Boolean).join(' · ')||'—')}</div></div><div class="metric"><div class="metric-label">Bowling Surface</div><div class="metric-val">${esc([pitch.pace_bowling_condition,pitch.spine_bowling_condition].filter(Boolean).join(' · ')||'—')}</div></div>`;
 
   players=Array.isArray(r.players)?r.players:[];
