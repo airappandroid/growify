@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#0b1020">
 <title>Cricket Voice Commentary</title>
 <style>
-
 :root{
  --bg:#080d18;--surface:#111b2d;--surface2:#17243a;--surface3:#202f49;
  --text:#f7f9ff;--muted:#9aabc5;--accent:#ff875c;--accent2:#ffb184;
@@ -21,7 +20,6 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .topline{display:flex;align-items:center;justify-content:space-between;gap:8px;width:min(100%,650px);margin:auto}
 .brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
 .brand-icon{width:34px;height:34px;flex-shrink:0;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#ffad82,#f56e48);box-shadow:0 6px 18px rgba(255,125,83,.26)}
-.logo{width:46px;height:46px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#ffad82,#f56e48);font-size:24px;box-shadow:0 8px 25px rgba(255,125,83,.23)}
 .name{font-size:clamp(16px,4.5vw,20px);font-weight:900;letter-spacing:-.5px;line-height:1.18;white-space:normal;word-break:break-word}
 .actions{display:flex;gap:6px;flex-shrink:0}
 .icon-btn{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:#17243a;border:1px solid var(--line);color:#eaf0ff}
@@ -29,9 +27,6 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .match-switch button{min-height:42px;padding:9px 8px;border:1px solid var(--line);border-radius:13px;background:#17243a;color:#c5d2e8;font-size:11px;font-weight:850;line-height:1.25}
 .match-switch button.active{background:linear-gradient(105deg,#ffad82,#ff7954);border-color:transparent;color:#1b1c25;box-shadow:0 7px 18px rgba(255,126,83,.16)}
 .container{width:min(100%,650px);margin:auto;padding:22px 15px 30px}
-.eyebrow{font-size:10px;letter-spacing:1.7px;color:var(--accent2);font-weight:900;text-transform:uppercase;margin:4px 0 8px}
-.page-title{font-size:23px;font-weight:900;letter-spacing:-.8px;margin:0 0 5px}
-.page-subtitle{font-size:12px;color:var(--muted);margin:0 0 18px}
 .card{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:linear-gradient(145deg,rgba(25,39,62,.97),rgba(14,23,39,.98));box-shadow:0 20px 55px rgba(0,0,0,.28)}
 .match-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:15px 17px;border-bottom:1px solid var(--line);background:linear-gradient(100deg,rgba(255,135,92,.12),rgba(122,157,230,.06))}
 .match-head-left{display:flex;flex-direction:column;min-width:0}
@@ -66,7 +61,6 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .close-btn{background:#30415d;border:0;color:white;border-radius:10px;padding:7px 12px;font-size:18px}
 .modal p{color:#d3dbea;font-size:13px;line-height:1.7;margin:15px 0 0}
 @media(max-width:360px){.container{padding:17px 11px 24px}.topbar{padding-left:10px;padding-right:10px}.brand{gap:7px}.brand-icon{width:30px;height:30px;border-radius:9px}.brand-icon svg{width:18px;height:18px}.name{font-size:15.5px;letter-spacing:-.4px}.actions{gap:5px}.icon-btn{width:33px;height:33px}.stats{gap:5px}.stat{padding:10px 6px}}
-
 </style>
 </head>
 <body>
@@ -108,12 +102,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </header>
 
 <main class="container">
-  
   <section class="card">
     <div class="match-head">
       <div class="match-head-left">
-        <div class="live"><span class="dot" id="liveDot"></span><span class="live-text" id="liveLabel">MATCH UPDATE</span><span class="status" id="status">4 Dec, 5:00 PM IST</span></div>
-        <div class="note" id="matchNote">SOUTH AFRICA vs BANGLADESH · 2nd ODI · 4 Dec · 5:00 PM IST</div>
+        <div class="live"><span class="dot" id="liveDot"></span><span class="live-text" id="liveLabel">MATCH UPDATE</span><span class="status" id="status">LIVE</span></div>
+        <div class="note" id="matchNote">SOUTH AFRICA vs BANGLADESH · 2nd ODI</div>
       </div>
       <button class="inline-audio-btn" id="audioBtn" type="button" aria-label="South Africa vs Bangladesh, 2nd ODI Audio Commentary">🎙️ Audio</button>
     </div>
@@ -123,8 +116,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     <div id="scoreContent" class="center">Loading live score...</div>
     <button class="scorecard-btn" id="scorecardBtn" type="button">Full Scorecard →</button>
   </section>
-  
-  
+
   <div class="footer" id="updated">Cricket Voice Commentary</div>
 </main>
 
@@ -143,14 +135,12 @@ For privacy questions, contact the app developer: aminurmarch4@gmail.com</p>
 
 const MATCHES={
   sabang:{
-    url:'https://bdcr.aminurmarch.workers.dev/?id=98454',
-    id:'98454',
+    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a6f433878dcf06570315670',
+    id:'6a6f433878dcf06570315670',
     name:'South Africa vs Bangladesh, 2nd ODI',
     team1:{flag:'🇿🇦',name:'South Africa',code:'SA'},
     team2:{flag:'🇧🇩',name:'Bangladesh',code:'BAN'},
-    fallback:'SOUTH AFRICA vs BANGLADESH · 2nd ODI · 4 Dec · 5:00 PM IST',
-    startLabel:'4 Dec, 5:00 PM IST',
-    startIso:'2026-12-04T17:00:00+05:30'
+    fallback:'SOUTH AFRICA vs BANGLADESH · 2nd ODI'
   },
   nzind:{
     url:'https://bdcr.aminurmarch.workers.dev/?id=98450',
@@ -159,72 +149,26 @@ const MATCHES={
     team1:{flag:'🇳🇿',name:'New Zealand',code:'NZ'},
     team2:{flag:'🇮🇳',name:'India',code:'IND'},
     fallback:'NEW ZEALAND vs INDIA · 2nd Test · Match Drawn',
-    startLabel:'',
-    startIso:'',
     forceDraw:true,
     drawNote:'Match Drawn · New Zealand vs India, 2nd Test'
   }
 };
-const REFRESH_MS=2 * 60 * 1000; // Auto-refresh score every 2 minutes
+const REFRESH_MS=2 * 60 * 1000;
 let currentMatch=MATCHES.sabang;
-let latestData=null;
-let countdownReachedZero=false;
 const $=id=>document.getElementById(id);
-const text=v=>(v===null||v===undefined||v===''?'—':String(v));
+const isValidVal=v=>v!==undefined && v!==null && String(v).trim()!=='' && String(v).trim()!=='—';
+const text=v=>(isValidVal(v)?String(v).trim():'—');
 const esc=v=>text(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-const first=(...values)=>values.find(v=>v!==undefined&&v!==null&&v!=='');
+const first=(...values)=>values.find(v=>isValidVal(v));
 let busy=false,hasData=false,controller=null;
 
-function formatCountdown(ms){
-  const totalSec=Math.max(0,Math.floor(ms/1000));
-  const h=Math.floor(totalSec/3600);
-  const m=Math.floor((totalSec%3600)/60);
-  const s=totalSec%60;
-  if(h>0){
-    return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
-  }
-  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
-}
-
-function isMatchBeforeStart(match=currentMatch){
-  if(!match || !match.startIso)return false;
-  const diff=new Date(match.startIso).getTime()-Date.now();
-  return diff>0;
-}
-
-function renderCountdownView(){
-  const diff=new Date(currentMatch.startIso).getTime()-Date.now();
-  const label=currentMatch.startLabel || 'Match Time';
-  $('timerBar').hidden=false;
-  $('matchTimer').textContent=formatCountdown(diff);
-  setStatusBadge('MATCH UPDATE', label, 'var(--yellow)');
-  $('matchNote').textContent=currentMatch.fallback;
-  $('scoreContent').className='center';
-  $('scoreContent').innerHTML=
-    '<div class="innings">'+
-      '<div class="teamline"><div><div class="team">'+esc(currentMatch.name)+'</div><div class="small">Starts at '+esc(label)+'</div></div><div class="score">'+esc(formatCountdown(diff))+'</div></div>'+
-    '</div>';
-}
-
-function syncMatchTimer(){
-  if(!currentMatch || !currentMatch.startIso){
-    $('timerBar').hidden=true;
-    return;
-  }
-  const diff=new Date(currentMatch.startIso).getTime()-Date.now();
-  if(diff>0){
-    countdownReachedZero=false;
-    renderCountdownView();
-  }else{
-    $('timerBar').hidden=true;
-    if(!countdownReachedZero){
-      countdownReachedZero=true;
-      if(latestData){
-        render(latestData);
-      }
-      update();
-    }
-  }
+function extractMatchPayload(data){
+  return data?.responseData?.result ||
+         data?.response?.responseData?.result ||
+         data?.response ||
+         data?.data ||
+         data?.result ||
+         data;
 }
 
 function syncMatchAudioButton(){
@@ -249,7 +193,7 @@ function setStatusBadge(liveLabelText, statusText, dotColor){
 function selectMatch(key){
   const next=MATCHES[key];
   if(!next||next===currentMatch)return;
-  currentMatch=next;hasData=false;latestData=null;countdownReachedZero=false;
+  currentMatch=next;hasData=false;
   if(controller)controller.abort();
   controller=null;busy=false;
   $('matchSABANG').classList.toggle('active',key==='sabang');
@@ -257,19 +201,16 @@ function selectMatch(key){
   $('matchSABANG').setAttribute('aria-pressed',String(key==='sabang'));
   $('matchNZIND').setAttribute('aria-pressed',String(key==='nzind'));
   syncMatchAudioButton();
-  if(isMatchBeforeStart(currentMatch)){
-    renderCountdownView();
-  }else if(currentMatch.forceDraw){
-    $('timerBar').hidden=true;
+  $('timerBar').hidden=true;
+  if(currentMatch.forceDraw){
     setStatusBadge('MATCH DRAWN', 'DRAW', 'var(--yellow)');
     $('matchNote').textContent=currentMatch.drawNote || currentMatch.fallback;
-    $('scoreContent').className='center';$('scoreContent').textContent='Loading match score...';
   }else{
-    $('timerBar').hidden=true;
     setStatusBadge('MATCH UPDATE', 'Loading...', 'var(--accent2)');
     $('matchNote').textContent=currentMatch.fallback;
-    $('scoreContent').className='center';$('scoreContent').textContent='Loading match score...';
   }
+  $('scoreContent').className='center';
+  $('scoreContent').textContent='Loading match score...';
   $('scorecardBtn').textContent='Full Scorecard →';
   update();
 }
@@ -290,27 +231,14 @@ $('privacyModal').onclick=e=>{if(e.target===$('privacyModal'))showPrivacy(false)
 document.addEventListener('keydown',e=>{if(e.key==='Escape')showPrivacy(false);});
 
 function render(data){
-  const m = data?.responseData?.result ||
-            data?.response?.responseData?.result ||
-            data?.response ||
-            data?.data ||
-            data?.result ||
-            data;
-
+  const m = extractMatchPayload(data);
   if(!m || typeof m !== 'object') throw new Error('Invalid match response');
 
   const apiTime = data?.datetime || data?.modified;
   $('updated').textContent = 'Last updated: '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})+(apiTime?' · Feed: '+esc(apiTime):'');
-
-  if(isMatchBeforeStart(currentMatch)){
-    renderCountdownView();
-    return;
-  }
-
   $('timerBar').hidden=true;
 
   const teamsObj = m.teams && !Array.isArray(m.teams) ? m.teams : null;
-  const teamsArr = Array.isArray(m.teams) ? m.teams : null;
   const settings = m.settingObj || {};
   const currentTeamKey = String(settings.currentTeam || '').toLowerCase() ||
     (Number(m.currentBattingOrder) === 2 ? 'b' : 'a');
@@ -326,8 +254,8 @@ function render(data){
     const activeTeam = currentTeamKey === 'b' ? teamB : teamA;
     const otherTeam = currentTeamKey === 'b' ? teamA : teamB;
 
-    batting = first(activeTeam.name,activeTeam.shortName,batting,'—');
-    bowling = first(otherTeam.name,otherTeam.shortName,bowling,'—');
+    batting = first(activeTeam.name,activeTeam.shortName,batting,currentMatch.team1.name);
+    bowling = first(otherTeam.name,otherTeam.shortName,bowling,currentMatch.team2.name);
 
     const scoreKey = `${currentTeamKey || 'a'}_${currentInning}_score`;
     let inningScore = activeTeam[scoreKey];
@@ -348,41 +276,12 @@ function render(data){
     scoreWickets = first(inningScore.wickets,inningScore.wicket);
     overs = first(inningScore.overs,inningScore.over);
     rr = first(inningScore.run_rate,inningScore.runrate,m.now?.run_rate);
-    rrr = first(inningScore.required_run_rate,inningScore.required_run_rate,m.now?.req_run_rate);
-
-    const readyScore = first(inningScore.run_str,inningScore.score_str);
-    if(readyScore){
-      const parsed = String(readyScore).match(/(\d+)\s*\/\s*(\d+)/);
-      if(parsed){
-        scoreRuns = parsed[1];
-        scoreWickets = parsed[2];
-      }
-      const overMatch = String(readyScore).match(/\bin\s+([0-9]+(?:\.[0-9]+)?)/i);
-      if(overMatch) overs = overMatch[1];
-    }
-  }else{
-    const s = m.live_score || m.live_inning?.equations || m.score || {};
-    scoreRuns = first(s.runs,m.runs);
-    scoreWickets = first(s.wickets,m.wickets);
-    overs = first(s.overs,m.overs);
-    rr = first(s.runrate,s.run_rate,s.crr,m.live_inning?.equations?.runrate,m.now?.run_rate);
-    rrr = first(s.required_run_rate,s.rrr,m.now?.req_run_rate);
-
-    if(teamsArr && teamsArr.length >= 2){
-      const batTid = m.live_inning?.batting_team_id;
-      const bowlTid = m.live_inning?.fielding_team_id;
-      const batTeam = teamsArr.find(t => String(t.tid) === String(batTid)) ||
-                      teamsArr.find(t => t.title === batting || t.abbr === batting);
-      const bowlTeam = teamsArr.find(t => String(t.tid) === String(bowlTid)) ||
-                       teamsArr.find(t => t.title === bowling || t.abbr === bowling);
-      if(!batting && batTeam) batting = first(batTeam.title,batTeam.abbr);
-      if(!bowling && bowlTeam) bowling = first(bowlTeam.title,bowlTeam.abbr);
-    }
+    rrr = first(inningScore.required_run_rate,m.now?.req_run_rate);
   }
 
-  const state = first(m.status_str,m.match_status,m.status,'Live');
+  const state = first(m.status,m.status_str,m.match_status);
   const gameState = String(first(m.game_state_str,m.match_state,''));
-  const rawNote = first(m.status_note,m.announcement1,m.note,m.match_title,m.title,'Match update');
+  const rawNote = first(m.announcement1,m.status_note,m.equation,m.result,m.note,currentMatch.fallback);
   const combinedText = [state, gameState, rawNote].map(v => String(v || '')).join(' ');
 
   const isDraw = Boolean(currentMatch.forceDraw) || /\bmatch\s+drawn\b|\bgame\s+drawn\b|\bmatch\s+draw\b|\bdraw\b/i.test(combinedText);
@@ -390,13 +289,13 @@ function render(data){
   const isRainDelay = !isCompleted && /\brain\s*delay\b|\bweather\s*delay\b|\bstopped\s*due\s*to\s*rain\b/i.test(combinedText);
   const inningBreak = !isCompleted && /inning\s*break|innings\s*break/i.test(gameState+' '+String(rawNote));
   const isStumps = !isCompleted && /\bstumps\b|\bday\s*end\b|\bend\s*of\s*day\b/i.test(String(state)+' '+gameState+' '+String(rawNote));
-  const statusText = String(state).toLowerCase()+' '+gameState.toLowerCase();
-  const live = !isCompleted && !isRainDelay && !isStumps && !inningBreak && /live|ongoing|in progress|started/i.test(statusText);
+  const statusText = String(state || '').toLowerCase()+' '+gameState.toLowerCase();
+  const live = !isCompleted && !isRainDelay && !isStumps && !inningBreak && /live|started|ongoing|in progress/i.test(statusText);
 
-  const hasScore = scoreRuns !== undefined && scoreWickets !== undefined && scoreRuns !== '' && scoreWickets !== '';
+  const hasScore = isValidVal(scoreRuns) && isValidVal(scoreWickets);
 
   let nextLiveLabel = 'MATCH UPDATE';
-  let nextStatus = text(state).toUpperCase();
+  let nextStatus = isValidVal(state) ? String(state).trim().toUpperCase() : '';
   let nextDot = '#8996b2';
   let displayNote = text(rawNote);
 
@@ -423,7 +322,7 @@ function render(data){
     nextDot = 'var(--yellow)';
   }else if(live){
     nextLiveLabel = 'LIVE';
-    nextStatus = text(state).toUpperCase();
+    nextStatus = 'STARTED';
     nextDot = 'var(--green)';
   }
 
@@ -431,28 +330,32 @@ function render(data){
   $('matchNote').textContent = displayNote;
 
   const score = hasScore
-    ? String(scoreRuns)+'/'+String(scoreWickets)
+    ? String(scoreRuns).trim()+'/'+String(scoreWickets).trim()
     : '—';
-  const showRRR = !isCompleted && rrr !== undefined && rrr!=='' && Number.isFinite(Number(rrr)) && Number(rrr)>0;
-  const rrDisplay = (rr !== undefined && rr !== '') ? rr : '—';
+  const showRRR = !isCompleted && isValidVal(rrr) && Number.isFinite(Number(rrr)) && Number(rrr)>0;
+  const rrDisplay = isValidVal(rr) ? rr : '—';
+  const metaBits = [
+    isValidVal(overs) ? 'Overs: '+esc(overs) : '',
+    isValidVal(m.powerplay) ? 'Powerplay: '+esc(m.powerplay) : ''
+  ].filter(Boolean).join(' · ');
 
   $('scoreContent').className = '';
   $('scoreContent').innerHTML =
     '<div class="innings">'+
-      '<div class="teamline"><div><div class="team">'+esc(batting || 'Batting team')+'</div><div class="small">Batting</div></div><div class="score">'+esc(score)+'</div></div>'+
-      (overs!==undefined && overs!==''?'<div class="small">Overs: '+esc(overs)+'</div>':'')+
+      '<div class="teamline"><div><div class="team">'+esc(batting)+'</div><div class="small">Batting</div></div><div class="score">'+esc(score)+'</div></div>'+
+      (metaBits?'<div class="small">'+metaBits+'</div>':'')+
       '<div class="stats">'+
         '<div class="stat"><div class="stat-label">Run Rate</div><div class="stat-value">'+esc(rrDisplay)+'</div></div>'+
         '<div class="stat"><div class="stat-label">Required RR</div><div class="stat-value">'+(showRRR?esc(rrr):'—')+'</div></div>'+
       '</div>'+
-      '<div class="small">Bowling: '+esc(bowling || '—')+'</div>'+
+      '<div class="small">Bowling: '+esc(bowling)+'</div>'+
     '</div>';
 
   $('scorecardBtn').textContent='Full Scorecard →';
 }
 
 async function update(){
-  if(busy||document.hidden||isMatchBeforeStart(currentMatch))return;
+  if(busy||document.hidden)return;
   busy=true;
   const requestedMatch=currentMatch;
   const requestController=new AbortController();
@@ -463,22 +366,17 @@ async function update(){
     if(!res.ok)throw new Error('HTTP '+res.status);
     const data=await res.json();
     if(currentMatch!==requestedMatch)return;
-    const m=data && (data.responseData?.result || data.response?.responseData?.result || data.response || data.data || data.result || data);
+    const m=extractMatchPayload(data);
     if(!m||typeof m!=='object') throw new Error('Invalid match response');
-    latestData=data;
     render(data);
     hasData=true;
   }catch(e){
     if(currentMatch!==requestedMatch)return;
-    if(isMatchBeforeStart(currentMatch)){
-      renderCountdownView();
-      return;
-    }
     if(hasData){
       $('updated').textContent='Connection issue — showing last available score';
     }else{
       $('scoreContent').className='center';
-      $('scoreContent').innerHTML='<div class="innings"><div class="teamline"><div><div class="team">'+esc(requestedMatch.name)+'</div><div class="small">Score currently unavailable</div></div><div class="score">—</div></div></div>';
+      $('scoreContent').innerHTML='<div class="innings"><div class="teamline"><div><div class="team">'+esc(requestedMatch.name)+'</div><div class="small">Score currently unavailable ('+esc(e && e.message ? e.message : 'fetch failed')+')</div></div><div class="score">—</div></div></div>';
       $('matchNote').textContent=requestedMatch.fallback;
       if(requestedMatch.forceDraw){
         setStatusBadge('MATCH DRAWN', 'DRAW', 'var(--yellow)');
@@ -493,13 +391,10 @@ async function update(){
 }
 
 syncMatchAudioButton();
-syncMatchTimer();
 update();
-setInterval(syncMatchTimer,1000);
 setInterval(update,REFRESH_MS);
 document.addEventListener('visibilitychange',()=>{
-  syncMatchTimer();
-  if(!document.hidden && !isMatchBeforeStart(currentMatch))update();
+  if(!document.hidden)update();
 });
 })();
 </script>
