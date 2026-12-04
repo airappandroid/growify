@@ -59,7 +59,7 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
     <div class="status-row">
       <span class="dot" id="statusDot"></span>
       <span id="statusStr">LIVE</span>
-      <span class="status-sub" id="gameState">· 1ST INNINGS</span>
+      <span class="status-sub" id="gameState">· CURRENT INNINGS</span>
       <span class="updated-top" id="updatedTop">Syncing...</span>
     </div>
     <div class="match-title" id="matchTitle">South Africa vs Bangladesh</div>
@@ -163,7 +163,7 @@ const INITIAL_DATA={
   }
 };
 
-let busy=false,latestPayload=INITIAL_DATA,latestStamp='',selectedInnIndex=0;
+let busy=false,latestPayload=INITIAL_DATA,latestStamp='',selectedInnIndex=null,userPickedInn=false;
 
 function extractResult(payload){
   if(!payload||typeof payload!=='object')return null;
@@ -189,14 +189,18 @@ function inningLabel(inn,idx){
   return `${meta.short} Innings ${num}`;
 }
 
-function renderData(payload,stamp){
+function renderData(payload,stamp,{forceLatest=false}={}){
   latestPayload=payload;
   if(stamp)latestStamp=stamp;
   const r=extractResult(payload);
   if(!r||typeof r!=='object')return;
 
   const innList=Array.isArray(r.innings_batting_order)?r.innings_batting_order:(Array.isArray(r.innings)?r.innings:[]);
-  if(selectedInnIndex>=innList.length)selectedInnIndex=Math.max(0,innList.length-1);
+  const currentIdx=Math.max(0,innList.length-1);
+
+  if(forceLatest || !userPickedInn || selectedInnIndex===null || selectedInnIndex>=innList.length){
+    selectedInnIndex=currentIdx;
+  }
 
   const tabsEl=$('inningTabs');
   if(innList.length>1){
@@ -208,10 +212,11 @@ function renderData(payload,stamp){
 
   const inn=innList[selectedInnIndex]||innList[0]||{};
   const meta=teamMetaFromKey(inn.key);
+  const isCurrentInn=selectedInnIndex===currentIdx;
   const title=r.title||'South Africa vs Bangladesh';
 
   $('statusStr').textContent='LIVE';
-  $('gameState').textContent=inn.key?`· ${String(inn.key).toUpperCase()}`:'· LIVE SCORECARD';
+  $('gameState').textContent=inn.key?`· ${String(inn.key).toUpperCase()}${isCurrentInn?' · CURRENT':''}`:'· CURRENT INNINGS';
   $('statusDot').style.background=$('statusStr').style.color='var(--green)';
   $('matchTitle').textContent=title;
   $('matchNote').textContent=`${inningLabel(inn,selectedInnIndex)} · ${meta.bat} batting vs ${meta.bowl}`;
@@ -285,6 +290,7 @@ function renderData(payload,stamp){
 $('inningTabs').addEventListener('click',e=>{
   const btn=e.target.closest('.filter-btn');
   if(!btn)return;
+  userPickedInn=true;
   selectedInnIndex=Number(btn.dataset.idx)||0;
   if(latestPayload)renderData(latestPayload,latestStamp);
 });
@@ -299,7 +305,7 @@ async function fetchMatch(){
     const json=await res.json();
     const resObj=extractResult(json);
     if(!resObj||typeof resObj!=='object')throw new Error('Invalid payload');
-    renderData(json,json.datetime||json.modified);
+    renderData(json,json.datetime||json.modified,{forceLatest:true});
   }catch(_){
     $('updatedTop').textContent='Pending · 2m';
   }finally{
@@ -308,7 +314,7 @@ async function fetchMatch(){
   }
 }
 
-renderData(INITIAL_DATA);
+renderData(INITIAL_DATA,null,{forceLatest:true});
 fetchMatch();
 setInterval(fetchMatch,REFRESH_MS);
 document.addEventListener('visibilitychange',()=>{
