@@ -2,515 +2,803 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d19">
-<title>Sydney Sixers Women vs Perth Scorchers Women — Live Scorecard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>All UK Radio</title>
 <style>
 :root{
-  --bg:#080d19;--card:#111a2b;--card2:#18243a;--text:#f5f7ff;
-  --muted:#91a0bb;--accent:#ff8757;--accent2:#ffb184;
-  --green:#4ade80;--yellow:#fbbf24;--line:rgba(255,255,255,.085);
+    color-scheme:dark;
+    --bg:#080d18;
+    --panel:#111a2b;
+    --panel2:#17243a;
+    --line:#202f45;
+    --text:#f5f8ff;
+    --muted:#9aabc2;
+    --blue:#4f8cff;
+    --cyan:#62d9e8;
+    --green:#36d399;
 }
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-.container{width:100%;max-width:680px;margin:0 auto;padding:16px 13px 32px}
-.match-card{background:#131f35;border:1px solid rgba(155,180,255,.15);border-radius:22px;padding:18px;margin-bottom:14px}
-.status-row{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:1px;color:var(--green)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0}
-.status-sub{color:#c8d4ea;font-weight:700;letter-spacing:.4px}
-.updated-top{margin-left:auto;color:var(--muted);font-weight:500;letter-spacing:0;white-space:nowrap}
-.match-title{font-size:19px;font-weight:850;margin-top:14px;line-height:1.3;letter-spacing:-.3px}
-.match-note{font-size:12px;color:#aebbd2;margin-top:5px;line-height:1.5}
-.banner-note{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,177,132,.1);border:1px solid rgba(255,177,132,.25);color:var(--accent2);font-size:12px;font-weight:700}
-.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:16px}
-.teams:empty{display:none}
-.team-box{min-width:0;background:#091120;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px}
-.team-head{display:flex;align-items:center;gap:8px}
-.team-logo{width:30px;height:30px;object-fit:contain;flex-shrink:0;border-radius:8px;background:rgba(255,255,255,.05);padding:2px}
-.team-name{font-size:13px;font-weight:800;overflow-wrap:anywhere}
-.team-role{font-size:10px;color:var(--accent2);font-weight:700;margin-top:2px}
-.team-score{font-size:19px;font-weight:900;margin-top:9px;font-variant-numeric:tabular-nums;color:var(--text)}
-.inn-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.inn-tab{flex:1 1 160px;border:1px solid var(--line);background:var(--card);color:#c5d2e8;border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer}
-.inn-tab.active{background:#ff8d63;border-color:transparent;color:#1b1c25}
-.inn-tab-title{font-size:12px;font-weight:800;line-height:1.25}
-.inn-tab-sub{font-size:11px;font-weight:700;opacity:.85;margin-top:2px;font-variant-numeric:tabular-nums}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;overflow:hidden;margin-bottom:14px;contain:layout style}
-.panel-head{padding:13px 14px;background:#18253c;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
-.panel-title{font-weight:800;font-size:14px}
-.panel-meta{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:12px}
-.score-table th{background:rgba(255,255,255,.025);color:var(--muted);font-size:10px;font-weight:700;text-align:right;padding:10px 6px;white-space:nowrap}
-.score-table td{padding:11px 6px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
-.score-table th:first-child,.score-table td:first-child{text-align:left;padding-left:14px}
-.score-table th:last-child,.score-table td:last-child{padding-right:14px}
-.player-name{font-weight:750;color:var(--text)}
-.player-sub{font-size:10px;color:var(--muted);margin-top:2px;font-weight:600}
-.player-sub.not-out{color:var(--green);font-weight:700}
-.yet-to-bat{padding:12px 14px;font-size:12px;color:#aebbd2;line-height:1.55;border-top:1px solid var(--line)}
-.yet-to-bat:empty{display:none}
-.footer{text-align:center;color:#7686a3;font-size:11px;padding:12px 6px 20px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html{background:var(--bg)}
+body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:linear-gradient(180deg,#101a2c 0,#080d18 220px);
+    color:var(--text);
+    min-height:100vh;
+    padding-bottom:24px;
+    font-size:14px;
+}
+.container{width:100%;max-width:520px;margin:0 auto}
+
+/* Sticky App Header */
+.app-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 16px;
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:#0b1220;
+    border-bottom:1px solid var(--line);
+}
+.header-brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;letter-spacing:-.4px}
+.header-brand:before{content:"";width:4px;height:22px;border-radius:4px;background:var(--cyan)}
+.header-actions{display:flex;gap:8px}
+.header-btn{
+    width:38px;
+    height:38px;
+    border-radius:12px;
+    background:var(--panel2);
+    border:1px solid #2b3c55;
+    color:#e4edff;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    cursor:pointer;
+}
+.header-btn svg{width:17px;height:17px}
+
+/* Privacy Modal */
+.modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    z-index:100;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+}
+.modal-overlay.active{display:flex}
+.modal-box{
+    background:var(--panel);
+    border:1px solid #2b3c55;
+    border-radius:18px;
+    width:100%;
+    max-width:400px;
+    color:#cbd7e8;
+    overflow:hidden;
+    font-size:13px;
+    line-height:1.6;
+}
+.modal-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--panel2);font-weight:750;color:#f4f7ff}
+.modal-close{background:none;border:0;color:#b5c5db;font-size:24px;cursor:pointer;line-height:1;padding:0 4px}
+.modal-body{padding:16px;max-height:60vh;overflow-y:auto}
+.modal-body p{margin-bottom:10px}
+.modal-body p:last-child{margin-bottom:0}
+
+.section{padding:0 14px;margin-top:20px}
+.title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;letter-spacing:-.2px;margin-bottom:11px}
+
+/* Top Banner */
+.top-banner{padding:10px 12px 0;text-decoration:none;display:block}
+.banner-card{
+    background:linear-gradient(145deg,#16263d 0%,#0e1726 100%);
+    border:1px solid rgba(98,217,232,0.22);
+    border-radius:16px;
+    padding:12px 14px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+.banner-top-row,.banner-bottom-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.banner-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    background:rgba(98,217,232,0.12);
+    border:1px solid rgba(98,217,232,0.25);
+    color:#72e5f4;
+    font-size:9.5px;
+    font-weight:800;
+    padding:3px 8px;
+    border-radius:999px;
+    text-transform:uppercase;
+    letter-spacing:.4px;
+}
+.banner-tag.live{
+    background:rgba(255,68,88,0.14);
+    border-color:rgba(255,68,88,0.4);
+    color:#ff6b7e;
+}
+.banner-dot{
+    width:6px;
+    height:6px;
+    background:#ff4458;
+    border-radius:50%;
+    display:none;
+}
+.banner-time{font-size:11px;color:#a5b9d3;font-weight:700;white-space:nowrap}
+.banner-title{font-size:15px;font-weight:800;color:#fff;line-height:1.25;letter-spacing:-.2px;overflow-wrap:anywhere}
+.banner-score-box{display:flex;align-items:center;min-width:0;flex:1}
+.banner-score{font-size:11.5px;color:#7ce8f6;font-weight:750;line-height:1.35}
+.score-line{
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+}
+.score-line.sub{color:#b5e3ee}
+.banner-station-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    color:#8da5c4;
+    font-size:11px;
+    font-weight:650;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.mini-wave{display:flex;align-items:flex-end;gap:2.5px;height:11px}
+.mini-wave span{width:2.5px;background:var(--cyan);border-radius:2px}
+.mini-wave span:nth-child(1){height:55%}
+.mini-wave span:nth-child(2){height:100%}
+.mini-wave span:nth-child(3){height:65%}
+.banner-actions{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+.banner-score-btn{
+    display:none;
+    align-items:center;
+    gap:4px;
+    background:#172942;
+    border:1px solid rgba(98,217,232,0.35);
+    color:#7ce8f6;
+    font-size:11px;
+    font-weight:800;
+    padding:5.5px 10px;
+    border-radius:999px;
+    text-decoration:none;
+    flex-shrink:0;
+}
+.banner-cta{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    background:linear-gradient(135deg,#62d9e8 0%,#38bdf8 100%);
+    color:#041423;
+    font-size:11px;
+    font-weight:800;
+    padding:6px 12px;
+    border-radius:999px;
+    flex-shrink:0;
+}
+.banner-cta svg{width:10px;height:10px;fill:currentColor}
+
+/* Station Card */
+.station-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:15px;
+    padding:11px;
+    margin-bottom:8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    min-height:72px;
+}
+.station-logo{
+    width:47px;
+    height:47px;
+    border-radius:11px;
+    object-fit:cover;
+    margin-right:11px;
+    background:#1c2738;
+    flex-shrink:0;
+}
+.station-info{flex:1;min-width:0;padding-right:8px}
+.station-name{font-weight:750;font-size:13.5px;margin-bottom:4px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.playing-row{font-size:11px;color:var(--muted);display:flex;align-items:flex-start;line-height:1.35}
+.live-dot{width:6px;height:6px;background:var(--green);border-radius:50%;margin-right:6px;margin-top:4px;flex-shrink:0}
+.playing-text{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.play-btn{
+    width:44px;
+    height:44px;
+    border-radius:13px;
+    background:var(--blue);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    flex-shrink:0;
+}
+.play-btn:before{content:"";width:0;height:0;border-style:solid;border-width:6.5px 0 6.5px 10.5px;border-color:transparent transparent transparent #fff;margin-left:3px}
+
+/* View All */
+.view-all-card{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#15243a;
+    border:1px solid #273e5f;
+    border-radius:15px;
+    padding:13px;
+    margin-top:9px;
+    text-decoration:none;
+    color:#fff;
+}
+.view-all-title{font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:7px}
+.view-all-title svg{width:14px;height:14px;color:var(--cyan)}
+.view-all-sub{font-size:10.5px;color:#a9bad0;margin-top:3px}
+.view-all-arrow{width:30px;height:30px;border-radius:10px;background:#203857;display:inline-flex;align-items:center;justify-content:center;color:#d9f7ff}
+
+/* Daily UK Briefing shortcut */
+.daily-briefing-link{display:block;margin:11px 12px 0;text-decoration:none;color:inherit}
+.daily-briefing-card{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:12px 13px;
+    border-radius:15px;
+    background:linear-gradient(110deg,#162a45,#121f31);
+    border:1px solid #284766;
+}
+.daily-briefing-icon{
+    width:42px;
+    height:42px;
+    flex:0 0 42px;
+    border-radius:12px;
+    background:#1c3552;
+    color:var(--cyan);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.daily-briefing-icon svg{width:21px;height:21px}
+.daily-briefing-copy{min-width:0;flex:1}
+.daily-briefing-title{font-size:13.5px;font-weight:800;letter-spacing:-.2px;color:#fff;line-height:1.2}
+.daily-briefing-sub{font-size:10.5px;color:#b4c6dc;margin-top:3px}
+.daily-briefing-cta{font-size:9px;font-weight:800;letter-spacing:.4px;color:var(--cyan);margin-top:6px}
+.daily-briefing-arrow{width:28px;height:28px;flex:0 0 28px;border-radius:9px;background:#223c5d;color:#d9f7ff;display:flex;align-items:center;justify-content:center}
+.daily-briefing-arrow svg{width:14px;height:14px}
+
+@media(min-width:480px){
+    .section{padding-left:16px;padding-right:16px}
+    .top-banner{padding-left:16px;padding-right:16px}
+    .app-header{padding-left:18px;padding-right:18px}
+    .daily-briefing-link{margin-left:16px;margin-right:16px}
+}
 </style>
+<script src="https://vividh.pages.dev/bbc.js?v=1.1" defer onload="if(window.onBbcLoaded) window.onBbcLoaded();"></script>
 </head>
 <body>
-<main class="container">
-  <section class="match-card">
-    <div class="status-row">
-      <span class="dot" id="statusDot"></span>
-      <span id="statusStr">LIVE</span>
-      <span class="status-sub" id="gameState">· Play Ongoing</span>
-      <span class="updated-top" id="updatedTop">Syncing...</span>
-    </div>
-    <div class="match-title" id="matchTitle">Sydney Sixers Women vs Perth Scorchers Women</div>
-    <div class="match-note" id="matchNote">SS W vs PS W · T20</div>
-    <div class="banner-note" id="tossBanner">7/0 in 1.0 · RR 7.00</div>
-    <div class="teams" id="teamsGrid"></div>
-  </section>
 
-  <div class="inn-tabs" id="inningsTabs"></div>
+<div class="container">
+    <header class="app-header">
+        <div class="header-brand">📻 All UK Radio</div>
+        <div class="header-actions">
+            <a href="http://action_share" class="header-btn" aria-label="Share">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                </svg>
+            </a>
+            <button type="button" class="header-btn" id="privacyBtn" aria-label="Privacy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
 
-  <section class="panel">
-    <div class="panel-head">
-      <div class="panel-title">Batting</div>
-      <div class="panel-meta" id="batPanelMeta">Scorecard</div>
+    <!-- Top Banner (5 Sports Extra Dynamic Schedule) -->
+    <div class="top-banner" id="bannerLink">
+        <div class="banner-card">
+            <div class="banner-top-row">
+                <div class="banner-tag" id="bannerTagWrapper">
+                    <span class="banner-dot" id="bannerDot"></span>
+                    <span id="bannerTag">SPORTS EXTRA</span>
+                </div>
+                <div class="banner-time" id="bannerTime">Loading...</div>
+            </div>
+            <div class="banner-title" id="bannerTitle">5 Sports Extra</div>
+            <div class="banner-bottom-row">
+                <div class="banner-score-box">
+                    <div class="banner-score" id="bannerScore" style="display:none"></div>
+                    <div class="banner-station-badge" id="bannerStationBadge">
+                        <div class="mini-wave"><span></span><span></span><span></span></div>
+                        <span>BBC 5 Sports Extra</span>
+                    </div>
+                </div>
+                <div class="banner-actions">
+                    <a href="go:card" class="banner-score-btn" id="bannerScoreBtn" aria-label="Open Score Card">Score Card</a>
+                    <a href="go:BBC5E" class="banner-cta" id="bannerListenBtn">
+                        <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                        <span>Listen now</span>
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="table-wrap">
-      <table class="score-table">
-        <thead>
-          <tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>
-        </thead>
-        <tbody id="batBody"></tbody>
-      </table>
-    </div>
-    <div class="yet-to-bat" id="yetToBat"></div>
-  </section>
 
-  <section class="panel">
-    <div class="panel-head">
-      <div class="panel-title">Bowling</div>
-      <div class="panel-meta" id="bowlPanelMeta">Spell</div>
-    </div>
-    <div class="table-wrap">
-      <table class="score-table">
-        <thead>
-          <tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>Econ</th></tr>
-        </thead>
-        <tbody id="bowlBody"></tbody>
-      </table>
-    </div>
-  </section>
+    <!-- Daily UK Briefing shortcut -->
+    <a href="go:DAILYUK" class="daily-briefing-link" aria-label="Open Daily UK Briefing">
+        <div class="daily-briefing-card">
+            <div class="daily-briefing-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/>
+                    <path d="M4 5.5v16M8 7h8M8 11h8M8 15h5"/>
+                </svg>
+            </div>
+            <div class="daily-briefing-copy">
+                <div class="daily-briefing-title">Daily UK Briefing</div>
+                <div class="daily-briefing-sub">Latest UK News · Live Weather</div>
+                <div class="daily-briefing-cta">READ TODAY'S BRIEFING →</div>
+            </div>
+            <div class="daily-briefing-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </div>
+        </div>
+    </a>
 
-  <div class="footer" id="footerText">Auto refresh every 2 minutes</div>
-</main>
+    <!-- Popular Stations -->
+    <div class="section">
+        <div class="title">📻 Popular Stations</div>
+
+        <div class="station-card">
+            <img class="station-logo" src="https://ik.imagekit.io/sqt8ptw1k/images.jfif" alt="BBC 1" width="47" height="47" loading="lazy" decoding="async">
+            <div class="station-info">
+                <div class="station-name">BBC Radio 1</div>
+                <div class="playing-row"><span class="live-dot"></span><span id="bbc1" class="playing-text">Loading...</span></div>
+            </div>
+            <a href="go:BBC1" class="play-btn" aria-label="Play BBC Radio 1"></a>
+        </div>
+
+        <div class="station-card">
+            <img class="station-logo" src="https://ik.imagekit.io/sqt8ptw1k/images%20(2).jfif" alt="BBC 2" width="47" height="47" loading="lazy" decoding="async">
+            <div class="station-info">
+                <div class="station-name">BBC Radio 2</div>
+                <div class="playing-row"><span class="live-dot"></span><span id="bbc2" class="playing-text">Loading...</span></div>
+            </div>
+            <a href="go:BBC2" class="play-btn" aria-label="Play BBC Radio 2"></a>
+        </div>
+
+        <div class="station-card">
+            <img class="station-logo" src="https://ik.imagekit.io/sqt8ptw1k/images%20(3).jfif" alt="BBC 3" width="47" height="47" loading="lazy" decoding="async">
+            <div class="station-info">
+                <div class="station-name">BBC Radio 3</div>
+                <div class="playing-row"><span class="live-dot"></span><span id="bbc3" class="playing-text">Loading...</span></div>
+            </div>
+            <a href="go:BBC3" class="play-btn" aria-label="Play BBC Radio 3"></a>
+        </div>
+
+        <div class="station-card">
+            <img class="station-logo" src="https://ik.imagekit.io/sqt8ptw1k/images_pbUFCWT7Z.png" alt="BBC 4" width="47" height="47" loading="lazy" decoding="async">
+            <div class="station-info">
+                <div class="station-name">BBC Radio 4</div>
+                <div class="playing-row"><span class="live-dot"></span><span id="bbc4" class="playing-text">Loading...</span></div>
+            </div>
+            <a href="go:BBC4" class="play-btn" aria-label="Play BBC Radio 4"></a>
+        </div>
+
+        <div class="station-card">
+            <img class="station-logo" src="https://ik.imagekit.io/sqt8ptw1k/images%20(1).jfif" alt="BBC World Service" width="47" height="47" loading="lazy" decoding="async">
+            <div class="station-info">
+                <div class="station-name">BBC World Service</div>
+                <div class="playing-row"><span class="live-dot"></span><span id="bbcws" class="playing-text">Loading...</span></div>
+            </div>
+            <a href="go:BBCWS" class="play-btn" aria-label="Play BBC World Service"></a>
+        </div>
+
+        <a href="go:BBC_ALL" class="view-all-card">
+            <div>
+                <div class="view-all-title">
+                    Explore All Stations
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+                <div class="view-all-sub">100+ UK & BBC Stations</div>
+            </div>
+            <div class="view-all-arrow">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- Privacy Modal -->
+<div id="privacyModal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span>🔒 Privacy Policy</span>
+            <button type="button" class="modal-close" id="closeModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p><strong>Welcome to All UK Radio.</strong></p>
+            <p>This app provides access to publicly available radio streams and audio content. The app does not require you to create an account, and it does not directly ask you to provide personal information.</p>
+            <p>Radio streams and other content may be hosted by third parties. If the app displays advertisements or uses third-party services, those providers may collect technical information such as device or advertising identifiers under their own privacy policies.</p>
+            <p>You can contact us with privacy questions or requests. We will review and respond to your message.</p>
+            <p><strong>Contact Us:</strong> <a href="mailto:vividhbharati75@gmail.com" style="color:#62d9e8;">vividhbharati75@gmail.com</a></p>
+        </div>
+    </div>
+</div>
 
 <script>
-(function(){
-'use strict';
-
-const API_URL = 'https://cricvoice2.aminurmarch.workers.dev/?matchId=6a589ba45a2a46d5d3506fc7';
-const REFRESH_MS = 120000;
-
-const FALLBACK_DATA = {
-  statusCode: 1,
-  responseData: {
-    result: {
-      _id: '6a589ba45a2a46d5d3506fc7',
-      innings_batting_order: [
-        {
-          key: 'b_1',
-          runs: 7,
-          run_str: '7/0 in 1.0',
-          run_rate: '7.00',
-          wickets: 0,
-          extras: 0,
-          wide: 0,
-          noball: 0,
-          legbye: 0,
-          bye: 0,
-          penalty: 0,
-          overs: '1.0',
-          fall_of_wickets: [],
-          totalTime: 4,
-          yet_to_bat: [
-            { name: 'Sophie Devine', playerId: '61a8700414cc8cbc7554c776' },
-            { name: 'Freya Kemp', playerId: '62d74596f3f6e07b88eb44fc' },
-            { name: 'Mikayla Hinkley', playerId: '6210bde0dc9ed18aa4b01b2c' },
-            { name: 'Chloe Piparo', playerId: '6210bf6cdc9ed18aa4b02103' },
-            { name: 'Amy Edgar', playerId: '616b55ec14cc8cbc757c704e' },
-            { name: 'Chloe Ainsworth', playerId: '6530d8a5841d41794f9d666e' },
-            { name: 'Alana King', playerId: '6210bf62dc9ed18aa4b020e7' },
-            { name: 'Ruby Strange', playerId: '671da9ab68db1d60be0b49a4' },
-            { name: 'Lilly Mills', playerId: '6210be01dc9ed18aa4b01b86' }
-          ],
-          player_batting_order: [
-            {
-              fullname: 'Beth Mooney',
-              name: 'Beth Mooney',
-              mobileName: 'BL Mooney',
-              playerId: '61a8708f14cc8cbc7554c857',
-              batting: { dismissed: false, runs: 1, balls: 4, fours: 0, sixes: 0, strike_rate: 25, out_str: '' },
-              isWicketKeeper: true,
-              isCaptain: true,
-              isImpactPlayer: false,
-              isConcussionPlayer: false
-            },
-            {
-              fullname: 'Ines Mckeon',
-              name: 'Ines Mckeon',
-              mobileName: 'IY Mckeon',
-              playerId: '651e6c6b6a580fbe353b00ab',
-              batting: { dismissed: false, runs: 6, balls: 2, fours: 0, sixes: 1, strike_rate: 300, out_str: '' },
-              isWicketKeeper: false,
-              isCaptain: false,
-              isImpactPlayer: false,
-              isConcussionPlayer: false
-            }
-          ],
-          player_bowling_order: [
-            {
-              fullname: 'Lauren Cheatle',
-              name: 'Lauren Cheatle',
-              mobileName: 'L Cheatle',
-              playerId: '6210bfecdc9ed18aa4b023af',
-              bowling: { dots: 4, runs: 7, balls: 6, maiden_overs: 0, wickets: 0, economy: 7, overs: '1.0' },
-              isImpactPlayer: false,
-              isConcussionPlayer: false
-            }
-          ]
-        }
-      ]
-    }
-  }
+const DOM = {
+    topBanner: document.querySelector('.top-banner'),
+    modal: document.getElementById('privacyModal'),
+    bannerTitle: document.getElementById('bannerTitle'),
+    bannerTime: document.getElementById('bannerTime'),
+    bannerTag: document.getElementById('bannerTag'),
+    bannerTagWrapper: document.getElementById('bannerTagWrapper'),
+    bannerDot: document.getElementById('bannerDot'),
+    bannerScore: document.getElementById('bannerScore'),
+    bannerScoreBtn: document.getElementById('bannerScoreBtn'),
+    badgeEl: document.getElementById('bannerStationBadge'),
+    stations: [
+        { key: 'radio 1', el: document.getElementById('bbc1') },
+        { key: 'radio 2', el: document.getElementById('bbc2') },
+        { key: 'radio 3', el: document.getElementById('bbc3') },
+        { key: 'radio 4', el: document.getElementById('bbc4') },
+        { key: 'world service', el: document.getElementById('bbcws') }
+    ]
 };
 
-const TEAM_META = {
-  a: { id: 1, name: 'Sydney Sixers Women', shortName: 'SS W' },
-  b: { id: 2, name: 'Perth Scorchers Women', shortName: 'PS W' }
-};
-
-const el = {};
-['statusDot','statusStr','gameState','updatedTop','matchTitle','matchNote','tossBanner','teamsGrid','inningsTabs','batPanelMeta','bowlPanelMeta','batBody','bowlBody','yetToBat','footerText']
-  .forEach(id => { el[id] = document.getElementById(id); });
-
-const esc = v => String(v == null || v === '' ? '—' : v)
-  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-
-let busy = false;
-let hasLiveData = false;
-let latestStamp = '';
-let selectedInningNumber = null;
-let lastKnownLatestInn = null;
-let currentResponse = null;
-let currentInnings = [];
-
-function extractRawMatch(payload){
-  return payload?.responseData?.result ||
-         payload?.response?.responseData?.result ||
-         payload?.response ||
-         payload?.result ||
-         payload?.data ||
-         payload;
+function setText(el, val) {
+    if (el && el.textContent !== val) el.textContent = val;
 }
 
-function normalizeMatchModel(payload){
-  const raw = extractRawMatch(payload);
-  if(!raw || typeof raw !== 'object') return null;
-
-  if(Array.isArray(raw.innings_batting_order)){
-    const orderList = raw.innings_batting_order;
-    const teamScoresMap = { a: [], b: [] };
-
-    const innings = orderList.map((item, idx) => {
-      const keyParts = String(item.key || '').split('_');
-      const teamKey = (keyParts[0] === 'a' || keyParts[0] === 'b') ? keyParts[0] : 'b';
-      const innNum = Number(item.number || keyParts[1] || (idx + 1));
-      const teamInfo = TEAM_META[teamKey] || TEAM_META.b;
-      const bowlTeamInfo = teamKey === 'b' ? TEAM_META.a : TEAM_META.b;
-
-      const runs = item.runs ?? 0;
-      const wkts = item.wickets ?? 0;
-      const ovs = item.overs ?? '';
-      const rr = item.run_rate ?? '';
-      const scoreFull = item.run_str
-        ? `${item.run_str}${rr !== '' && rr !== undefined ? ` · RR ${rr}` : ''}`
-        : `${runs}/${wkts}${ovs !== '' ? ` (${ovs} ov)` : ''}`;
-
-      teamScoresMap[teamKey].push(scoreFull);
-
-      const batsmen = (Array.isArray(item.player_batting_order) ? item.player_batting_order : []).map(p => {
-        const b = p.batting || {};
-        const badges = [
-          p.isCaptain ? '(c)' : '',
-          p.isWicketKeeper ? '(wk)' : ''
-        ].filter(Boolean).join(' ');
-        return {
-          name: p.fullname || p.name || p.mobileName || 'Batter',
-          role_str: badges,
-          runs: b.runs ?? 0,
-          balls_faced: b.balls ?? 0,
-          fours: b.fours ?? 0,
-          sixes: b.sixes ?? 0,
-          strike_rate: b.strike_rate ?? '—',
-          how_out: b.out_str || (b.dismissed ? 'out' : 'not out'),
-          batting: !b.dismissed
-        };
-      });
-
-      const bowlers = (Array.isArray(item.player_bowling_order) ? item.player_bowling_order : []).map(p => {
-        const bw = p.bowling || {};
-        return {
-          name: p.fullname || p.name || p.mobileName || 'Bowler',
-          position: bowlTeamInfo.shortName,
-          overs: bw.overs ?? '0.0',
-          maidens: bw.maiden_overs ?? 0,
-          runs_conceded: bw.runs ?? 0,
-          wickets: bw.wickets ?? 0,
-          econ: bw.economy ?? '—'
-        };
-      });
-
-      const yetToBat = (Array.isArray(item.yet_to_bat) ? item.yet_to_bat : [])
-        .map(ytb => typeof ytb === 'string' ? ytb : (ytb.fullname || ytb.name || ''))
-        .filter(Boolean);
-
-      return {
-        number: innNum,
-        teamKey,
-        batting_team_id: teamInfo.id,
-        bowling_team_id: bowlTeamInfo.id,
-        short_name: `${teamInfo.shortName} · Inn ${innNum}`,
-        name: `${teamInfo.name} Innings ${innNum}`,
-        scores_full: scoreFull,
-        scores: item.run_str || `${runs}/${wkts}`,
-        run_rate: rr,
-        extras: item.extras ?? 0,
-        batsmen,
-        bowlers,
-        yet_to_bat: yetToBat
-      };
-    });
-
-    const latestInn = innings[innings.length - 1] || {};
-    const batTeamId = latestInn.batting_team_id || TEAM_META.b.id;
-
-    return {
-      match_id: raw._id || '',
-      title: 'Sydney Sixers Women vs Perth Scorchers Women',
-      short_title: 'SS W vs PS W',
-      subtitle: latestInn.scores_full || '',
-      match_number: '',
-      format_str: 'T20',
-      status_str: 'Live',
-      status_note: `${latestInn.name || 'Innings 1'} · ${latestInn.scores_full || ''}`.trim(),
-      game_state_str: latestInn.run_rate ? `RR ${latestInn.run_rate}` : 'In Progress',
-      competition: { title: 'Sydney Sixers Women vs Perth Scorchers Women', abbr: 'SS W vs PS W' },
-      teama: {
-        team_id: TEAM_META.a.id,
-        name: TEAM_META.a.name,
-        short_name: TEAM_META.a.shortName,
-        has_batted: teamScoresMap.a.length > 0,
-        scores_full: teamScoresMap.a.join(' & ')
-      },
-      teamb: {
-        team_id: TEAM_META.b.id,
-        name: TEAM_META.b.name,
-        short_name: TEAM_META.b.shortName,
-        has_batted: teamScoresMap.b.length > 0,
-        scores_full: teamScoresMap.b.join(' & ')
-      },
-      toss: { text: latestInn.scores_full ? `Score: ${latestInn.scores_full}` : '' },
-      latest_inning_number: latestInn.number || 1,
-      _activeBattingTeamId: batTeamId,
-      innings
-    };
-  }
-
-  if(raw.teama || raw.teamb || Array.isArray(raw.innings)){
-    return raw;
-  }
-
-  return null;
+function setHtml(el, val) {
+    if (el && el.innerHTML !== val) el.innerHTML = val;
 }
 
-function normalizeNoteKey(str){
-  return String(str || '')
-    .toLowerCase()
-    .replace(/\b(sydney sixers women|ss w)\b/g, 'teamssw')
-    .replace(/\b(perth scorchers women|ps w)\b/g, 'teampsw')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
+// Modal handlers
+const pBtn = document.getElementById('privacyBtn');
+const cBtn = document.getElementById('closeModal');
+if (pBtn && DOM.modal) pBtn.addEventListener('click', () => DOM.modal.classList.add('active'), { passive: true });
+if (cBtn && DOM.modal) cBtn.addEventListener('click', () => DOM.modal.classList.remove('active'), { passive: true });
+if (DOM.modal) {
+    DOM.modal.addEventListener('click', (e) => {
+        if (e.target === DOM.modal) DOM.modal.classList.remove('active');
+    }, { passive: true });
 }
 
-function buildBannerText(items){
-  const kept = [];
-  const seenKeys = [];
-  for(const raw of items){
-    const part = String(raw || '').trim();
-    if(!part) continue;
-    const key = normalizeNoteKey(part);
-    if(!key) continue;
-    if(!seenKeys.some(prev => prev === key || prev.includes(key) || key.includes(prev))){
-      seenKeys.push(key);
-      kept.push(part);
-    }
-  }
-  return kept.join(' · ') || 'Live match update';
-}
-
-function isPlayerNotOut(b){
-  const pos = String(b.position || '').toLowerCase();
-  const howOut = String(b.how_out || '').toLowerCase().trim();
-  if(pos === 'striker' || pos === 'non striker' || pos === 'non-striker' || String(b.batting || '').toLowerCase() === 'true') return true;
-  if(!howOut) return false;
-  if(/\b(c & b|c\b|b\b|lbw|run out|stumped|hit wicket|retired out|retired hurt)\b/i.test(howOut) && !/not\s*out/i.test(howOut)){
-    return false;
-  }
-  return /not\s*out/i.test(howOut);
-}
-
-function renderSelectedInning(r, innings){
-  const latestNum = Number(r.latest_inning_number || (innings.length && innings[innings.length - 1].number) || 1);
-  if(lastKnownLatestInn !== latestNum || selectedInningNumber === null){
-    selectedInningNumber = latestNum;
-    lastKnownLatestInn = latestNum;
-  }
-
-  el.inningsTabs.innerHTML = innings.length ? innings.map(inn => {
-    const num = Number(inn.number);
-    const active = num === Number(selectedInningNumber);
-    const label = String(inn.short_name || inn.name || `Inning ${num}`).trim();
-    const score = String(inn.scores_full || inn.scores || '').trim() || '—';
-    return `<button type="button" class="inn-tab${active ? ' active' : ''}" data-inn="${esc(num)}"><div class="inn-tab-title">${esc(label)}</div><div class="inn-tab-sub">${esc(score)}</div></button>`;
-  }).join('') : '<button type="button" class="inn-tab active"><div class="inn-tab-title">Inning 1</div><div class="inn-tab-sub">In Progress</div></button>';
-
-  const activeInn = innings.find(i => Number(i.number) === Number(selectedInningNumber))
-    || innings[innings.length - 1]
-    || {};
-  const isCurrentLiveInn = Number(activeInn.number) === latestNum;
-
-  el.batPanelMeta.textContent = isCurrentLiveInn ? 'Current Crease' : (activeInn.short_name || activeInn.name || 'Inning');
-  el.bowlPanelMeta.textContent = isCurrentLiveInn ? 'Current Spell' : 'Bowling Figures';
-
-  const batsmen = Array.isArray(activeInn.batsmen) ? activeInn.batsmen : [];
-  el.batBody.innerHTML = batsmen.length ? batsmen.map(b => {
-    const notOut = isPlayerNotOut(b);
-    const posTag = b.position === 'striker' ? 'striker*' : (notOut ? 'not out' : (b.how_out || 'out'));
-    const roleBadge = b.role_str ? ` ${b.role_str}` : '';
-    return `<tr><td><div class="player-name">${esc(b.name)}${esc(roleBadge)}</div><div class="player-sub${notOut ? ' not-out' : ''}">${esc(posTag)}</div></td><td><strong>${esc(b.runs)}</strong></td><td>${esc(b.balls_faced)}</td><td>${esc(b.fours)}</td><td>${esc(b.sixes)}</td><td>${esc(b.strike_rate)}</td></tr>`;
-  }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted)">No batters available</td></tr>';
-
-  const ytb = Array.isArray(activeInn.yet_to_bat) ? activeInn.yet_to_bat : [];
-  el.yetToBat.innerHTML = ytb.length
-    ? `<strong>Yet to bat:</strong> ${esc(ytb.join(', '))}`
-    : '';
-
-  const bowlers = Array.isArray(activeInn.bowlers) ? activeInn.bowlers : [];
-  el.bowlBody.innerHTML = bowlers.length ? bowlers.map(bw => (
-    `<tr><td><div class="player-name">${esc(bw.name)}</div><div class="player-sub">${esc(bw.position || 'bowler')}</div></td><td>${esc(bw.overs)}</td><td>${esc(bw.maidens)}</td><td>${esc(bw.runs_conceded)}</td><td><strong>${esc(bw.wickets)}</strong></td><td>${esc(bw.econ)}</td></tr>`
-  )).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted)">No bowlers available</td></tr>';
-}
-
-el.inningsTabs.addEventListener('click', e => {
-  const btn = e.target.closest('.inn-tab');
-  if(!btn || !currentResponse) return;
-  selectedInningNumber = Number(btn.dataset.inn);
-  renderSelectedInning(currentResponse, currentInnings);
+const ukFormatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/London',
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: 'numeric',
+    hour12: false,
+    hourCycle: 'h23'
 });
 
-function renderData(payload, feedStamp){
-  const r = normalizeMatchModel(payload);
-  if(!r || typeof r !== 'object') return;
-  if(feedStamp) latestStamp = feedStamp;
-
-  const ta = r.teama || {};
-  const tb = r.teamb || {};
-  const comp = r.competition || {};
-  const toss = r.toss || {};
-  const innings = Array.isArray(r.innings) ? r.innings : [];
-  currentResponse = r;
-  currentInnings = innings;
-
-  const activeInn = innings.find(i => Number(i.number) === Number(r.latest_inning_number)) || innings[innings.length - 1] || {};
-
-  const statusStr = String(r.status_str || 'Live');
-  const gameStateStr = String(r.game_state_str || '');
-  const statusNoteStr = String(r.status_note || '');
-  const isStumps = /\bstumps\b|\bday\s*end\b|\bend\s*of\s*day\b/i.test(statusStr + ' ' + gameStateStr + ' ' + statusNoteStr);
-  const isLive = !isStumps && /live|started|ongoing|in progress/i.test(statusStr + ' ' + gameStateStr);
-  const badgeColor = isLive ? 'var(--green)' : 'var(--yellow)';
-
-  el.statusStr.textContent = isStumps ? 'STUMPS' : statusStr.toUpperCase();
-  el.statusStr.style.color = badgeColor;
-  el.gameState.textContent = (isStumps && !/stumps/i.test(gameStateStr) && gameStateStr)
-    ? `· ${gameStateStr}`
-    : (gameStateStr && !isStumps ? `· ${gameStateStr}` : '');
-  el.statusDot.style.background = badgeColor;
-
-  const baseTitle = r.title || `${ta.name || 'Sydney Sixers Women'} vs ${tb.name || 'Perth Scorchers Women'}`;
-  el.matchTitle.textContent = baseTitle;
-  el.matchNote.textContent = [
-    comp.abbr,
-    r.format_str,
-    activeInn.name || ''
-  ].filter(Boolean).join(' · ') || 'SS W vs PS W · T20';
-
-  el.tossBanner.textContent = buildBannerText([activeInn.scores_full, r.status_note, toss.text, r.live]);
-
-  const batTeamId = Number(activeInn.batting_team_id || r._activeBattingTeamId || 0);
-  const battingTeams = [ta, tb].filter(t => {
-    const isBatting = batTeamId && Number(t.team_id) === batTeamId;
-    const hasBatInnings = innings.some(inn => Number(inn.batting_team_id) === Number(t.team_id));
-    const hasScoreText = Boolean(String(t.scores_full || t.scores || '').trim() && !/yet to bat|bowling/i.test(String(t.scores_full || t.scores || '')));
-    return Boolean(t.has_batted || isBatting || hasBatInnings || hasScoreText);
-  });
-
-  el.teamsGrid.innerHTML = battingTeams.map(t => {
-    const isBatting = batTeamId && Number(t.team_id) === batTeamId;
-    const roleTag = isBatting ? 'BATTING' : (t.short_name || 'BATTED');
-    const cleanScore = String(t.scores_full || '').replace(/^\*\s*/, '').trim() || (isBatting && activeInn.scores_full ? activeInn.scores_full : '—');
-    return `<div class="team-box"><div class="team-head">${t.logo_url ? `<img class="team-logo" loading="lazy" decoding="async" src="${esc(t.logo_url)}" alt="${esc(t.short_name || t.name)}" onerror="this.style.display='none'">` : ''}<div><div class="team-name">${esc(t.name || t.short_name)}</div><div class="team-role">${esc(roleTag)}</div></div></div><div class="team-score">${esc(cleanScore)}</div></div>`;
-  }).join('');
-
-  renderSelectedInning(r, innings);
-
-  const nowStr = new Date().toLocaleTimeString('en-IN', {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
-  const stamp = latestStamp || payload.datetime || payload.modified || '';
-  el.updatedTop.textContent = nowStr;
-  el.footerText.textContent = `Last updated: ${nowStr}${stamp ? ` · Feed: ${stamp}` : ''} · Auto refresh every 2 minutes`;
-}
-
-async function fetchMatch(){
-  if(busy || document.hidden) return;
-  busy = true;
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 9000);
-  try{
-    const res = await fetch(API_URL, {cache:'no-store', signal:ctrl.signal});
-    if(!res.ok) throw new Error('HTTP ' + res.status);
-    const json = await res.json();
-    if(!json || (!json.response && !json.responseData)) throw new Error('Invalid JSON');
-    hasLiveData = true;
-    renderData(json, json.datetime || json.modified);
-  }catch(_){
-    if(!hasLiveData){
-      renderData(FALLBACK_DATA, FALLBACK_DATA.datetime || 'Snapshot');
-      el.updatedTop.textContent = 'Offline sample';
-      el.footerText.textContent = 'Showing sample fallback data · Auto refresh every 2 minutes';
-    }else{
-      el.updatedTop.textContent = 'Retry in 2m';
+function getUKDateTime() {
+    const parts = ukFormatter.formatToParts(Date.now());
+    let year = 0, month = 0, day = 0, hour = 0, minute = 0;
+    for (const p of parts) {
+        if (p.type === 'year') year = +p.value;
+        else if (p.type === 'month') month = +p.value;
+        else if (p.type === 'day') day = +p.value;
+        else if (p.type === 'hour') hour = +p.value;
+        else if (p.type === 'minute') minute = +p.value;
     }
-  }finally{
-    clearTimeout(timer);
-    busy = false;
-  }
+    return { year, month, day, minutesNow: hour * 60 + minute };
 }
 
-renderData(FALLBACK_DATA, FALLBACK_DATA.datetime || 'Snapshot');
-fetchMatch();
-setInterval(fetchMatch, REFRESH_MS);
-document.addEventListener('visibilitychange', () => { if(!document.hidden) fetchMatch(); });
-})();
+// BBC Radio 5 Sports Extra Schedule (Sat, 5 Dec 2026 | UK Time)
+const EVENTS_CONFIG = [
+    {
+        sport: "CRICKET",
+        program: "Women's Big Bash League 2026",
+        title: "The Final: Sydney Sixers v Perth Scorchers",
+        timeDisplay: "7:30 AM",
+        dateDisplay: "Sat, 5 Dec",
+        year: 2026,
+        month: 12,
+        day: 5,
+        startMin: 450,
+        endMin: 675
+    },
+    {
+        sport: "FORMULA 1",
+        program: "Formula 1: Abu Dhabi",
+        title: "Practice 3",
+        timeDisplay: "10:25 AM",
+        dateDisplay: "Sat, 5 Dec",
+        year: 2026,
+        month: 12,
+        day: 5,
+        startMin: 625,
+        endMin: 715
+    },
+    {
+        sport: "FORMULA 1",
+        program: "Formula 1: Abu Dhabi",
+        title: "Qualifying",
+        timeDisplay: "1:55 PM",
+        dateDisplay: "Sat, 5 Dec",
+        year: 2026,
+        month: 12,
+        day: 5,
+        startMin: 835,
+        endMin: 915
+    },
+    {
+        sport: "FOOTBALL",
+        program: "Premier League Football",
+        title: "Leeds United v Ipswich Town",
+        timeDisplay: "3:15 PM",
+        dateDisplay: "Sat, 5 Dec",
+        year: 2026,
+        month: 12,
+        day: 5,
+        startMin: 885,
+        endMin: 1000
+    },
+    {
+        sport: "FOOTBALL",
+        program: "Women's International Football",
+        title: "England v Ukraine",
+        timeDisplay: "5:00 PM",
+        dateDisplay: "Sat, 5 Dec",
+        year: 2026,
+        month: 12,
+        day: 5,
+        startMin: 1020,
+        endMin: 1135
+    },
+    {
+        sport: "FOOTBALL",
+        program: "FA Cup Football (2nd Round)",
+        title: "Barrow v Kidderminster Harriers",
+        timeDisplay: "7:55 PM",
+        dateDisplay: "Sat, 5 Dec",
+        year: 2026,
+        month: 12,
+        day: 5,
+        startMin: 1195,
+        endMin: 1310
+    }
+];
+
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a589bca5a2a46d5d3506fe4";
+
+function formatInningScore(teamObj, prefix) {
+    if (!teamObj) return "";
+    const s1 = teamObj[`${prefix}_1_score`];
+    const s2 = teamObj[`${prefix}_2_score`];
+    let str = "";
+    if (s1 && s1.runs !== undefined) {
+        str = `${s1.runs}/${s1.wickets ?? 0}${s1.overs ? ` (${s1.overs})` : ""}`;
+    }
+    if (s2 && s2.runs !== undefined) {
+        str += `${str ? " & " : ""}${s2.runs}/${s2.wickets ?? 0}${s2.overs ? ` (${s2.overs})` : ""}`;
+    }
+    return str;
+}
+
+let lastCricketScoreHtml = "";
+
+async function fetchLiveCricketScore() {
+    if (!DOM.bannerScore || !CRIC_API_ENDPOINT) return;
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 6000);
+    try {
+        const response = await fetch(CRIC_API_ENDPOINT, { signal: controller.signal });
+        if (!response.ok) return;
+        const json = await response.json();
+        const match = json?.responseData?.result || json?.data || json;
+        if (!match) return;
+
+        const a = match.teams?.a || {};
+        const b = match.teams?.b || {};
+        const nameA = a.shortName || a.name || "Team A";
+        const nameB = b.shortName || b.name || "Team B";
+        const scoreA = formatInningScore(a, "a");
+        const scoreB = formatInningScore(b, "b");
+
+        if (scoreA && scoreB) {
+            lastCricketScoreHtml = `<span class="score-line">🏏 ${nameA} ${scoreA}</span><span class="score-line sub">${nameB} ${scoreB}</span>`;
+        } else if (scoreA) {
+            lastCricketScoreHtml = `<span class="score-line">🏏 ${nameA} ${scoreA}</span><span class="score-line sub">${nameB} (Yet to bat)</span>`;
+        } else if (scoreB) {
+            lastCricketScoreHtml = `<span class="score-line">🏏 ${nameB} ${scoreB}</span><span class="score-line sub">${nameA} (Yet to bat)</span>`;
+        } else {
+            lastCricketScoreHtml = `<span class="score-line">🏏 ${nameA} vs ${nameB}</span>`;
+        }
+
+        updateBannerUI();
+    } catch (_) {
+        // Keep last known score
+    } finally {
+        clearTimeout(timeoutId);
+    }
+}
+
+function setScoreCardButtonVisible(visible) {
+    if (!DOM.bannerScoreBtn) return;
+    DOM.bannerScoreBtn.style.display = visible ? 'inline-flex' : 'none';
+}
+
+function updateBannerUI() {
+    if (!DOM.topBanner) return;
+    const uk = getUKDateTime();
+    let currentLive = null;
+    let nextUpcoming = null;
+
+    for (const ev of EVENTS_CONFIG) {
+        const isToday = ev.year === uk.year && ev.month === uk.month && ev.day === uk.day;
+        const isFuture = ev.year > uk.year ||
+            (ev.year === uk.year && (ev.month > uk.month || (ev.month === uk.month && ev.day > uk.day)));
+
+        if (isToday && uk.minutesNow >= ev.startMin && uk.minutesNow < ev.endMin) {
+            currentLive = ev;
+            break;
+        }
+        if ((isToday && uk.minutesNow < ev.startMin) || isFuture) {
+            if (!nextUpcoming) nextUpcoming = ev;
+        }
+    }
+
+    if (currentLive) {
+        const isCricket = currentLive.sport === "CRICKET";
+        setText(DOM.bannerTitle, `${currentLive.program}: ${currentLive.title}`);
+        setText(DOM.bannerTime, '');
+        setText(DOM.bannerTag, `LIVE • ${currentLive.sport}`);
+        DOM.bannerTagWrapper.classList.add('live');
+        DOM.bannerDot.style.display = 'inline-block';
+        setScoreCardButtonVisible(isCricket);
+
+        if (isCricket) {
+            if (DOM.badgeEl) DOM.badgeEl.style.display = 'none';
+            DOM.bannerScore.style.display = 'block';
+            if (lastCricketScoreHtml) {
+                setHtml(DOM.bannerScore, lastCricketScoreHtml);
+            } else {
+                setText(DOM.bannerScore, "Score updates when available");
+            }
+        } else {
+            DOM.bannerScore.style.display = 'none';
+            if (DOM.badgeEl) DOM.badgeEl.style.display = 'inline-flex';
+        }
+    } else if (nextUpcoming) {
+        const isCricket = nextUpcoming.sport === "CRICKET";
+        setText(DOM.bannerTitle, `${nextUpcoming.program}: ${nextUpcoming.title}`);
+        const isToday = nextUpcoming.year === uk.year && nextUpcoming.month === uk.month && nextUpcoming.day === uk.day;
+        setText(DOM.bannerTime, `${isToday ? '' : `${nextUpcoming.dateDisplay} • `}${nextUpcoming.timeDisplay}`);
+        setText(DOM.bannerTag, `UPCOMING • ${nextUpcoming.sport}`);
+        DOM.bannerTagWrapper.classList.remove('live');
+        DOM.bannerDot.style.display = 'none';
+        setScoreCardButtonVisible(isCricket);
+
+        if (isCricket) {
+            if (DOM.badgeEl) DOM.badgeEl.style.display = 'none';
+            DOM.bannerScore.style.display = 'block';
+            if (lastCricketScoreHtml) {
+                setHtml(DOM.bannerScore, lastCricketScoreHtml);
+            } else {
+                setText(DOM.bannerScore, "Score updates when available");
+            }
+        } else {
+            DOM.bannerScore.style.display = 'none';
+            if (DOM.badgeEl) DOM.badgeEl.style.display = 'inline-flex';
+        }
+    } else {
+        setText(DOM.bannerTitle, 'BBC Radio 5 Sports Extra');
+        setText(DOM.bannerTime, 'Stay Tuned');
+        setText(DOM.bannerTag, 'SPORTS EXTRA');
+        DOM.bannerTagWrapper.classList.remove('live');
+        DOM.bannerDot.style.display = 'none';
+        DOM.bannerScore.style.display = 'none';
+        setScoreCardButtonVisible(false);
+        if (DOM.badgeEl) DOM.badgeEl.style.display = 'inline-flex';
+    }
+}
+
+let channelSchedules = null;
+
+function timeStringToMinutesUK(str) {
+    if (!str) return 0;
+    const match = str.trim().match(/^(\d{1,2}):(\d{2})(?:\s*([APap][Mm]))?/);
+    if (!match) return 0;
+    let h = parseInt(match[1], 10);
+    const m = parseInt(match[2], 10);
+    const period = match[3] ? match[3].toUpperCase() : null;
+    if (period === "PM" && h !== 12) h += 12;
+    if (period === "AM" && h === 12) h = 0;
+    return h * 60 + m;
+}
+
+function prepareSchedules() {
+    const data = window.SCHEDULE_DATA;
+    if (channelSchedules || !Array.isArray(data)) return Boolean(channelSchedules);
+
+    const map = {};
+    for (const item of data) {
+        const ch = (item.channel || "").toLowerCase();
+        if (!map[ch]) map[ch] = [];
+        map[ch].push({
+            title: item.title || "Live",
+            startMin: timeStringToMinutesUK(item.time)
+        });
+    }
+    for (const ch in map) {
+        map[ch].sort((a, b) => a.startMin - b.startMin);
+    }
+    channelSchedules = map;
+    return true;
+}
+
+function getCurrentShow(channelKey, now) {
+    if (!channelSchedules) return "Live";
+    let list = null;
+    for (const ch in channelSchedules) {
+        if (ch.includes(channelKey)) {
+            list = channelSchedules[ch];
+            break;
+        }
+    }
+    if (!list || !list.length) return "Live";
+    if (now < list[0].startMin) return list[list.length - 1].title;
+
+    for (let i = 0; i < list.length - 1; i++) {
+        if (now >= list[i].startMin && now < list[i + 1].startMin) return list[i].title;
+    }
+    return list[list.length - 1].title;
+}
+
+function updateAppUI() {
+    if (document.hidden) return;
+    prepareSchedules();
+    const uk = getUKDateTime();
+    updateBannerUI();
+    for (const s of DOM.stations) {
+        setText(s.el, getCurrentShow(s.key, uk.minutesNow));
+    }
+}
+
+window.onBbcLoaded = function() {
+    if (prepareSchedules()) updateAppUI();
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+    updateAppUI();
+    fetchLiveCricketScore();
+
+    let attempts = 0;
+    const initTimer = setInterval(() => {
+        attempts++;
+        if (prepareSchedules() || attempts >= 40) {
+            updateAppUI();
+            clearInterval(initTimer);
+        }
+    }, 300);
+
+    setInterval(() => {
+        if (!document.hidden) {
+            updateAppUI();
+            fetchLiveCricketScore();
+        }
+    }, 120000);
+
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+            updateAppUI();
+            fetchLiveCricketScore();
+        }
+    }, { passive: true });
+});
 </script>
 </body>
 </html>
