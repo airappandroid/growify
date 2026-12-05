@@ -156,7 +156,7 @@ body{
 .mini-wave span:nth-child(1){height:55%}
 .mini-wave span:nth-child(2){height:100%}
 .mini-wave span:nth-child(3){height:65%}
-.banner-actions{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+.banner-actions{display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
 .banner-score-btn{
     display:none;
     align-items:center;
@@ -164,26 +164,29 @@ body{
     background:#172942;
     border:1px solid rgba(98,217,232,0.35);
     color:#7ce8f6;
-    font-size:11px;
+    font-size:10px;
     font-weight:800;
-    padding:5.5px 10px;
+    padding:4.5px 8.5px;
     border-radius:999px;
     text-decoration:none;
+    line-height:1.1;
     flex-shrink:0;
 }
 .banner-cta{
     display:inline-flex;
     align-items:center;
-    gap:5px;
+    gap:4px;
     background:linear-gradient(135deg,#62d9e8 0%,#38bdf8 100%);
     color:#041423;
-    font-size:11px;
+    font-size:10px;
     font-weight:800;
-    padding:6px 12px;
+    padding:5px 10px;
     border-radius:999px;
+    text-decoration:none;
+    line-height:1.1;
     flex-shrink:0;
 }
-.banner-cta svg{width:10px;height:10px;fill:currentColor}
+.banner-cta svg{width:9px;height:9px;fill:currentColor}
 
 /* Station Card */
 .station-card{
@@ -572,7 +575,7 @@ const EVENTS_CONFIG = [
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a589bca5a2a46d5d3506fe4";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a589ba45a2a46d5d3506fc7";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
