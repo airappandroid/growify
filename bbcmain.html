@@ -477,43 +477,67 @@ function getUKDateTime() {
     return { year, month, day, minutesNow: hour * 60 + minute };
 }
 
-// BBC Radio 5 Sports Extra Schedule (Fri, 4 Dec 2026 | UK Time)
+// BBC Radio 5 Sports Extra Schedule (Sat, 5 Dec 2026 | UK Time)
 const EVENTS_CONFIG = [
     {
         sport: "FORMULA 1",
         program: "Formula 1: Abu Dhabi",
-        title: "Practice 1",
-        timeDisplay: "9:25 AM",
-        dateDisplay: "Fri, 4 Dec",
+        title: "Practice 3",
+        timeDisplay: "10:25 AM",
+        dateDisplay: "Sat, 5 Dec",
         year: 2026,
         month: 12,
-        day: 4,
-        startMin: 565,
-        endMin: 655
+        day: 5,
+        startMin: 625,
+        endMin: 715
     },
     {
         sport: "FORMULA 1",
         program: "Formula 1: Abu Dhabi",
-        title: "Practice 2",
-        timeDisplay: "12:55 PM",
-        dateDisplay: "Fri, 4 Dec",
+        title: "Qualifying",
+        timeDisplay: "1:55 PM",
+        dateDisplay: "Sat, 5 Dec",
         year: 2026,
         month: 12,
-        day: 4,
-        startMin: 775,
-        endMin: 865
+        day: 5,
+        startMin: 835,
+        endMin: 915
+    },
+    {
+        sport: "FOOTBALL",
+        program: "Premier League Football",
+        title: "Leeds United v Ipswich Town",
+        timeDisplay: "3:15 PM",
+        dateDisplay: "Sat, 5 Dec",
+        year: 2026,
+        month: 12,
+        day: 5,
+        startMin: 885,
+        endMin: 1000
+    },
+    {
+        sport: "FOOTBALL",
+        program: "Women's International Football",
+        title: "England v Ukraine",
+        timeDisplay: "5:00 PM",
+        dateDisplay: "Sat, 5 Dec",
+        year: 2026,
+        month: 12,
+        day: 5,
+        startMin: 1020,
+        endMin: 1135
     },
     {
         sport: "FOOTBALL",
         program: "FA Cup Football (2nd Round)",
-        title: "Wycombe Wanderers v MK Dons",
-        timeDisplay: "7:00 PM",
-        dateDisplay: "Fri, 4 Dec",
+        title: "Barrow v Kidderminster Harriers",
+        timeDisplay: "7:55 PM",
+        dateDisplay: "Sat, 5 Dec",
         year: 2026,
         month: 12,
-        day: 4,
-        startMin: 1140,
-        endMin: 1275
+        day: 5,
+        startMin: 1195,
+        endMin: 1310
     }
 ];
 
