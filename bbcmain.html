@@ -287,7 +287,7 @@ body{
     </header>
 
     <!-- Top Banner (5 Sports Extra Dynamic Schedule) -->
-    <a href="go:BBC5E" class="top-banner" id="bannerLink">
+    <a href="go:BBC5E2" class="top-banner" id="bannerLink">
         <div class="banner-card">
             <div class="banner-top-row">
                 <div class="banner-tag" id="bannerTagWrapper">
@@ -480,6 +480,18 @@ function getUKDateTime() {
 // BBC Radio 5 Sports Extra Schedule (Sat, 5 Dec 2026 | UK Time)
 const EVENTS_CONFIG = [
     {
+        sport: "CRICKET",
+        program: "Women's Big Bash League 2026",
+        title: "The Final: Sydney Sixers v Perth Scorchers",
+        timeDisplay: "7:30 AM",
+        dateDisplay: "Sat, 5 Dec",
+        year: 2026,
+        month: 12,
+        day: 5,
+        startMin: 450,
+        endMin: 675
+    },
+    {
         sport: "FORMULA 1",
         program: "Formula 1: Abu Dhabi",
         title: "Practice 3",
@@ -541,7 +553,7 @@ const EVENTS_CONFIG = [
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a589bca5a2a46d5d3506fe4";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a589ba45a2a46d5d3506fc7";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
