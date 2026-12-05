@@ -156,6 +156,21 @@ body{
 .mini-wave span:nth-child(1){height:55%}
 .mini-wave span:nth-child(2){height:100%}
 .mini-wave span:nth-child(3){height:65%}
+.banner-actions{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+.banner-score-btn{
+    display:none;
+    align-items:center;
+    gap:4px;
+    background:#172942;
+    border:1px solid rgba(98,217,232,0.35);
+    color:#7ce8f6;
+    font-size:11px;
+    font-weight:800;
+    padding:5.5px 10px;
+    border-radius:999px;
+    text-decoration:none;
+    flex-shrink:0;
+}
 .banner-cta{
     display:inline-flex;
     align-items:center;
@@ -287,7 +302,7 @@ body{
     </header>
 
     <!-- Top Banner (5 Sports Extra Dynamic Schedule) -->
-    <a href="go:BBC5E2" class="top-banner" id="bannerLink">
+    <div class="top-banner" id="bannerLink">
         <div class="banner-card">
             <div class="banner-top-row">
                 <div class="banner-tag" id="bannerTagWrapper">
@@ -305,13 +320,16 @@ body{
                         <span>BBC 5 Sports Extra</span>
                     </div>
                 </div>
-                <div class="banner-cta">
-                    <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                    <span>Listen now</span>
+                <div class="banner-actions">
+                    <a href="go:card" class="banner-score-btn" id="bannerScoreBtn" aria-label="Open Score Card">Score Card</a>
+                    <a href="go:BBC5E" class="banner-cta" id="bannerListenBtn">
+                        <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                        <span>Listen now</span>
+                    </a>
                 </div>
             </div>
         </div>
-    </a>
+    </div>
 
     <!-- Daily UK Briefing shortcut -->
     <a href="go:DAILYUK" class="daily-briefing-link" aria-label="Open Daily UK Briefing">
@@ -424,6 +442,7 @@ const DOM = {
     bannerTagWrapper: document.getElementById('bannerTagWrapper'),
     bannerDot: document.getElementById('bannerDot'),
     bannerScore: document.getElementById('bannerScore'),
+    bannerScoreBtn: document.getElementById('bannerScoreBtn'),
     badgeEl: document.getElementById('bannerStationBadge'),
     stations: [
         { key: 'radio 1', el: document.getElementById('bbc1') },
@@ -553,7 +572,7 @@ const EVENTS_CONFIG = [
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a589ba45a2a46d5d3506fc7";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a589bca5a2a46d5d3506fe4";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
@@ -607,6 +626,11 @@ async function fetchLiveCricketScore() {
     }
 }
 
+function setScoreCardButtonVisible(visible) {
+    if (!DOM.bannerScoreBtn) return;
+    DOM.bannerScoreBtn.style.display = visible ? 'inline-flex' : 'none';
+}
+
 function updateBannerUI() {
     if (!DOM.topBanner) return;
     const uk = getUKDateTime();
@@ -628,13 +652,15 @@ function updateBannerUI() {
     }
 
     if (currentLive) {
+        const isCricket = currentLive.sport === "CRICKET";
         setText(DOM.bannerTitle, `${currentLive.program}: ${currentLive.title}`);
         setText(DOM.bannerTime, '');
         setText(DOM.bannerTag, `LIVE • ${currentLive.sport}`);
         DOM.bannerTagWrapper.classList.add('live');
         DOM.bannerDot.style.display = 'inline-block';
+        setScoreCardButtonVisible(isCricket);
 
-        if (currentLive.sport === "CRICKET") {
+        if (isCricket) {
             if (DOM.badgeEl) DOM.badgeEl.style.display = 'none';
             DOM.bannerScore.style.display = 'block';
             if (lastCricketScoreHtml) {
@@ -647,14 +673,16 @@ function updateBannerUI() {
             if (DOM.badgeEl) DOM.badgeEl.style.display = 'inline-flex';
         }
     } else if (nextUpcoming) {
+        const isCricket = nextUpcoming.sport === "CRICKET";
         setText(DOM.bannerTitle, `${nextUpcoming.program}: ${nextUpcoming.title}`);
         const isToday = nextUpcoming.year === uk.year && nextUpcoming.month === uk.month && nextUpcoming.day === uk.day;
         setText(DOM.bannerTime, `${isToday ? '' : `${nextUpcoming.dateDisplay} • `}${nextUpcoming.timeDisplay}`);
         setText(DOM.bannerTag, `UPCOMING • ${nextUpcoming.sport}`);
         DOM.bannerTagWrapper.classList.remove('live');
         DOM.bannerDot.style.display = 'none';
+        setScoreCardButtonVisible(isCricket);
 
-        if (nextUpcoming.sport === "CRICKET") {
+        if (isCricket) {
             if (DOM.badgeEl) DOM.badgeEl.style.display = 'none';
             DOM.bannerScore.style.display = 'block';
             if (lastCricketScoreHtml) {
@@ -673,6 +701,7 @@ function updateBannerUI() {
         DOM.bannerTagWrapper.classList.remove('live');
         DOM.bannerDot.style.display = 'none';
         DOM.bannerScore.style.display = 'none';
+        setScoreCardButtonVisible(false);
         if (DOM.badgeEl) DOM.badgeEl.style.display = 'inline-flex';
     }
 }
