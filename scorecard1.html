@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080d19">
-<title>New Zealand vs India — 2nd Test Live Scorecard</title>
+<title>Sydney Sixers Women vs Perth Scorchers Women — Live Scorecard</title>
 <style>
 :root{
   --bg:#080d19;--card:#111a2b;--card2:#18243a;--text:#f5f7ff;
@@ -22,7 +22,8 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:1
 .match-title{font-size:19px;font-weight:850;margin-top:14px;line-height:1.3;letter-spacing:-.3px}
 .match-note{font-size:12px;color:#aebbd2;margin-top:5px;line-height:1.5}
 .banner-note{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,177,132,.1);border:1px solid rgba(255,177,132,.25);color:var(--accent2);font-size:12px;font-weight:700}
-.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:16px}
+.teams:empty{display:none}
 .team-box{min-width:0;background:#091120;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px}
 .team-head{display:flex;align-items:center;gap:8px}
 .team-logo{width:30px;height:30px;object-fit:contain;flex-shrink:0;border-radius:8px;background:rgba(255,255,255,.05);padding:2px}
@@ -47,6 +48,8 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
 .player-name{font-weight:750;color:var(--text)}
 .player-sub{font-size:10px;color:var(--muted);margin-top:2px;font-weight:600}
 .player-sub.not-out{color:var(--green);font-weight:700}
+.yet-to-bat{padding:12px 14px;font-size:12px;color:#aebbd2;line-height:1.55;border-top:1px solid var(--line)}
+.yet-to-bat:empty{display:none}
 .footer{text-align:center;color:#7686a3;font-size:11px;padding:12px 6px 20px}
 </style>
 </head>
@@ -59,9 +62,9 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
       <span class="status-sub" id="gameState">· Play Ongoing</span>
       <span class="updated-top" id="updatedTop">Syncing...</span>
     </div>
-    <div class="match-title" id="matchTitle">New Zealand vs India · 2nd Test</div>
-    <div class="match-note" id="matchNote">2nd Test · Test</div>
-    <div class="banner-note" id="tossBanner">New Zealand vs India · 2nd Test</div>
+    <div class="match-title" id="matchTitle">Sydney Sixers Women vs Perth Scorchers Women</div>
+    <div class="match-note" id="matchNote">SS W vs PS W · T20</div>
+    <div class="banner-note" id="tossBanner">7/0 in 1.0 · RR 7.00</div>
     <div class="teams" id="teamsGrid"></div>
   </section>
 
@@ -80,6 +83,7 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
         <tbody id="batBody"></tbody>
       </table>
     </div>
+    <div class="yet-to-bat" id="yetToBat"></div>
   </section>
 
   <section class="panel">
@@ -104,35 +108,89 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
 (function(){
 'use strict';
 
-const API_URL = 'https://bdcr2.aminurmarch.workers.dev/?id=98450';
+const API_URL = 'https://cricvoice2.aminurmarch.workers.dev/?matchId=6a589ba45a2a46d5d3506fc7';
 const REFRESH_MS = 120000;
 
 const FALLBACK_DATA = {
-  status: 'ok',
-  response: {
-    match_id: 98450,
-    title: 'New Zealand vs India',
-    short_title: 'NZ vs IND',
-    subtitle: '2nd Test',
-    match_number: '2',
-    format: 1,
-    format_str: 'Test',
-    status: 3,
-    status_str: 'Live',
-    status_note: 'New Zealand vs India · 2nd Test',
-    game_state: 3,
-    game_state_str: 'Play Ongoing',
-    competition: { title: '2nd Test', abbr: 'NZ vs IND' },
-    teama: { team_id: 1, name: 'New Zealand', short_name: 'NZ', logo_url: '', scores_full: '', scores: '' },
-    teamb: { team_id: 2, name: 'India', short_name: 'IND', logo_url: '', scores_full: '', scores: '' },
-    toss: {},
-    latest_inning_number: 1,
-    innings: []
+  statusCode: 1,
+  responseData: {
+    result: {
+      _id: '6a589ba45a2a46d5d3506fc7',
+      innings_batting_order: [
+        {
+          key: 'b_1',
+          runs: 7,
+          run_str: '7/0 in 1.0',
+          run_rate: '7.00',
+          wickets: 0,
+          extras: 0,
+          wide: 0,
+          noball: 0,
+          legbye: 0,
+          bye: 0,
+          penalty: 0,
+          overs: '1.0',
+          fall_of_wickets: [],
+          totalTime: 4,
+          yet_to_bat: [
+            { name: 'Sophie Devine', playerId: '61a8700414cc8cbc7554c776' },
+            { name: 'Freya Kemp', playerId: '62d74596f3f6e07b88eb44fc' },
+            { name: 'Mikayla Hinkley', playerId: '6210bde0dc9ed18aa4b01b2c' },
+            { name: 'Chloe Piparo', playerId: '6210bf6cdc9ed18aa4b02103' },
+            { name: 'Amy Edgar', playerId: '616b55ec14cc8cbc757c704e' },
+            { name: 'Chloe Ainsworth', playerId: '6530d8a5841d41794f9d666e' },
+            { name: 'Alana King', playerId: '6210bf62dc9ed18aa4b020e7' },
+            { name: 'Ruby Strange', playerId: '671da9ab68db1d60be0b49a4' },
+            { name: 'Lilly Mills', playerId: '6210be01dc9ed18aa4b01b86' }
+          ],
+          player_batting_order: [
+            {
+              fullname: 'Beth Mooney',
+              name: 'Beth Mooney',
+              mobileName: 'BL Mooney',
+              playerId: '61a8708f14cc8cbc7554c857',
+              batting: { dismissed: false, runs: 1, balls: 4, fours: 0, sixes: 0, strike_rate: 25, out_str: '' },
+              isWicketKeeper: true,
+              isCaptain: true,
+              isImpactPlayer: false,
+              isConcussionPlayer: false
+            },
+            {
+              fullname: 'Ines Mckeon',
+              name: 'Ines Mckeon',
+              mobileName: 'IY Mckeon',
+              playerId: '651e6c6b6a580fbe353b00ab',
+              batting: { dismissed: false, runs: 6, balls: 2, fours: 0, sixes: 1, strike_rate: 300, out_str: '' },
+              isWicketKeeper: false,
+              isCaptain: false,
+              isImpactPlayer: false,
+              isConcussionPlayer: false
+            }
+          ],
+          player_bowling_order: [
+            {
+              fullname: 'Lauren Cheatle',
+              name: 'Lauren Cheatle',
+              mobileName: 'L Cheatle',
+              playerId: '6210bfecdc9ed18aa4b023af',
+              bowling: { dots: 4, runs: 7, balls: 6, maiden_overs: 0, wickets: 0, economy: 7, overs: '1.0' },
+              isImpactPlayer: false,
+              isConcussionPlayer: false
+            }
+          ]
+        }
+      ]
+    }
   }
 };
 
+const TEAM_META = {
+  a: { id: 1, name: 'Sydney Sixers Women', shortName: 'SS W' },
+  b: { id: 2, name: 'Perth Scorchers Women', shortName: 'PS W' }
+};
+
 const el = {};
-['statusDot','statusStr','gameState','updatedTop','matchTitle','matchNote','tossBanner','teamsGrid','inningsTabs','batPanelMeta','bowlPanelMeta','batBody','bowlBody','footerText']
+['statusDot','statusStr','gameState','updatedTop','matchTitle','matchNote','tossBanner','teamsGrid','inningsTabs','batPanelMeta','bowlPanelMeta','batBody','bowlBody','yetToBat','footerText']
   .forEach(id => { el[id] = document.getElementById(id); });
 
 const esc = v => String(v == null || v === '' ? '—' : v)
@@ -146,13 +204,140 @@ let lastKnownLatestInn = null;
 let currentResponse = null;
 let currentInnings = [];
 
+function extractRawMatch(payload){
+  return payload?.responseData?.result ||
+         payload?.response?.responseData?.result ||
+         payload?.response ||
+         payload?.result ||
+         payload?.data ||
+         payload;
+}
+
+function normalizeMatchModel(payload){
+  const raw = extractRawMatch(payload);
+  if(!raw || typeof raw !== 'object') return null;
+
+  if(Array.isArray(raw.innings_batting_order)){
+    const orderList = raw.innings_batting_order;
+    const teamScoresMap = { a: [], b: [] };
+
+    const innings = orderList.map((item, idx) => {
+      const keyParts = String(item.key || '').split('_');
+      const teamKey = (keyParts[0] === 'a' || keyParts[0] === 'b') ? keyParts[0] : 'b';
+      const innNum = Number(item.number || keyParts[1] || (idx + 1));
+      const teamInfo = TEAM_META[teamKey] || TEAM_META.b;
+      const bowlTeamInfo = teamKey === 'b' ? TEAM_META.a : TEAM_META.b;
+
+      const runs = item.runs ?? 0;
+      const wkts = item.wickets ?? 0;
+      const ovs = item.overs ?? '';
+      const rr = item.run_rate ?? '';
+      const scoreFull = item.run_str
+        ? `${item.run_str}${rr !== '' && rr !== undefined ? ` · RR ${rr}` : ''}`
+        : `${runs}/${wkts}${ovs !== '' ? ` (${ovs} ov)` : ''}`;
+
+      teamScoresMap[teamKey].push(scoreFull);
+
+      const batsmen = (Array.isArray(item.player_batting_order) ? item.player_batting_order : []).map(p => {
+        const b = p.batting || {};
+        const badges = [
+          p.isCaptain ? '(c)' : '',
+          p.isWicketKeeper ? '(wk)' : ''
+        ].filter(Boolean).join(' ');
+        return {
+          name: p.fullname || p.name || p.mobileName || 'Batter',
+          role_str: badges,
+          runs: b.runs ?? 0,
+          balls_faced: b.balls ?? 0,
+          fours: b.fours ?? 0,
+          sixes: b.sixes ?? 0,
+          strike_rate: b.strike_rate ?? '—',
+          how_out: b.out_str || (b.dismissed ? 'out' : 'not out'),
+          batting: !b.dismissed
+        };
+      });
+
+      const bowlers = (Array.isArray(item.player_bowling_order) ? item.player_bowling_order : []).map(p => {
+        const bw = p.bowling || {};
+        return {
+          name: p.fullname || p.name || p.mobileName || 'Bowler',
+          position: bowlTeamInfo.shortName,
+          overs: bw.overs ?? '0.0',
+          maidens: bw.maiden_overs ?? 0,
+          runs_conceded: bw.runs ?? 0,
+          wickets: bw.wickets ?? 0,
+          econ: bw.economy ?? '—'
+        };
+      });
+
+      const yetToBat = (Array.isArray(item.yet_to_bat) ? item.yet_to_bat : [])
+        .map(ytb => typeof ytb === 'string' ? ytb : (ytb.fullname || ytb.name || ''))
+        .filter(Boolean);
+
+      return {
+        number: innNum,
+        teamKey,
+        batting_team_id: teamInfo.id,
+        bowling_team_id: bowlTeamInfo.id,
+        short_name: `${teamInfo.shortName} · Inn ${innNum}`,
+        name: `${teamInfo.name} Innings ${innNum}`,
+        scores_full: scoreFull,
+        scores: item.run_str || `${runs}/${wkts}`,
+        run_rate: rr,
+        extras: item.extras ?? 0,
+        batsmen,
+        bowlers,
+        yet_to_bat: yetToBat
+      };
+    });
+
+    const latestInn = innings[innings.length - 1] || {};
+    const batTeamId = latestInn.batting_team_id || TEAM_META.b.id;
+
+    return {
+      match_id: raw._id || '',
+      title: 'Sydney Sixers Women vs Perth Scorchers Women',
+      short_title: 'SS W vs PS W',
+      subtitle: latestInn.scores_full || '',
+      match_number: '',
+      format_str: 'T20',
+      status_str: 'Live',
+      status_note: `${latestInn.name || 'Innings 1'} · ${latestInn.scores_full || ''}`.trim(),
+      game_state_str: latestInn.run_rate ? `RR ${latestInn.run_rate}` : 'In Progress',
+      competition: { title: 'Sydney Sixers Women vs Perth Scorchers Women', abbr: 'SS W vs PS W' },
+      teama: {
+        team_id: TEAM_META.a.id,
+        name: TEAM_META.a.name,
+        short_name: TEAM_META.a.shortName,
+        has_batted: teamScoresMap.a.length > 0,
+        scores_full: teamScoresMap.a.join(' & ')
+      },
+      teamb: {
+        team_id: TEAM_META.b.id,
+        name: TEAM_META.b.name,
+        short_name: TEAM_META.b.shortName,
+        has_batted: teamScoresMap.b.length > 0,
+        scores_full: teamScoresMap.b.join(' & ')
+      },
+      toss: { text: latestInn.scores_full ? `Score: ${latestInn.scores_full}` : '' },
+      latest_inning_number: latestInn.number || 1,
+      _activeBattingTeamId: batTeamId,
+      innings
+    };
+  }
+
+  if(raw.teama || raw.teamb || Array.isArray(raw.innings)){
+    return raw;
+  }
+
+  return null;
+}
+
 function normalizeNoteKey(str){
   return String(str || '')
     .toLowerCase()
-    .replace(/\b(india|ind)\b/g, 'teamind')
-    .replace(/\b(new zealand|nz)\b/g, 'teamnz')
-    .replace(/\b(australia|aus)\b/g, 'teamaus')
-    .replace(/\b(england|eng)\b/g, 'teameng')
+    .replace(/\b(sydney sixers women|ss w)\b/g, 'teamssw')
+    .replace(/\b(perth scorchers women|ps w)\b/g, 'teampsw')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 }
@@ -191,13 +376,13 @@ function renderSelectedInning(r, innings){
     lastKnownLatestInn = latestNum;
   }
 
-  el.inningsTabs.innerHTML = innings.map(inn => {
+  el.inningsTabs.innerHTML = innings.length ? innings.map(inn => {
     const num = Number(inn.number);
     const active = num === Number(selectedInningNumber);
     const label = String(inn.short_name || inn.name || `Inning ${num}`).trim();
     const score = String(inn.scores_full || inn.scores || '').trim() || '—';
     return `<button type="button" class="inn-tab${active ? ' active' : ''}" data-inn="${esc(num)}"><div class="inn-tab-title">${esc(label)}</div><div class="inn-tab-sub">${esc(score)}</div></button>`;
-  }).join('');
+  }).join('') : '<button type="button" class="inn-tab active"><div class="inn-tab-title">Inning 1</div><div class="inn-tab-sub">In Progress</div></button>';
 
   const activeInn = innings.find(i => Number(i.number) === Number(selectedInningNumber))
     || innings[innings.length - 1]
@@ -215,6 +400,11 @@ function renderSelectedInning(r, innings){
     return `<tr><td><div class="player-name">${esc(b.name)}${esc(roleBadge)}</div><div class="player-sub${notOut ? ' not-out' : ''}">${esc(posTag)}</div></td><td><strong>${esc(b.runs)}</strong></td><td>${esc(b.balls_faced)}</td><td>${esc(b.fours)}</td><td>${esc(b.sixes)}</td><td>${esc(b.strike_rate)}</td></tr>`;
   }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted)">No batters available</td></tr>';
 
+  const ytb = Array.isArray(activeInn.yet_to_bat) ? activeInn.yet_to_bat : [];
+  el.yetToBat.innerHTML = ytb.length
+    ? `<strong>Yet to bat:</strong> ${esc(ytb.join(', '))}`
+    : '';
+
   const bowlers = Array.isArray(activeInn.bowlers) ? activeInn.bowlers : [];
   el.bowlBody.innerHTML = bowlers.length ? bowlers.map(bw => (
     `<tr><td><div class="player-name">${esc(bw.name)}</div><div class="player-sub">${esc(bw.position || 'bowler')}</div></td><td>${esc(bw.overs)}</td><td>${esc(bw.maidens)}</td><td>${esc(bw.runs_conceded)}</td><td><strong>${esc(bw.wickets)}</strong></td><td>${esc(bw.econ)}</td></tr>`
@@ -229,7 +419,7 @@ el.inningsTabs.addEventListener('click', e => {
 });
 
 function renderData(payload, feedStamp){
-  const r = payload && payload.response ? payload.response : payload;
+  const r = normalizeMatchModel(payload);
   if(!r || typeof r !== 'object') return;
   if(feedStamp) latestStamp = feedStamp;
 
@@ -247,7 +437,7 @@ function renderData(payload, feedStamp){
   const gameStateStr = String(r.game_state_str || '');
   const statusNoteStr = String(r.status_note || '');
   const isStumps = /\bstumps\b|\bday\s*end\b|\bend\s*of\s*day\b/i.test(statusStr + ' ' + gameStateStr + ' ' + statusNoteStr);
-  const isLive = !isStumps && /live|ongoing|in progress/i.test(statusStr + ' ' + gameStateStr);
+  const isLive = !isStumps && /live|started|ongoing|in progress/i.test(statusStr + ' ' + gameStateStr);
   const badgeColor = isLive ? 'var(--green)' : 'var(--yellow)';
 
   el.statusStr.textContent = isStumps ? 'STUMPS' : statusStr.toUpperCase();
@@ -257,21 +447,28 @@ function renderData(payload, feedStamp){
     : (gameStateStr && !isStumps ? `· ${gameStateStr}` : '');
   el.statusDot.style.background = badgeColor;
 
-  const baseTitle = r.title || `${ta.name || 'New Zealand'} vs ${tb.name || 'India'}`;
-  el.matchTitle.textContent = r.subtitle ? `${baseTitle} · ${r.subtitle}` : baseTitle;
+  const baseTitle = r.title || `${ta.name || 'Sydney Sixers Women'} vs ${tb.name || 'Perth Scorchers Women'}`;
+  el.matchTitle.textContent = baseTitle;
   el.matchNote.textContent = [
-    comp.title,
-    r.match_number ? `Match #${r.match_number}` : '',
-    r.format_str
-  ].filter(Boolean).join(' · ') || 'NZ vs IND · 2nd Test';
+    comp.abbr,
+    r.format_str,
+    activeInn.name || ''
+  ].filter(Boolean).join(' · ') || 'SS W vs PS W · T20';
 
-  el.tossBanner.textContent = buildBannerText([r.status_note, toss.text, r.live]);
+  el.tossBanner.textContent = buildBannerText([activeInn.scores_full, r.status_note, toss.text, r.live]);
 
-  const batTeamId = Number(activeInn.batting_team_id || (toss.decision === 1 ? toss.winner : 0) || 0);
-  el.teamsGrid.innerHTML = [ta, tb].map(t => {
+  const batTeamId = Number(activeInn.batting_team_id || r._activeBattingTeamId || 0);
+  const battingTeams = [ta, tb].filter(t => {
     const isBatting = batTeamId && Number(t.team_id) === batTeamId;
-    const roleTag = isBatting ? 'BATTING' : (t.short_name || 'FIELDING');
-    const cleanScore = String(t.scores_full || '').replace(/^\*\s*/, '').trim() || (isBatting && activeInn.scores_full ? activeInn.scores_full : 'Yet to bat');
+    const hasBatInnings = innings.some(inn => Number(inn.batting_team_id) === Number(t.team_id));
+    const hasScoreText = Boolean(String(t.scores_full || t.scores || '').trim() && !/yet to bat|bowling/i.test(String(t.scores_full || t.scores || '')));
+    return Boolean(t.has_batted || isBatting || hasBatInnings || hasScoreText);
+  });
+
+  el.teamsGrid.innerHTML = battingTeams.map(t => {
+    const isBatting = batTeamId && Number(t.team_id) === batTeamId;
+    const roleTag = isBatting ? 'BATTING' : (t.short_name || 'BATTED');
+    const cleanScore = String(t.scores_full || '').replace(/^\*\s*/, '').trim() || (isBatting && activeInn.scores_full ? activeInn.scores_full : '—');
     return `<div class="team-box"><div class="team-head">${t.logo_url ? `<img class="team-logo" loading="lazy" decoding="async" src="${esc(t.logo_url)}" alt="${esc(t.short_name || t.name)}" onerror="this.style.display='none'">` : ''}<div><div class="team-name">${esc(t.name || t.short_name)}</div><div class="team-role">${esc(roleTag)}</div></div></div><div class="team-score">${esc(cleanScore)}</div></div>`;
   }).join('');
 
@@ -292,7 +489,7 @@ async function fetchMatch(){
     const res = await fetch(API_URL, {cache:'no-store', signal:ctrl.signal});
     if(!res.ok) throw new Error('HTTP ' + res.status);
     const json = await res.json();
-    if(!json || !json.response) throw new Error('Invalid JSON');
+    if(!json || (!json.response && !json.responseData)) throw new Error('Invalid JSON');
     hasLiveData = true;
     renderData(json, json.datetime || json.modified);
   }catch(_){
