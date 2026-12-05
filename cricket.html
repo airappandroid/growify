@@ -96,8 +96,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     </div>
   </div>
   <div class="match-switch" role="group" aria-label="Select match">
-    <button type="button" id="matchSABANG" class="active" aria-pressed="true">🇿🇦 South Africa vs Bangladesh</button>
-    <button type="button" id="matchNZIND" aria-pressed="false">🇳🇿 New Zealand vs India</button>
+    <button type="button" id="matchSABANG" aria-pressed="false">🇿🇦 South Africa vs Bangladesh</button>
+    <button type="button" id="matchSSWPSW" class="active" aria-pressed="true">🏏 Sydney Sixers Women vs Perth Scorchers Women</button>
   </div>
 </header>
 
@@ -106,9 +106,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     <div class="match-head">
       <div class="match-head-left">
         <div class="live"><span class="dot" id="liveDot"></span><span class="live-text" id="liveLabel">MATCH UPDATE</span><span class="status" id="status">LIVE</span></div>
-        <div class="note" id="matchNote">SOUTH AFRICA vs BANGLADESH · 2nd ODI</div>
+        <div class="note" id="matchNote">SYDNEY SIXERS WOMEN vs PERTH SCORCHERS WOMEN · SS W opt to Bowl</div>
       </div>
-      <button class="inline-audio-btn" id="audioBtn" type="button" aria-label="South Africa vs Bangladesh, 2nd ODI Audio Commentary">🎙️ Audio</button>
+      <button class="inline-audio-btn" id="audioBtn" type="button" aria-label="Sydney Sixers Women vs Perth Scorchers Women Audio Commentary">🎙️ Audio</button>
     </div>
     <div class="timer-bar" id="timerBar" hidden>
       <span class="timer-pill" id="matchTimer">00:00</span>
@@ -142,19 +142,17 @@ const MATCHES={
     team2:{flag:'🇧🇩',name:'Bangladesh',code:'BAN'},
     fallback:'SOUTH AFRICA vs BANGLADESH · 2nd ODI'
   },
-  nzind:{
-    url:'https://bdcr.aminurmarch.workers.dev/?id=98450',
-    id:'98450',
-    name:'New Zealand vs India, 2nd Test',
-    team1:{flag:'🇳🇿',name:'New Zealand',code:'NZ'},
-    team2:{flag:'🇮🇳',name:'India',code:'IND'},
-    fallback:'NEW ZEALAND vs INDIA · 2nd Test · Match Drawn',
-    forceDraw:true,
-    drawNote:'Match Drawn · New Zealand vs India, 2nd Test'
+  sswpsw:{
+    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a589ba45a2a46d5d3506fc7',
+    id:'6a589ba45a2a46d5d3506fc7',
+    name:'Sydney Sixers Women vs Perth Scorchers Women',
+    team1:{flag:'🏏',name:'Sydney Sixers Women',code:'SS W'},
+    team2:{flag:'🏏',name:'Perth Scorchers Women',code:'PS W'},
+    fallback:'SYDNEY SIXERS WOMEN vs PERTH SCORCHERS WOMEN · SS W opt to Bowl'
   }
 };
 const REFRESH_MS=2 * 60 * 1000;
-let currentMatch=MATCHES.sabang;
+let currentMatch=MATCHES.sswpsw;
 const $=id=>document.getElementById(id);
 const isValidVal=v=>v!==undefined && v!==null && String(v).trim()!=='' && String(v).trim()!=='—';
 const text=v=>(isValidVal(v)?String(v).trim():'—');
@@ -197,9 +195,9 @@ function selectMatch(key){
   if(controller)controller.abort();
   controller=null;busy=false;
   $('matchSABANG').classList.toggle('active',key==='sabang');
-  $('matchNZIND').classList.toggle('active',key==='nzind');
+  $('matchSSWPSW').classList.toggle('active',key==='sswpsw');
   $('matchSABANG').setAttribute('aria-pressed',String(key==='sabang'));
-  $('matchNZIND').setAttribute('aria-pressed',String(key==='nzind'));
+  $('matchSSWPSW').setAttribute('aria-pressed',String(key==='sswpsw'));
   syncMatchAudioButton();
   $('timerBar').hidden=true;
   if(currentMatch.forceDraw){
@@ -215,7 +213,7 @@ function selectMatch(key){
   update();
 }
 $('matchSABANG').onclick=()=>selectMatch('sabang');
-$('matchNZIND').onclick=()=>selectMatch('nzind');
+$('matchSSWPSW').onclick=()=>selectMatch('sswpsw');
 
 $('scorecardBtn').onclick=()=>{location.href=currentMatch===MATCHES.sabang?'go:card1':'go:card';};
 $('audioBtn').onclick=()=>{location.href='go:commentary';};
