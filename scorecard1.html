@@ -21,6 +21,9 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:1
 .updated-top{margin-left:auto;color:var(--muted);font-weight:500;letter-spacing:0;white-space:nowrap}
 .match-title{font-size:19px;font-weight:850;margin-top:14px;line-height:1.3;letter-spacing:-.3px}
 .match-note{font-size:12px;color:#aebbd2;margin-top:5px;line-height:1.5}
+.result-banner{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3);color:var(--yellow);font-size:12px;font-weight:800;line-height:1.45}
+.result-banner.live-info{background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.25);color:var(--green)}
+.result-banner:empty{display:none}
 .banner-note{display:none}
 .teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:16px}
 .teams:empty{display:none}
@@ -64,6 +67,7 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
     </div>
     <div class="match-title" id="matchTitle">Sydney Sixers Women vs Perth Scorchers Women</div>
     <div class="match-note" id="matchNote">SS W vs PS W · T20</div>
+    <div class="result-banner" id="resultBanner"></div>
     <div class="banner-note" id="tossBanner"></div>
     <div class="teams" id="teamsGrid"></div>
   </section>
@@ -190,7 +194,7 @@ const TEAM_META = {
 };
 
 const el = {};
-['statusDot','statusStr','gameState','updatedTop','matchTitle','matchNote','tossBanner','teamsGrid','inningsTabs','batPanelMeta','bowlPanelMeta','batBody','bowlBody','yetToBat','footerText']
+['statusDot','statusStr','gameState','updatedTop','matchTitle','matchNote','resultBanner','tossBanner','teamsGrid','inningsTabs','batPanelMeta','bowlPanelMeta','batBody','bowlBody','yetToBat','footerText']
   .forEach(id => { el[id] = document.getElementById(id); });
 
 const esc = v => String(v == null || v === '' ? '—' : v)
@@ -203,6 +207,126 @@ let selectedInningNumber = null;
 let lastKnownLatestInn = null;
 let currentResponse = null;
 let currentInnings = [];
+
+function parseOversToBalls(oversVal){
+  const str = String(oversVal ?? '').trim();
+  if(!str) return 0;
+  const parts = str.split('.');
+  const ov = Math.max(0, Number(parts[0]) || 0);
+  const balls = Math.max(0, Number(parts[1]) || 0);
+  return ov * 6 + Math.min(5, balls);
+}
+
+function getMaxBalls(formatStr){
+  const fmt = String(formatStr || '').toLowerCase();
+  if(/\bt10\b/.test(fmt)) return 10 * 6;
+  if(/\b100\b|hundred/.test(fmt)) return 100;
+  if(/\bod\b|\blist\s*a\b|\bodi\b/.test(fmt)) return 50 * 6;
+  return 20 * 6;
+}
+
+function getTeamNameById(teamId, r){
+  if(Number(teamId) === Number(r?.teama?.team_id)) return r.teama.name || TEAM_META.a.name;
+  if(Number(teamId) === Number(r?.teamb?.team_id)) return r.teamb.name || TEAM_META.b.name;
+  return Number(teamId) === 1 ? TEAM_META.a.name : TEAM_META.b.name;
+}
+
+function evaluateMatchOutcome(r, rawPayload){
+  const raw = rawPayload?.responseData?.result || rawPayload?.response || rawPayload || {};
+  const innings = Array.isArray(r.innings) ? r.innings : [];
+  const combinedText = [
+    raw.status_str, raw.statusNote, raw.status_note, raw.result, raw.match_result,
+    raw.win_text, raw.winning_text, r.status_str, r.status_note, r.game_state_str
+  ].filter(Boolean).join(' ');
+
+  const isExplicitComplete = /\b(won\s+by|match\s+tied|no\s+result|abandoned|completed|finished|result)\b/i.test(combinedText)
+    || Number(raw.match_status) === 3
+    || Number(raw.status) === 3
+    || String(raw.state || '').toLowerCase() === 'complete';
+
+  const maxBalls = getMaxBalls(r.format_str);
+
+  const innMetrics = innings.map((inn, idx) => {
+    const runs = Number(inn.runs ?? 0);
+    const wkts = Number(inn.wickets ?? 0);
+    const ballsBowled = parseOversToBalls(inn.overs);
+    const totalPlayers = (Array.isArray(inn.batsmen) ? inn.batsmen.length : 0) + (Array.isArray(inn.yet_to_bat) ? inn.yet_to_bat.length : 0);
+    const allOutWickets = totalPlayers >= 11 ? totalPlayers - 1 : 10;
+    const isAllOut = wkts >= allOutWickets;
+    const isOversDone = ballsBowled >= maxBalls;
+    return {
+      idx,
+      inn,
+      teamId: Number(inn.batting_team_id),
+      teamName: getTeamNameById(inn.batting_team_id, r),
+      runs,
+      wkts,
+      ballsBowled,
+      allOutWickets,
+      isAllOut,
+      isOversDone
+    };
+  });
+
+  if(innMetrics.length >= 2){
+    const first = innMetrics[0];
+    const second = innMetrics[1];
+    const target = first.runs + 1;
+    const wktsRemaining = Math.max(1, second.allOutWickets - second.wkts);
+    const ballsRemaining = Math.max(0, maxBalls - second.ballsBowled);
+    const runsNeeded = Math.max(0, target - second.runs);
+
+    if(second.runs > first.runs){
+      const marginWkts = wktsRemaining;
+      return {
+        isFinished: true,
+        badgeLabel: 'RESULT',
+        headline: `${second.teamName} won by ${marginWkts} ${marginWkts === 1 ? 'wicket' : 'wickets'}`
+      };
+    }
+
+    if(isExplicitComplete || second.isAllOut || second.isOversDone){
+      if(second.runs < first.runs){
+        const marginRuns = first.runs - second.runs;
+        return {
+          isFinished: true,
+          badgeLabel: 'RESULT',
+          headline: `${first.teamName} won by ${marginRuns} ${marginRuns === 1 ? 'run' : 'runs'}`
+        };
+      }
+      if(second.runs === first.runs){
+        return {
+          isFinished: true,
+          badgeLabel: 'RESULT',
+          headline: 'Match tied'
+        };
+      }
+    }
+
+    if(runsNeeded > 0 && ballsRemaining > 0 && !second.isAllOut){
+      return {
+        isFinished: false,
+        badgeLabel: 'LIVE',
+        headline: `${second.teamName} need ${runsNeeded} ${runsNeeded === 1 ? 'run' : 'runs'} in ${ballsRemaining} ${ballsRemaining === 1 ? 'ball' : 'balls'} · Target ${target}`
+      };
+    }
+  }
+
+  if(isExplicitComplete && innMetrics.length === 1){
+    const first = innMetrics[0];
+    return {
+      isFinished: true,
+      badgeLabel: 'RESULT',
+      headline: `${first.teamName} finished at ${first.runs}/${first.wkts}`
+    };
+  }
+
+  return {
+    isFinished: false,
+    badgeLabel: String(r.status_str || 'Live').toUpperCase(),
+    headline: ''
+  };
+}
 
 function extractRawMatch(payload){
   return payload?.responseData?.result ||
@@ -229,8 +353,8 @@ function normalizeMatchModel(payload){
       const teamInfo = TEAM_META[teamKey] || TEAM_META.b;
       const bowlTeamInfo = teamKey === 'b' ? TEAM_META.a : TEAM_META.b;
 
-      const runs = item.runs ?? 0;
-      const wkts = item.wickets ?? 0;
+      const runs = Number(item.runs ?? 0);
+      const wkts = Number(item.wickets ?? 0);
       const ovs = item.overs ?? '';
       const rr = item.run_rate ?? '';
       const scoreFull = item.run_str
@@ -284,6 +408,9 @@ function normalizeMatchModel(payload){
         name: `${teamInfo.name} Innings ${teamInnNum}`,
         scores_full: scoreFull,
         scores: item.run_str || `${runs}/${wkts}`,
+        runs,
+        wickets: wkts,
+        overs: ovs,
         run_rate: rr,
         extras: item.extras ?? 0,
         batsmen,
@@ -352,7 +479,7 @@ function isPlayerNotOut(b){
   return /not\s*out/i.test(howOut);
 }
 
-function renderSelectedInning(r, innings){
+function renderSelectedInning(r, innings, isMatchFinished){
   const latestNum = innings.length
     ? Number(innings[innings.length - 1].number)
     : Number(r.latest_inning_number || 1);
@@ -373,7 +500,7 @@ function renderSelectedInning(r, innings){
   const activeInn = innings.find(i => Number(i.number) === Number(selectedInningNumber))
     || innings[innings.length - 1]
     || {};
-  const isCurrentLiveInn = Number(activeInn.number) === latestNum;
+  const isCurrentLiveInn = Number(activeInn.number) === latestNum && !isMatchFinished;
 
   el.batPanelMeta.textContent = isCurrentLiveInn ? 'Current Crease' : (activeInn.short_name || activeInn.name || 'Inning');
   el.bowlPanelMeta.textContent = isCurrentLiveInn ? 'Current Spell' : 'Bowling Figures';
@@ -401,7 +528,8 @@ el.inningsTabs.addEventListener('click', e => {
   const btn = e.target.closest('.inn-tab');
   if(!btn || !currentResponse) return;
   selectedInningNumber = Number(btn.dataset.inn);
-  renderSelectedInning(currentResponse, currentInnings);
+  const outcome = evaluateMatchOutcome(currentResponse, currentResponse);
+  renderSelectedInning(currentResponse, currentInnings, outcome.isFinished);
 });
 
 function renderData(payload, feedStamp){
@@ -417,12 +545,13 @@ function renderData(payload, feedStamp){
   currentInnings = innings;
 
   const activeInn = innings[innings.length - 1] || {};
+  const outcome = evaluateMatchOutcome(r, payload);
 
-  const statusStr = String(r.status_str || 'Live');
-  const gameStateStr = String(r.game_state_str || '');
+  const statusStr = outcome.isFinished ? 'RESULT' : String(r.status_str || 'Live');
+  const gameStateStr = outcome.isFinished ? 'Match Completed' : String(r.game_state_str || '');
   const statusNoteStr = String(r.status_note || '');
-  const isStumps = /\bstumps\b|\bday\s*end\b|\bend\s*of\s*day\b/i.test(statusStr + ' ' + gameStateStr + ' ' + statusNoteStr);
-  const isLive = !isStumps && /live|started|ongoing|in progress/i.test(statusStr + ' ' + gameStateStr);
+  const isStumps = !outcome.isFinished && /\bstumps\b|\bday\s*end\b|\bend\s*of\s*day\b/i.test(statusStr + ' ' + gameStateStr + ' ' + statusNoteStr);
+  const isLive = !outcome.isFinished && !isStumps && /live|started|ongoing|in progress/i.test(statusStr + ' ' + gameStateStr);
   const badgeColor = isLive ? 'var(--green)' : 'var(--yellow)';
 
   el.statusStr.textContent = isStumps ? 'STUMPS' : statusStr.toUpperCase();
@@ -440,24 +569,32 @@ function renderData(payload, feedStamp){
     activeInn.name || ''
   ].filter(Boolean).join(' · ') || 'SS W vs PS W · T20';
 
+  if(outcome.headline){
+    el.resultBanner.textContent = outcome.headline;
+    el.resultBanner.className = outcome.isFinished ? 'result-banner' : 'result-banner live-info';
+  }else{
+    el.resultBanner.textContent = '';
+    el.resultBanner.className = 'result-banner';
+  }
+
   el.tossBanner.textContent = '';
 
   const batTeamId = Number(activeInn.batting_team_id || r._activeBattingTeamId || 0);
   const battingTeams = [ta, tb].filter(t => {
-    const isBatting = batTeamId && Number(t.team_id) === batTeamId;
+    const isBatting = !outcome.isFinished && batTeamId && Number(t.team_id) === batTeamId;
     const hasBatInnings = innings.some(inn => Number(inn.batting_team_id) === Number(t.team_id));
     const hasScoreText = Boolean(String(t.scores_full || t.scores || '').trim() && !/yet to bat|bowling/i.test(String(t.scores_full || t.scores || '')));
     return Boolean(t.has_batted || isBatting || hasBatInnings || hasScoreText);
   });
 
   el.teamsGrid.innerHTML = battingTeams.map(t => {
-    const isBatting = batTeamId && Number(t.team_id) === batTeamId;
+    const isBatting = !outcome.isFinished && batTeamId && Number(t.team_id) === batTeamId;
     const roleTag = t.short_name || '';
     const cleanScore = String(t.scores_full || '').replace(/^\*\s*/, '').trim() || (isBatting && activeInn.scores_full ? activeInn.scores_full : '—');
     return `<div class="team-box"><div class="team-head">${t.logo_url ? `<img class="team-logo" loading="lazy" decoding="async" src="${esc(t.logo_url)}" alt="${esc(t.short_name || t.name)}" onerror="this.style.display='none'">` : ''}<div><div class="team-name">${esc(t.name || t.short_name)}</div>${roleTag ? `<div class="team-role">${esc(roleTag)}</div>` : ''}</div></div><div class="team-score">${esc(cleanScore)}</div></div>`;
   }).join('');
 
-  renderSelectedInning(r, innings);
+  renderSelectedInning(r, innings, outcome.isFinished);
 
   const nowStr = new Date().toLocaleTimeString('en-IN', {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
   const stamp = latestStamp || payload.datetime || payload.modified || '';
