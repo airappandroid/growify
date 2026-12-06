@@ -499,67 +499,43 @@ function getUKDateTime() {
     return { year, month, day, minutesNow: hour * 60 + minute };
 }
 
-// BBC Radio 5 Sports Extra Schedule (Sat, 5 Dec 2026 | UK Time)
+// BBC Radio 5 Sports Extra Schedule (Sun, 6 Dec 2026 | UK Time)
 const EVENTS_CONFIG = [
     {
-        sport: "CRICKET",
-        program: "Women's Big Bash League 2026",
-        title: "The Final: Sydney Sixers v Perth Scorchers",
-        timeDisplay: "7:30 AM",
-        dateDisplay: "Sat, 5 Dec",
-        year: 2026,
-        month: 12,
-        day: 5,
-        startMin: 450,
-        endMin: 820
-    },
-    {
         sport: "FORMULA 1",
-        program: "Formula 1: Abu Dhabi",
-        title: "Qualifying",
-        timeDisplay: "1:55 PM",
-        dateDisplay: "Sat, 5 Dec",
+        program: "Formula 1",
+        title: "Abu Dhabi Grand Prix (Live F1 commentary)",
+        timeDisplay: "2:45 PM",
+        dateDisplay: "Sun, 6 Dec",
         year: 2026,
         month: 12,
-        day: 5,
-        startMin: 835,
-        endMin: 915
+        day: 6,
+        startMin: 885,
+        endMin: 1035
     },
     {
         sport: "FOOTBALL",
         program: "Premier League Football",
-        title: "Leeds United v Ipswich Town",
-        timeDisplay: "3:15 PM",
-        dateDisplay: "Sat, 5 Dec",
+        title: "Everton v Fulham (Live football commentary)",
+        timeDisplay: "3:00 PM",
+        dateDisplay: "Sun, 6 Dec",
         year: 2026,
         month: 12,
-        day: 5,
-        startMin: 885,
-        endMin: 1000
-    },
-    {
-        sport: "FOOTBALL",
-        program: "Women's International Football",
-        title: "England v Ukraine",
-        timeDisplay: "5:00 PM",
-        dateDisplay: "Sat, 5 Dec",
-        year: 2026,
-        month: 12,
-        day: 5,
-        startMin: 1020,
-        endMin: 1135
+        day: 6,
+        startMin: 900,
+        endMin: 1020
     },
     {
         sport: "FOOTBALL",
         program: "FA Cup Football (2nd Round)",
-        title: "Barrow v Kidderminster Harriers",
-        timeDisplay: "7:55 PM",
-        dateDisplay: "Sat, 5 Dec",
+        title: "Plymouth Parkway v Barnet (Live commentary)",
+        timeDisplay: "5:25 PM",
+        dateDisplay: "Sun, 6 Dec",
         year: 2026,
         month: 12,
-        day: 5,
-        startMin: 1195,
-        endMin: 1310
+        day: 6,
+        startMin: 1045,
+        endMin: 1160
     }
 ];
 
