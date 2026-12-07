@@ -96,8 +96,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     </div>
   </div>
   <div class="match-switch" role="group" aria-label="Select match">
-    <button type="button" id="matchSABANG" aria-pressed="false">🇿🇦 South Africa vs Bangladesh</button>
-    <button type="button" id="matchSSWPSW" class="active" aria-pressed="true">🏏 Sydney Sixers Women vs Perth Scorchers Women</button>
+    <button type="button" id="matchSABANG" class="active" aria-pressed="true">🇿🇦 South Africa vs Bangladesh</button>
+    <button type="button" id="matchSSWPSW" aria-pressed="false">🏏 Sydney Sixers Women vs Perth Scorchers Women</button>
   </div>
 </header>
 
@@ -105,10 +105,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   <section class="card">
     <div class="match-head">
       <div class="match-head-left">
-        <div class="live"><span class="dot" id="liveDot"></span><span class="live-text" id="liveLabel">MATCH UPDATE</span><span class="status" id="status">LIVE</span></div>
-        <div class="note" id="matchNote">SYDNEY SIXERS WOMEN vs PERTH SCORCHERS WOMEN · SS W opt to Bowl</div>
+        <div class="live"><span class="dot" id="liveDot"></span><span class="live-text" id="liveLabel">UPCOMING</span><span class="status" id="status">5:00 PM IST</span></div>
+        <div class="note" id="matchNote">SOUTH AFRICA vs BANGLADESH · 3rd ODI · 7 DEC, 5 PM IST</div>
       </div>
-      <button class="inline-audio-btn" id="audioBtn" type="button" aria-label="Sydney Sixers Women vs Perth Scorchers Women Audio Commentary">🎙️ Audio</button>
+      <button class="inline-audio-btn" id="audioBtn" type="button" aria-label="South Africa vs Bangladesh, 3rd ODI Audio Commentary">🎙️ Audio</button>
     </div>
     <div class="timer-bar" id="timerBar" hidden>
       <span class="timer-pill" id="matchTimer">00:00</span>
@@ -133,14 +133,18 @@ For privacy questions, contact the app developer: aminurmarch4@gmail.com</p>
 (function(){
 'use strict';
 
+// 7 Dec, 5:00 PM IST (+05:30)
+const SABANG_START_MS = Date.parse('2026-12-07T17:00:00+05:30');
+
 const MATCHES={
   sabang:{
-    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a6f433878dcf06570315670',
-    id:'6a6f433878dcf06570315670',
-    name:'South Africa vs Bangladesh, 2nd ODI',
+    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a6f433478dcf0657031566e',
+    id:'6a6f433478dcf0657031566e',
+    name:'South Africa vs Bangladesh, 3rd ODI',
     team1:{flag:'🇿🇦',name:'South Africa',code:'SA'},
     team2:{flag:'🇧🇩',name:'Bangladesh',code:'BAN'},
-    fallback:'SOUTH AFRICA vs BANGLADESH · 2nd ODI'
+    fallback:'SOUTH AFRICA vs BANGLADESH · 3rd ODI · 7 DEC, 5 PM IST',
+    startTimeMs: SABANG_START_MS
   },
   sswpsw:{
     url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a589ba45a2a46d5d3506fc7',
@@ -152,13 +156,43 @@ const MATCHES={
   }
 };
 const REFRESH_MS=2 * 60 * 1000;
-let currentMatch=MATCHES.sswpsw;
+let currentMatch=MATCHES.sabang;
 const $=id=>document.getElementById(id);
 const isValidVal=v=>v!==undefined && v!==null && String(v).trim()!=='' && String(v).trim()!=='—';
 const text=v=>(isValidVal(v)?String(v).trim():'—');
 const esc=v=>text(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const first=(...values)=>values.find(v=>isValidVal(v));
 let busy=false,hasData=false,controller=null;
+let currentMatchIsActiveOrDone=false;
+
+function pad2(n){return String(Math.max(0,Math.floor(n))).padStart(2,'0');}
+
+function formatCountdown(diffMs){
+  const totalSec=Math.max(0,Math.floor(diffMs/1000));
+  const hrs=Math.floor(totalSec/3600);
+  const mins=Math.floor((totalSec%3600)/60);
+  const secs=totalSec%60;
+  return hrs>0 ? pad2(hrs)+':'+pad2(mins)+':'+pad2(secs) : pad2(mins)+':'+pad2(secs);
+}
+
+function tickCountdown(){
+  const startMs=currentMatch.startTimeMs;
+  if(!startMs || currentMatchIsActiveOrDone){
+    $('timerBar').hidden=true;
+    return;
+  }
+  const diff=startMs - Date.now();
+  if(diff > 0){
+    $('timerBar').hidden=false;
+    $('matchTimer').textContent='STARTS IN '+formatCountdown(diff)+' (5:00 PM IST)';
+    setStatusBadge('UPCOMING','5:00 PM IST','var(--yellow)');
+  }else{
+    $('timerBar').hidden=true;
+    if(!hasData){
+      setStatusBadge('MATCH UPDATE','STARTING SOON','var(--accent2)');
+    }
+  }
+}
 
 function extractMatchPayload(data){
   return data?.responseData?.result ||
@@ -191,7 +225,7 @@ function setStatusBadge(liveLabelText, statusText, dotColor){
 function selectMatch(key){
   const next=MATCHES[key];
   if(!next||next===currentMatch)return;
-  currentMatch=next;hasData=false;
+  currentMatch=next;hasData=false;currentMatchIsActiveOrDone=false;
   if(controller)controller.abort();
   controller=null;busy=false;
   $('matchSABANG').classList.toggle('active',key==='sabang');
@@ -199,11 +233,17 @@ function selectMatch(key){
   $('matchSABANG').setAttribute('aria-pressed',String(key==='sabang'));
   $('matchSSWPSW').setAttribute('aria-pressed',String(key==='sswpsw'));
   syncMatchAudioButton();
-  $('timerBar').hidden=true;
   if(currentMatch.forceDraw){
+    currentMatchIsActiveOrDone=true;
+    $('timerBar').hidden=true;
     setStatusBadge('MATCH DRAWN', 'DRAW', 'var(--yellow)');
     $('matchNote').textContent=currentMatch.drawNote || currentMatch.fallback;
+  }else if(currentMatch.startTimeMs && Date.now() < currentMatch.startTimeMs){
+    setStatusBadge('UPCOMING', '5:00 PM IST', 'var(--yellow)');
+    $('matchNote').textContent=currentMatch.fallback;
+    tickCountdown();
   }else{
+    $('timerBar').hidden=true;
     setStatusBadge('MATCH UPDATE', 'Loading...', 'var(--accent2)');
     $('matchNote').textContent=currentMatch.fallback;
   }
@@ -234,7 +274,6 @@ function render(data){
 
   const apiTime = data?.datetime || data?.modified;
   $('updated').textContent = 'Last updated: '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})+(apiTime?' · Feed: '+esc(apiTime):'');
-  $('timerBar').hidden=true;
 
   const teamsObj = m.teams && !Array.isArray(m.teams) ? m.teams : null;
   const settings = m.settingObj || {};
@@ -282,20 +321,24 @@ function render(data){
   const rawNote = first(m.announcement1,m.status_note,m.equation,m.result,m.note,currentMatch.fallback);
   const combinedText = [state, gameState, rawNote].map(v => String(v || '')).join(' ');
 
+  const hasScore = isValidVal(scoreRuns) && isValidVal(scoreWickets);
+  const beforeStart = Boolean(currentMatch.startTimeMs && Date.now() < currentMatch.startTimeMs);
+
   const isDraw = Boolean(currentMatch.forceDraw) || /\bmatch\s+drawn\b|\bgame\s+drawn\b|\bmatch\s+draw\b|\bdraw\b/i.test(combinedText);
   const isCompleted = isDraw || /\b(result|completed|finished|concluded|won\s+by|no\s+result|abandoned|tied)\b/i.test(combinedText);
   const isRainDelay = !isCompleted && /\brain\s*delay\b|\bweather\s*delay\b|\bstopped\s*due\s*to\s*rain\b/i.test(combinedText);
   const inningBreak = !isCompleted && /inning\s*break|innings\s*break/i.test(gameState+' '+String(rawNote));
   const isStumps = !isCompleted && /\bstumps\b|\bday\s*end\b|\bend\s*of\s*day\b/i.test(String(state)+' '+gameState+' '+String(rawNote));
   const statusText = String(state || '').toLowerCase()+' '+gameState.toLowerCase();
-  const live = !isCompleted && !isRainDelay && !isStumps && !inningBreak && /live|started|ongoing|in progress/i.test(statusText);
+  const live = !isCompleted && !isRainDelay && !isStumps && !inningBreak && !(beforeStart && !hasScore) && (/live|started|ongoing|in progress/i.test(statusText) || hasScore);
+  const isUpcoming = !isCompleted && !isRainDelay && !isStumps && !inningBreak && !live && (beforeStart || /\b(upcoming|scheduled|not\s+started|yet\s+to\s+begin)\b/i.test(combinedText));
 
-  const hasScore = isValidVal(scoreRuns) && isValidVal(scoreWickets);
+  currentMatchIsActiveOrDone = !isUpcoming;
 
   let nextLiveLabel = 'MATCH UPDATE';
   let nextStatus = isValidVal(state) ? String(state).trim().toUpperCase() : '';
   let nextDot = '#8996b2';
-  let displayNote = text(rawNote);
+  let displayNote = isUpcoming ? currentMatch.fallback : text(rawNote);
 
   if(isDraw){
     nextLiveLabel = 'MATCH DRAWN';
@@ -322,10 +365,15 @@ function render(data){
     nextLiveLabel = 'LIVE';
     nextStatus = 'STARTED';
     nextDot = 'var(--green)';
+  }else if(isUpcoming){
+    nextLiveLabel = 'UPCOMING';
+    nextStatus = '5:00 PM IST';
+    nextDot = 'var(--yellow)';
   }
 
   setStatusBadge(nextLiveLabel, nextStatus, nextDot);
   $('matchNote').textContent = displayNote;
+  tickCountdown();
 
   const score = hasScore
     ? String(scoreRuns).trim()+'/'+String(scoreWickets).trim()
@@ -340,7 +388,7 @@ function render(data){
   $('scoreContent').className = '';
   $('scoreContent').innerHTML =
     '<div class="innings">'+
-      '<div class="teamline"><div><div class="team">'+esc(batting)+'</div><div class="small">Batting</div></div><div class="score">'+esc(score)+'</div></div>'+
+      '<div class="teamline"><div><div class="team">'+esc(batting)+'</div><div class="small">'+(isUpcoming?'Scheduled Match':'Batting')+'</div></div><div class="score">'+esc(score)+'</div></div>'+
       (metaBits?'<div class="small">'+metaBits+'</div>':'')+
       '<div class="stats">'+
         '<div class="stat"><div class="stat-label">Run Rate</div><div class="stat-value">'+esc(rrDisplay)+'</div></div>'+
@@ -373,14 +421,18 @@ async function update(){
     if(hasData){
       $('updated').textContent='Connection issue — showing last available score';
     }else{
+      const beforeStart = Boolean(requestedMatch.startTimeMs && Date.now() < requestedMatch.startTimeMs);
       $('scoreContent').className='center';
-      $('scoreContent').innerHTML='<div class="innings"><div class="teamline"><div><div class="team">'+esc(requestedMatch.name)+'</div><div class="small">Score currently unavailable ('+esc(e && e.message ? e.message : 'fetch failed')+')</div></div><div class="score">—</div></div></div>';
+      $('scoreContent').innerHTML='<div class="innings"><div class="teamline"><div><div class="team">'+esc(requestedMatch.name)+'</div><div class="small">'+(beforeStart?'Match starts at 5:00 PM IST':'Score currently unavailable ('+esc(e && e.message ? e.message : 'fetch failed')+')')+'</div></div><div class="score">—</div></div></div>';
       $('matchNote').textContent=requestedMatch.fallback;
       if(requestedMatch.forceDraw){
         setStatusBadge('MATCH DRAWN', 'DRAW', 'var(--yellow)');
+      }else if(beforeStart){
+        setStatusBadge('UPCOMING', '5:00 PM IST', 'var(--yellow)');
       }else{
         setStatusBadge('MATCH UPDATE', 'Unavailable', '#8996b2');
       }
+      tickCountdown();
     }
   }finally{
     clearTimeout(timeout);
@@ -389,10 +441,15 @@ async function update(){
 }
 
 syncMatchAudioButton();
+tickCountdown();
+setInterval(tickCountdown,1000);
 update();
 setInterval(update,REFRESH_MS);
 document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden)update();
+  if(!document.hidden){
+    tickCountdown();
+    update();
+  }
 });
 })();
 </script>
