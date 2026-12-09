@@ -325,7 +325,7 @@ body{
                 </div>
                 <div class="banner-actions">
                     <a href="go:card" class="banner-score-btn" id="bannerScoreBtn" aria-label="Open Score Card">Score Card</a>
-                    <a href="go:BBC5" class="banner-cta" id="bannerListenBtn">
+                    <a href="go:BBC5E" class="banner-cta" id="bannerListenBtn">
                         <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                         <span>Listen now</span>
                     </a>
@@ -499,23 +499,23 @@ function getUKDateTime() {
     return { year, month, day, minutesNow: hour * 60 + minute };
 }
 
-// BBC Radio 5 Sports Extra Schedule (Tue, 8 Dec 2026 | UK Time)
+// BBC Radio 5 Sports Extra Schedule (Wed, 9 Dec 2026 | UK Time)
 const EVENTS_CONFIG = [
     {
-        sport: "FOOTBALL",
-        program: "Champions League Football",
-        title: "Live commentary of Aston Villa v Paris Saint-Germain",
-        timeDisplay: "7:55 PM",
-        dateDisplay: "Tue, 8 Dec",
+        sport: "CRICKET",
+        program: "Australia v New Zealand",
+        title: "Live commentary of Australia v New Zealand on Day 1 ",
+        timeDisplay: "1:30 AM",
+        dateDisplay: "Wed, 9 Dec",
         year: 2026,
         month: 12,
-        day: 8,
-        startMin: 1195,
-        endMin: 1315
+        day: 9,
+        startMin: 90,
+        endMin: 585
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a589ba45a2a46d5d3506fc7";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=69e3a4e0a54fc8e6ddf57534";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
