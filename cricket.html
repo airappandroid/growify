@@ -97,7 +97,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   </div>
   <div class="match-switch" role="group" aria-label="Select match">
     <button type="button" id="matchSABANG" class="active" aria-pressed="true">🇿🇦 South Africa vs Bangladesh</button>
-    <button type="button" id="matchSSWPSW" aria-pressed="false">🏏 Sydney Sixers Women vs Perth Scorchers Women</button>
+    <button type="button" id="matchAUSNZ" aria-pressed="false">🇦🇺 Australia vs New Zealand</button>
   </div>
 </header>
 
@@ -135,6 +135,8 @@ For privacy questions, contact the app developer: aminurmarch4@gmail.com</p>
 
 // 7 Dec, 5:00 PM IST (+05:30)
 const SABANG_START_MS = Date.parse('2026-12-07T17:00:00+05:30');
+// 9 Dec, 7:50 AM IST (+05:30)
+const AUSNZ_START_MS = Date.parse('2026-12-09T07:50:00+05:30');
 
 const MATCHES={
   sabang:{
@@ -146,13 +148,14 @@ const MATCHES={
     fallback:'SOUTH AFRICA vs BANGLADESH · 3rd ODI · 7 DEC, 5 PM IST',
     startTimeMs: SABANG_START_MS
   },
-  sswpsw:{
-    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a589ba45a2a46d5d3506fc7',
-    id:'6a589ba45a2a46d5d3506fc7',
-    name:'Sydney Sixers Women vs Perth Scorchers Women',
-    team1:{flag:'🏏',name:'Sydney Sixers Women',code:'SS W'},
-    team2:{flag:'🏏',name:'Perth Scorchers Women',code:'PS W'},
-    fallback:'SYDNEY SIXERS WOMEN vs PERTH SCORCHERS WOMEN · SS W opt to Bowl'
+  ausnz:{
+    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=69e3a4e0a54fc8e6ddf57534',
+    id:'69e3a4e0a54fc8e6ddf57534',
+    name:'Australia vs New Zealand, 1st Test',
+    team1:{flag:'🇦🇺',name:'Australia',code:'AUS'},
+    team2:{flag:'🇳🇿',name:'New Zealand',code:'NZ'},
+    fallback:'AUSTRALIA vs NEW ZEALAND · 1st Test · 9 DEC, 7:50 AM IST',
+    startTimeMs: AUSNZ_START_MS
   }
 };
 const REFRESH_MS=2 * 60 * 1000;
@@ -184,8 +187,8 @@ function tickCountdown(){
   const diff=startMs - Date.now();
   if(diff > 0){
     $('timerBar').hidden=false;
-    $('matchTimer').textContent='STARTS IN '+formatCountdown(diff)+' (5:00 PM IST)';
-    setStatusBadge('UPCOMING','5:00 PM IST','var(--yellow)');
+    $('matchTimer').textContent='STARTS IN '+formatCountdown(diff);
+    setStatusBadge('UPCOMING','SCHEDULED','var(--yellow)');
   }else{
     $('timerBar').hidden=true;
     if(!hasData){
@@ -229,9 +232,9 @@ function selectMatch(key){
   if(controller)controller.abort();
   controller=null;busy=false;
   $('matchSABANG').classList.toggle('active',key==='sabang');
-  $('matchSSWPSW').classList.toggle('active',key==='sswpsw');
+  $('matchAUSNZ').classList.toggle('active',key==='ausnz');
   $('matchSABANG').setAttribute('aria-pressed',String(key==='sabang'));
-  $('matchSSWPSW').setAttribute('aria-pressed',String(key==='sswpsw'));
+  $('matchAUSNZ').setAttribute('aria-pressed',String(key==='ausnz'));
   syncMatchAudioButton();
   if(currentMatch.forceDraw){
     currentMatchIsActiveOrDone=true;
@@ -239,7 +242,7 @@ function selectMatch(key){
     setStatusBadge('MATCH DRAWN', 'DRAW', 'var(--yellow)');
     $('matchNote').textContent=currentMatch.drawNote || currentMatch.fallback;
   }else if(currentMatch.startTimeMs && Date.now() < currentMatch.startTimeMs){
-    setStatusBadge('UPCOMING', '5:00 PM IST', 'var(--yellow)');
+    setStatusBadge('UPCOMING', 'SCHEDULED', 'var(--yellow)');
     $('matchNote').textContent=currentMatch.fallback;
     tickCountdown();
   }else{
@@ -253,7 +256,7 @@ function selectMatch(key){
   update();
 }
 $('matchSABANG').onclick=()=>selectMatch('sabang');
-$('matchSSWPSW').onclick=()=>selectMatch('sswpsw');
+$('matchAUSNZ').onclick=()=>selectMatch('ausnz');
 
 $('scorecardBtn').onclick=()=>{location.href=currentMatch===MATCHES.sabang?'go:card1':'go:card';};
 $('audioBtn').onclick=()=>{location.href='go:commentary';};
@@ -367,7 +370,7 @@ function render(data){
     nextDot = 'var(--green)';
   }else if(isUpcoming){
     nextLiveLabel = 'UPCOMING';
-    nextStatus = '5:00 PM IST';
+    nextStatus = 'SCHEDULED';
     nextDot = 'var(--yellow)';
   }
 
@@ -423,12 +426,12 @@ async function update(){
     }else{
       const beforeStart = Boolean(requestedMatch.startTimeMs && Date.now() < requestedMatch.startTimeMs);
       $('scoreContent').className='center';
-      $('scoreContent').innerHTML='<div class="innings"><div class="teamline"><div><div class="team">'+esc(requestedMatch.name)+'</div><div class="small">'+(beforeStart?'Match starts at 5:00 PM IST':'Score currently unavailable ('+esc(e && e.message ? e.message : 'fetch failed')+')')+'</div></div><div class="score">—</div></div></div>';
+      $('scoreContent').innerHTML='<div class="innings"><div class="teamline"><div><div class="team">'+esc(requestedMatch.name)+'</div><div class="small">'+(beforeStart?'Match starts soon':'Score currently unavailable ('+esc(e && e.message ? e.message : 'fetch failed')+')')+'</div></div><div class="score">—</div></div></div>';
       $('matchNote').textContent=requestedMatch.fallback;
       if(requestedMatch.forceDraw){
         setStatusBadge('MATCH DRAWN', 'DRAW', 'var(--yellow)');
       }else if(beforeStart){
-        setStatusBadge('UPCOMING', '5:00 PM IST', 'var(--yellow)');
+        setStatusBadge('UPCOMING', 'SCHEDULED', 'var(--yellow)');
       }else{
         setStatusBadge('MATCH UPDATE', 'Unavailable', '#8996b2');
       }
