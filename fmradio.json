@@ -392,7 +392,35 @@
     "logo": "https://ik.imagekit.io/sqt8ptw1k/32646660_ico.png"
   },
   {
-    "id": "radio10",
+    "id": "radio54",
+    "name": "Dhaka A",
+    "category": "Bangla",
+    "trigger": "go:dhaka1",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32602289_ico.png"
+  },
+   {
+    "id": "radio55",
+    "name": "Commercial Program",
+    "category": "Bangla",
+    "trigger": "go:dhaka2",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32602305_ico.png"
+  },
+   {
+    "id": "radio56",
+    "name": "External Activities",
+    "category": "Bangla",
+    "trigger": "go:dhaka3",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/Gemini_Generated_Image_aydsawaydsawayds.webp"
+  },
+  {
+    "id": "radio57",
+    "name": "Traffic Broadcast",
+    "category": "Bangla",
+    "trigger": "go:traffic",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32602309_ico.png"
+  },
+  {
+    "id": "radio56",
     "name": "Assam Sur Tarang",
     "category": "Assamese",
     "trigger": "go:radio10",
