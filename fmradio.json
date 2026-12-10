@@ -420,11 +420,18 @@
     "logo": "https://ik.imagekit.io/sqt8ptw1k/32602309_ico.png"
   },
   {
-    "id": "radio56",
-    "name": "Assam Sur Tarang",
+    "id": "radio58",
+    "name": "Gup-Shup 94.3 FM",
     "category": "Assamese",
-    "trigger": "go:radio10",
-    "logo": "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=300&auto=format&fit=crop&q=80"
+    "trigger": "go:gupshup",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32619608_ico.png"
+  },
+  {
+    "id": "radio59",
+    "name": "Zubeen Garg",
+    "category": "Assamese",
+    "trigger": "go:zubeen",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32619621_ico.png"
   },
   {
     "id": "radio11",
