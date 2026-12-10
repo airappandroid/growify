@@ -499,17 +499,41 @@ function getUKDateTime() {
     return { year, month, day, minutesNow: hour * 60 + minute };
 }
 
-// BBC Radio 5 Sports Extra Schedule (Wed, 9 Dec 2026 | UK Time)
+// BBC Radio 5 Sports Extra Schedule (Thu, 10 Dec 2026 | UK Time)
 const EVENTS_CONFIG = [
     {
-        sport: "FOOTBALL",
-        program: "Champions League Football",
-        title: "Live commentary of Arsenal v Real Madrid",
-        timeDisplay: "7:45 PM",
-        dateDisplay: "Wed, 9 Dec",
+        sport: "CRICKET",
+        program: "International Cricket",
+        title: "Australia v New Zealand - 1st Test, Day 2",
+        timeDisplay: "2:00 AM",
+        dateDisplay: "Thu, 10 Dec",
         year: 2026,
         month: 12,
-        day: 9,
+        day: 10,
+        startMin: 120,
+        endMin: 540
+    },
+    {
+        sport: "FOOTBALL",
+        program: "Sportsound: UEFA Europa League",
+        title: "Omonia v Celtic",
+        timeDisplay: "5:30 PM",
+        dateDisplay: "Thu, 10 Dec",
+        year: 2026,
+        month: 12,
+        day: 10,
+        startMin: 1050,
+        endMin: 1185
+    },
+    {
+        sport: "FOOTBALL",
+        program: "Sportsound: UEFA Conference League",
+        title: "Hearts v Borac",
+        timeDisplay: "7:45 PM",
+        dateDisplay: "Thu, 10 Dec",
+        year: 2026,
+        month: 12,
+        day: 10,
         startMin: 1185,
         endMin: 1320
     }
