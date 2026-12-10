@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080d19">
-<title>Australia vs New Zealand, 1st Test — Live Scorecard</title>
+<title>Australia vs New Zealand, 1st Test — Full Scorecard</title>
 <style>
 :root{--bg:#080d19;--card:#111a2b;--card2:#18243a;--text:#f5f7ff;--muted:#91a0bb;--accent:#ff8757;--accent2:#ffb184;--green:#4ade80;--yellow:#fbbf24;--line:rgba(255,255,255,.085)}
 *{box-sizing:border-box}
@@ -14,16 +14,19 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:1
 .status-row{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:1px;color:var(--yellow)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);flex-shrink:0}
 .status-sub{color:#c8d4ea;font-weight:700;letter-spacing:.4px}
-.updated-top{margin-left:auto;color:var(--muted);font-weight:500;letter-spacing:0;white-space:nowrap}
+.updated-top{margin-left:auto;color:var(--muted);font-weight:500;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}
 .match-title{font-size:19px;font-weight:800;margin-top:12px;line-height:1.3}
 .match-note{font-size:12px;color:#aebbd2;margin-top:4px;line-height:1.45}
 .banner-note{margin-top:10px;padding:9px 12px;border-radius:11px;background:rgba(255,177,132,.1);border:1px solid rgba(255,177,132,.25);color:var(--accent2);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
-.teams{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
+.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:460px){.teams{grid-template-columns:minmax(0,1fr)}}
 .team-box{min-width:0;background:#0c1424;border:1px solid var(--line);border-radius:14px;padding:11px}
-.team-head{display:flex;align-items:center;gap:8px}
+.team-box.active-bat{border-color:rgba(74,222,128,.35)}
 .team-name{font-size:13px;font-weight:800;overflow-wrap:anywhere}
 .team-role{font-size:10px;color:var(--accent2);font-weight:700;margin-top:2px}
-.team-score{font-size:18px;font-weight:900;margin-top:8px;font-variant-numeric:tabular-nums}
+.team-box.active-bat .team-role{color:var(--green)}
+.team-score{font-size:17px;font-weight:900;margin-top:8px;font-variant-numeric:tabular-nums}
+.team-sub{font-size:11px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums;line-height:1.4}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px;contain:content}
 .panel-head{padding:12px 14px;background:#18253d;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
 .panel-title{font-weight:800;font-size:14px}
@@ -31,11 +34,11 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:1
 .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 14px}
 .metric{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.05);border-radius:11px;padding:9px 11px}
 .metric-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
-.metric-val{font-size:13px;font-weight:800;margin-top:4px;overflow-wrap:anywhere;line-height:1.35}
+.metric-val{font-size:13px;font-weight:800;margin-top:4px;overflow-wrap:anywhere;line-height:1.35;font-variant-numeric:tabular-nums}
 .table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:12px}
-.score-table th{background:rgba(255,255,255,.025);color:var(--muted);font-size:10px;font-weight:700;text-align:right;padding:9px 6px;white-space:nowrap}
-.score-table td{padding:10px 6px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+table.score-table{width:100%;border-collapse:collapse;min-width:310px;font-size:12px}
+.score-table th{background:rgba(255,255,255,.025);color:var(--muted);font-size:10px;font-weight:700;text-align:right;padding:9px 5px;white-space:nowrap}
+.score-table td{padding:10px 5px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
 .score-table th:first-child,.score-table td:first-child{text-align:left;padding-left:14px}
 .score-table th:last-child,.score-table td:last-child{padding-right:14px}
 .player-name{font-weight:750}
@@ -44,12 +47,17 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
 .info-strip{padding:11px 14px;border-top:1px solid var(--line);font-size:12px;color:#c3d0e6;line-height:1.55}
 .info-strip strong{color:var(--text)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chip{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:11px;color:#dce5f5}
+.chip{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:11px;color:#dce5f5;font-variant-numeric:tabular-nums}
 .filters{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.015)}
 .filters[hidden]{display:none}
 .filter-btn{border:1px solid var(--line);background:var(--card2);color:#c5d2e8;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:750;cursor:pointer}
 .filter-btn.active{background:#ff8757;border-color:transparent;color:#141720}
-.empty-box{padding:16px 14px;text-align:center;color:var(--muted);font-size:12px}
+.inn-list{padding:10px 14px;display:flex;flex-direction:column;gap:8px}
+.inn-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);cursor:pointer}
+.inn-row.selected{border-color:rgba(255,135,87,.5);background:rgba(255,135,87,.08)}
+.inn-row-title{font-size:12px;font-weight:800}
+.inn-row-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.inn-row-score{font-size:13px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .footer{text-align:center;color:#7686a3;font-size:11px;padding:10px 6px 20px}
 </style>
 </head>
@@ -59,12 +67,12 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
     <div class="status-row">
       <span class="dot" id="statusDot"></span>
       <span id="statusStr">UPCOMING</span>
-      <span class="status-sub" id="gameState">· 9 DEC, 7:50 AM IST</span>
+      <span class="status-sub" id="gameState">· 1ST TEST</span>
       <span class="updated-top" id="updatedTop">Syncing...</span>
     </div>
     <div class="match-title" id="matchTitle">Australia vs New Zealand, 1st Test</div>
-    <div class="match-note" id="matchNote">Test · 9 Dec, 7:50 AM IST · Live Scorecard</div>
-    <div class="banner-note" id="tossBanner">Starts at 7:50 AM IST</div>
+    <div class="match-note" id="matchNote">Test Match · Full Scorecard · Auto-refreshes every 2m</div>
+    <div class="banner-note" id="tossBanner">Syncing live scorecard...</div>
     <div class="teams" id="teamsGrid"></div>
   </section>
 
@@ -104,6 +112,14 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
     <div class="info-strip" id="extraInfo"></div>
   </section>
 
+  <section class="panel">
+    <div class="panel-head">
+      <div class="panel-title">All Innings Progress</div>
+      <div class="panel-meta" id="allInnCount">0 Innings</div>
+    </div>
+    <div class="inn-list" id="allInnList"></div>
+  </section>
+
   <div class="footer" id="footerText">Auto refresh every 2 minutes</div>
 </main>
 
@@ -114,9 +130,10 @@ const MATCH_ID='69e3a4e0a54fc8e6ddf57534',
 MATCH_START_MS=Date.parse('2026-12-09T07:50:00+05:30'),
 MATCH_LABEL='Australia vs New Zealand, 1st Test',
 API_URL=`https://cricvoice2.aminurmarch.workers.dev/?matchId=${MATCH_ID}`,
-REFRESH_MS=12e4,
+REFRESH_MS=120000,
 $=id=>document.getElementById(id),
 hasVal=v=>v!==undefined&&v!==null&&String(v).trim()!==''&&String(v).trim()!=='—',
+numVal=v=>{const n=Number(v);return Number.isFinite(n)?n:null;},
 esc=v=>hasVal(v)?String(v).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])):'—';
 
 const INITIAL_DATA={
@@ -166,17 +183,131 @@ function extractResult(payload){
 }
 
 function teamMetaFromKey(key){
-  const k=String(key||'').toLowerCase();
-  if(k.startsWith('n')||k.startsWith('z'))return {bat:'New Zealand',short:'NZ',bowl:'Australia',bowlShort:'AUS'};
+  const k=String(key||'').toLowerCase().trim();
+  if(k.startsWith('b_')||k.startsWith('n')||k.startsWith('z')){
+    return {bat:'New Zealand',short:'NZ',bowl:'Australia',bowlShort:'AUS'};
+  }
   return {bat:'Australia',short:'AUS',bowl:'New Zealand',bowlShort:'NZ'};
 }
 
+function inningNumber(inn,idx){
+  const m=String(inn?.key||'').match(/_(\d+)/);
+  return m?Number(m[1]):(inn?.number||idx+1);
+}
+
 function inningLabel(inn,idx){
-  const k=String(inn?.key||'').toLowerCase();
-  const numMatch=k.match(/_(\d+)/);
-  const num=numMatch?Number(numMatch[1]):(inn?.number||idx+1);
-  const meta=teamMetaFromKey(k);
-  return `${meta.short} Innings ${num}`;
+  const meta=teamMetaFromKey(inn?.key);
+  return `${meta.short} Innings ${inningNumber(inn,idx)}`;
+}
+
+function formatInnScore(inn){
+  if(!inn||typeof inn!=='object')return 'Yet to bat';
+  if(hasVal(inn.run_str))return String(inn.run_str);
+  const r=numVal(inn.runs);
+  const w=numVal(inn.wickets);
+  const o=inn.overs;
+  if(r!==null){
+    return `${r}/${w!==null?w:0}${hasVal(o)?` (${o} ov)`:''}`;
+  }
+  return 'Yet to bat';
+}
+
+function buildLeadTrailNote(innList,currentInn){
+  if(!Array.isArray(innList)||innList.length<2||!currentInn)return '';
+  const currRuns=numVal(currentInn?.runs);
+  if(currRuns===null)return '';
+  const currMeta=teamMetaFromKey(currentInn.key);
+
+  if(innList.length===2){
+    const prevRuns=numVal(innList[0]?.runs);
+    if(prevRuns===null)return '';
+    const diff=currRuns-prevRuns;
+    if(diff>0)return `${currMeta.short} lead by ${diff} runs`;
+    if(diff<0)return `${currMeta.short} trail by ${Math.abs(diff)} runs`;
+    return `Scores level (${currRuns}/${numVal(currentInn.wickets)??0})`;
+  }
+
+  const sumByTeam={AUS:0,NZ:0};
+  innList.forEach(item=>{
+    const m=teamMetaFromKey(item.key);
+    const r=numVal(item.runs);
+    if(r!==null)sumByTeam[m.short]+=r;
+  });
+  const otherCode=currMeta.short==='AUS'?'NZ':'AUS';
+  const diff=sumByTeam[currMeta.short]-sumByTeam[otherCode];
+  if(diff>0)return `${currMeta.short} lead by ${diff} runs overall`;
+  if(diff<0)return `${currMeta.short} trail by ${Math.abs(diff)} runs overall`;
+  return 'Match aggregate level';
+}
+
+function renderTeamsOverview(innList,currentIdx,isUpcoming){
+  const grid=$('teamsGrid');
+  if(!Array.isArray(innList)||innList.length===0){
+    grid.innerHTML=`
+      <div class="team-box">
+        <div class="team-name">Australia</div>
+        <div class="team-role">${isUpcoming?'SCHEDULED':'WAITING'}</div>
+        <div class="team-score">${isUpcoming?'7:50 AM IST':'—'}</div>
+      </div>
+      <div class="team-box">
+        <div class="team-name">New Zealand</div>
+        <div class="team-role">${isUpcoming?'SCHEDULED':'WAITING'}</div>
+        <div class="team-score">${isUpcoming?'7:50 AM IST':'—'}</div>
+      </div>
+    `;
+    return;
+  }
+
+  const byTeam={AUS:[],NZ:[]};
+  innList.forEach((inn,idx)=>{
+    const m=teamMetaFromKey(inn.key);
+    byTeam[m.short].push({inn,idx,num:inningNumber(inn,idx),isCurrent:idx===currentIdx});
+  });
+
+  grid.innerHTML=['AUS','NZ'].map(code=>{
+    const name=code==='AUS'?'Australia':'New Zealand';
+    const entries=byTeam[code]||[];
+    if(!entries.length){
+      return `<div class="team-box">
+        <div class="team-name">${name}</div>
+        <div class="team-role">YET TO BAT</div>
+        <div class="team-score">—</div>
+        <div class="team-sub">Awaiting innings</div>
+      </div>`;
+    }
+    const activeEntry=entries.find(e=>e.isCurrent);
+    const roleText=activeEntry?'BATTING':'BOWLED';
+    const scoreLines=entries.map(e=>`Inn ${e.num}: ${formatInnScore(e.inn)}`).join(' · ');
+    const rrText=activeEntry&&hasVal(activeEntry.inn.run_rate)?`CRR ${activeEntry.inn.run_rate}`:'';
+    const latestTeamInn=entries[entries.length-1].inn;
+    return `<div class="team-box${activeEntry?' active-bat':''}">
+      <div class="team-name">${name}</div>
+      <div class="team-role">${roleText}</div>
+      <div class="team-score">${esc(latestTeamInn.run_str||formatInnScore(latestTeamInn))}</div>
+      <div class="team-sub">${esc([scoreLines,rrText].filter(Boolean).join(' · '))}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderAllInningsList(innList,activeIdx){
+  $('allInnCount').textContent=`${innList.length} ${innList.length===1?'Innings':'Innings'}`;
+  if(!innList.length){
+    $('allInnList').innerHTML=`<div class="inn-row"><div class="inn-row-title" style="color:var(--muted)">No innings data available yet</div></div>`;
+    return;
+  }
+  $('allInnList').innerHTML=innList.map((inn,i)=>{
+    const label=inningLabel(inn,i);
+    const rr=hasVal(inn.run_rate)?`RR ${inn.run_rate}`:'';
+    const wkts=Array.isArray(inn.fall_of_wickets)?inn.fall_of_wickets.length:0;
+    const subParts=[rr,wkts?`${wkts} wkts`:'',hasVal(inn.totalTime)?`${inn.totalTime}m`:''].filter(Boolean).join(' · ');
+    return `<div class="inn-row${i===activeIdx?' selected':''}" data-idx="${i}">
+      <div>
+        <div class="inn-row-title">${esc(label)}${i===innList.length-1?' · LIVE':''}</div>
+        <div class="inn-row-sub">${esc(subParts||'Tap to view full scorecard')}</div>
+      </div>
+      <div class="inn-row-score">${esc(formatInnScore(inn))}</div>
+    </div>`;
+  }).join('');
 }
 
 function renderData(payload,stamp,{forceLatest=false}={}){
@@ -201,8 +332,8 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   }
 
   const inn=innList[selectedInnIndex]||{};
+  const currentInn=innList[currentIdx]||{};
   const meta=teamMetaFromKey(inn.key);
-  const isCurrentInn=selectedInnIndex===currentIdx;
   const title=r.title||MATCH_LABEL;
   const hasScoreData=innList.length>0&&(hasVal(inn.run_str)||hasVal(inn.runs)||(Array.isArray(inn.player_batting_order)&&inn.player_batting_order.length>0));
   const beforeStart=Date.now()<MATCH_START_MS;
@@ -212,28 +343,26 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   if(isUpcomingState){
     $('statusDot').style.background=$('statusStr').style.color='var(--yellow)';
     $('statusStr').textContent='UPCOMING';
-    $('gameState').textContent='· 9 DEC, 7:50 AM IST';
+    $('gameState').textContent='· 1ST TEST';
     $('matchTitle').textContent=title;
-    $('matchNote').textContent='1st Test · 9 Dec, 7:50 AM IST · Perth Stadium';
+    $('matchNote').textContent='Test Match · Full Scorecard · Auto-refreshes every 2m';
     tickCountdown();
   }else{
     $('statusDot').style.background=$('statusStr').style.color='var(--green)';
     $('statusStr').textContent='LIVE';
-    $('gameState').textContent=inn.key?`· ${String(inn.key).toUpperCase()}${isCurrentInn?' · CURRENT':''}`:'· CURRENT INNINGS';
+    const keyTag=currentInn.key?String(currentInn.key).toUpperCase():'';
+    $('gameState').textContent=keyTag?`· ${keyTag} · CURRENT`:'· CURRENT INNINGS';
     $('matchTitle').textContent=title;
-    $('matchNote').textContent=`${inningLabel(inn,selectedInnIndex)} · ${meta.bat} batting vs ${meta.bowl}`;
-    $('tossBanner').textContent=hasVal(inn.run_str)?`Current Score: ${inn.run_str} · Run Rate: ${hasVal(inn.run_rate)?inn.run_rate:'—'}`:'Live scorecard feed';
+    $('matchNote').textContent=`Viewing ${inningLabel(inn,selectedInnIndex)} · ${meta.bat} batting vs ${meta.bowl}`;
+    const leadNote=buildLeadTrailNote(innList,currentInn);
+    const rrPart=hasVal(currentInn.run_rate)?`CRR: ${currentInn.run_rate}`:'';
+    const scorePart=hasVal(currentInn.run_str)?`${teamMetaFromKey(currentInn.key).short} ${currentInn.run_str}`:'Live scorecard feed';
+    $('tossBanner').textContent=[scorePart,rrPart,leadNote].filter(Boolean).join(' · ');
   }
 
-  const batScoreText=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'0'}`:(isUpcomingState?'Starts 7:50 AM IST':'Yet to bat'));
-  $('teamsGrid').innerHTML=`
-    <div class="team-box">
-      <div class="team-head"><div><div class="team-name">${esc(meta.bat)}</div><div class="team-role">${isUpcomingState?'SCHEDULED · 1ST TEST':'BATTING'}</div></div></div>
-      <div class="team-score">${esc(batScoreText)}</div>
-    </div>
-  `;
+  renderTeamsOverview(innList,currentIdx,isUpcomingState);
 
-  $('batInnMeta').textContent=hasVal(inn.run_str)?inn.run_str:(innList.length?inningLabel(inn,selectedInnIndex):'7:50 AM IST');
+  $('batInnMeta').textContent=hasVal(inn.run_str)?inn.run_str:(innList.length?inningLabel(inn,selectedInnIndex):'—');
   $('bowlInnMeta').textContent=hasVal(inn.overs)?`${inn.overs} Overs`:'Bowling Figures';
 
   const bats=Array.isArray(inn.player_batting_order)?inn.player_batting_order:(Array.isArray(inn.batsmen)?inn.batsmen:[]);
@@ -252,7 +381,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td>${esc(b.sixes)}</td>
       <td>${esc(b.strike_rate)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'1st Test starts at 9 Dec, 7:50 AM IST':'No batting data yet'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'1st Test scorecard awaiting live feed':'No batting data yet'}</td></tr>`;
 
   const bowls=Array.isArray(inn.player_bowling_order)?inn.player_bowling_order:(Array.isArray(inn.bowlers)?inn.bowlers:[]);
   $('bowlBody').innerHTML=bowls.length?bowls.map(p=>{
@@ -265,14 +394,14 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td><strong>${esc(bw.wickets)}</strong></td>
       <td>${esc(bw.economy??bw.econ)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'1st Test starts at 9 Dec, 7:50 AM IST':'No bowling data yet'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'1st Test scorecard awaiting live feed':'No bowling data yet'}</td></tr>`;
 
-  $('inningTitle').textContent=(innList.length?inningLabel(inn,selectedInnIndex):'Match')+' Summary';
-  $('inningScore').textContent=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'—'}`:(isUpcomingState?'9 Dec · 7:50 AM IST':'—'));
+  $('inningTitle').textContent=(innList.length?inningLabel(inn,selectedInnIndex):'Innings')+' Summary';
+  $('inningScore').textContent=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'—'}`:'—');
 
   const extrasDetail=`Total ${inn.extras??0} (w ${inn.wide??0}, nb ${inn.noball??0}, lb ${inn.legbye??0}, b ${inn.bye??0}, p ${inn.penalty??0})`;
   $('metricsGrid').innerHTML=`
-    <div class="metric"><div class="metric-label">Score &amp; Overs</div><div class="metric-val">${esc(hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${inn.wickets??'—'} (${inn.overs??'—'} ov)`:(isUpcomingState?'Yet to start':'—')))}</div></div>
+    <div class="metric"><div class="metric-label">Score &amp; Overs</div><div class="metric-val">${esc(formatInnScore(inn))}</div></div>
     <div class="metric"><div class="metric-label">Run Rate</div><div class="metric-val">${esc(inn.run_rate)}</div></div>
     <div class="metric"><div class="metric-label">Extras</div><div class="metric-val">${esc(extrasDetail)}</div></div>
     <div class="metric"><div class="metric-label">Innings Time</div><div class="metric-val">${hasVal(inn.totalTime)?esc(`${inn.totalTime} mins`):'—'}</div></div>
@@ -283,22 +412,28 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   const infoBlocks=[];
   if(fow.length)infoBlocks.push(`<div><strong>Fall of Wickets:</strong><div class="chips">${fow.map(w=>`<span class="chip">${esc(w)}</span>`).join('')}</div></div>`);
   if(ytb.length)infoBlocks.push(`<div><strong>Yet to Bat:</strong> ${esc(ytb.join(', '))}</div>`);
-  $('extraInfo').innerHTML=infoBlocks.join('<div style="height:10px"></div>')||`<div><strong>Status:</strong> ${isUpcomingState?'1st Test scheduled for 9 Dec at 7:50 AM IST (Perth)':'Live scorecard active'}</div>`;
+  $('extraInfo').innerHTML=infoBlocks.join('<div style="height:10px"></div>')||`<div><strong>Status:</strong> ${isUpcomingState?'1st Test scorecard awaiting live feed':'Full scorecard synced'}</div>`;
+
+  renderAllInningsList(innList,selectedInnIndex);
 
   const fStamp=stamp||payload.datetime||payload.modified||'';
   $('updatedTop').textContent=fStamp.split(' ')[1]||new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
   $('footerText').textContent=`${fStamp?`Feed: ${fStamp} · `:''}Auto refresh every 2 minutes`;
 }
 
-$('inningTabs').addEventListener('click',e=>{
-  const btn=e.target.closest('.filter-btn');
-  if(!btn)return;
+function handleInnSelect(e){
+  const target=e.target.closest('[data-idx]');
+  if(!target)return;
   userPickedInn=true;
-  selectedInnIndex=Number(btn.dataset.idx)||0;
+  selectedInnIndex=Number(target.dataset.idx)||0;
   if(latestPayload)renderData(latestPayload,latestStamp);
-});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 
-async function fetchMatch(){
+$('inningTabs').addEventListener('click',handleInnSelect);
+$('allInnList').addEventListener('click',handleInnSelect);
+
+async function fetchMatch({forceLatest=false}={}){
   if(busy||document.hidden)return;
   busy=true;
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9e3);
@@ -308,7 +443,7 @@ async function fetchMatch(){
     const json=await res.json();
     const resObj=extractResult(json);
     if(!resObj||typeof resObj!=='object')throw new Error('Invalid payload');
-    renderData(json,json.datetime||json.modified,{forceLatest:true});
+    renderData(json,json.datetime||json.modified,{forceLatest});
   }catch(_){
     $('updatedTop').textContent='Pending · 2m';
     tickCountdown();
@@ -320,12 +455,12 @@ async function fetchMatch(){
 
 renderData(INITIAL_DATA,null,{forceLatest:true});
 setInterval(tickCountdown,1000);
-fetchMatch();
-setInterval(fetchMatch,REFRESH_MS);
+fetchMatch({forceLatest:true});
+setInterval(()=>fetchMatch({forceLatest:false}),REFRESH_MS);
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden){
     tickCountdown();
-    fetchMatch();
+    fetchMatch({forceLatest:false});
   }
 });
 })();
