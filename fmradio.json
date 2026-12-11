@@ -448,6 +448,13 @@
     "logo": "https://ik.imagekit.io/sqt8ptw1k/sidharathfm.jpg"
   },
   {
+    "id": "radio62",
+    "name": "Just Odisha Radio",
+    "category": "Odia",
+    "trigger": "go:just",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/justodisharadio.jpg"
+  },
+  {
     "id": "radio12",
     "name": "Bhojpuri Dhamaka FM",
     "category": "Bhojpuri",
