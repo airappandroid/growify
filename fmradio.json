@@ -434,11 +434,18 @@
     "logo": "https://ik.imagekit.io/sqt8ptw1k/32619621_ico.png"
   },
   {
-    "id": "radio11",
-    "name": "Odia Geeti Radio",
+    "id": "radio60",
+    "name": "Radio Choklate",
     "category": "Odia",
-    "trigger": "go:radio11",
-    "logo": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300&auto=format&fit=crop&q=80"
+    "trigger": "go:chock",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32619695_ico.png"
+  },
+  {
+    "id": "radio61",
+    "name": "Sidharth FM 91.9",
+    "category": "Odia",
+    "trigger": "go:sidh",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/sidharathfm.jpg"
   },
   {
     "id": "radio12",
