@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080d19">
-<title>South Africa vs Bangladesh, 3rd ODI — Live Scorecard</title>
+<title>South Africa vs Bangladesh, 2nd T20I — Live Scorecard</title>
 <style>
 :root{--bg:#080d19;--card:#111a2b;--card2:#18243a;--text:#f5f7ff;--muted:#91a0bb;--accent:#ff8757;--accent2:#ffb184;--green:#4ade80;--yellow:#fbbf24;--line:rgba(255,255,255,.085)}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 .container{width:100%;max-width:680px;margin:0 auto;padding:16px 13px 32px}
 .match-card{background:#152239;border:1px solid rgba(155,180,255,.15);border-radius:20px;padding:16px;margin-bottom:14px}
-.status-row{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:1px;color:var(--yellow)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);flex-shrink:0}
+.status-row{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:1px;color:var(--green)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0}
 .status-sub{color:#c8d4ea;font-weight:700;letter-spacing:.4px}
 .updated-top{margin-left:auto;color:var(--muted);font-weight:500;letter-spacing:0;white-space:nowrap}
 .match-title{font-size:19px;font-weight:800;margin-top:12px;line-height:1.3}
@@ -58,13 +58,13 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
   <section class="match-card">
     <div class="status-row">
       <span class="dot" id="statusDot"></span>
-      <span id="statusStr">UPCOMING</span>
-      <span class="status-sub" id="gameState">· 7 DEC, 5:00 PM IST</span>
+      <span id="statusStr">LIVE</span>
+      <span class="status-sub" id="gameState">· CURRENT INNINGS</span>
       <span class="updated-top" id="updatedTop">Syncing...</span>
     </div>
-    <div class="match-title" id="matchTitle">South Africa vs Bangladesh, 3rd ODI</div>
-    <div class="match-note" id="matchNote">ODI · 7 Dec, 5:00 PM IST · Live Scorecard</div>
-    <div class="banner-note" id="tossBanner">Starts at 5:00 PM IST</div>
+    <div class="match-title" id="matchTitle">South Africa vs Bangladesh, 2nd T20I</div>
+    <div class="match-note" id="matchNote">2nd T20I · Live Scorecard</div>
+    <div class="banner-note" id="tossBanner">Syncing live scorecard...</div>
     <div class="teams" id="teamsGrid"></div>
   </section>
 
@@ -110,9 +110,8 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
 <script>
 (()=>{
 'use strict';
-const MATCH_ID='6a6f433478dcf0657031566e',
-MATCH_START_MS=Date.parse('2026-12-07T17:00:00+05:30'),
-MATCH_LABEL='South Africa vs Bangladesh, 3rd ODI',
+const MATCH_ID='6a6f433078dcf0657031566b',
+MATCH_LABEL='South Africa vs Bangladesh, 2nd T20I',
 API_URL=`https://cricvoice2.aminurmarch.workers.dev/?matchId=${MATCH_ID}`,
 REFRESH_MS=12e4,
 $=id=>document.getElementById(id),
@@ -130,30 +129,7 @@ const INITIAL_DATA={
   }
 };
 
-let busy=false,latestPayload=INITIAL_DATA,latestStamp='',selectedInnIndex=null,userPickedInn=false,isUpcomingState=true;
-
-function pad2(n){return String(Math.max(0,Math.floor(n))).padStart(2,'0');}
-
-function formatCountdown(diffMs){
-  const totalSec=Math.max(0,Math.floor(diffMs/1000));
-  const hrs=Math.floor(totalSec/3600);
-  const mins=Math.floor((totalSec%3600)/60);
-  const secs=totalSec%60;
-  return hrs>0?`${pad2(hrs)}:${pad2(mins)}:${pad2(secs)}`:`${pad2(mins)}:${pad2(secs)}`;
-}
-
-function tickCountdown(){
-  if(!isUpcomingState)return;
-  const diff=MATCH_START_MS-Date.now();
-  if(diff>0){
-    $('statusDot').style.background=$('statusStr').style.color='var(--yellow)';
-    $('statusStr').textContent='UPCOMING';
-    $('gameState').textContent='· 7 DEC, 5:00 PM IST';
-    $('tossBanner').textContent=`STARTS IN ${formatCountdown(diff)} · 7 Dec, 5:00 PM IST`;
-  }else{
-    $('tossBanner').textContent='Match starting soon · Syncing live scorecard...';
-  }
-}
+let busy=false,latestPayload=INITIAL_DATA,latestStamp='',selectedInnIndex=null,userPickedInn=false;
 
 function extractResult(payload){
   if(!payload||typeof payload!=='object')return null;
@@ -205,35 +181,23 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   const isCurrentInn=selectedInnIndex===currentIdx;
   const title=r.title||MATCH_LABEL;
   const hasScoreData=innList.length>0&&(hasVal(inn.run_str)||hasVal(inn.runs)||(Array.isArray(inn.player_batting_order)&&inn.player_batting_order.length>0));
-  const beforeStart=Date.now()<MATCH_START_MS;
 
-  isUpcomingState=!hasScoreData&&(beforeStart||innList.length===0);
+  $('statusDot').style.background=$('statusStr').style.color='var(--green)';
+  $('statusStr').textContent='LIVE';
+  $('gameState').textContent=inn.key?`· ${String(inn.key).toUpperCase()}${isCurrentInn?' · CURRENT':''}`:'· CURRENT INNINGS';
+  $('matchTitle').textContent=title;
+  $('matchNote').textContent=`${inningLabel(inn,selectedInnIndex)} · ${meta.bat} batting vs ${meta.bowl}`;
+  $('tossBanner').textContent=hasVal(inn.run_str)?`Current Score: ${inn.run_str} · Run Rate: ${hasVal(inn.run_rate)?inn.run_rate:'—'}`:'Live scorecard feed';
 
-  if(isUpcomingState){
-    $('statusDot').style.background=$('statusStr').style.color='var(--yellow)';
-    $('statusStr').textContent='UPCOMING';
-    $('gameState').textContent='· 7 DEC, 5:00 PM IST';
-    $('matchTitle').textContent=title;
-    $('matchNote').textContent='3rd ODI · 7 Dec, 5:00 PM IST · Scorecard will update at start';
-    tickCountdown();
-  }else{
-    $('statusDot').style.background=$('statusStr').style.color='var(--green)';
-    $('statusStr').textContent='LIVE';
-    $('gameState').textContent=inn.key?`· ${String(inn.key).toUpperCase()}${isCurrentInn?' · CURRENT':''}`:'· CURRENT INNINGS';
-    $('matchTitle').textContent=title;
-    $('matchNote').textContent=`${inningLabel(inn,selectedInnIndex)} · ${meta.bat} batting vs ${meta.bowl}`;
-    $('tossBanner').textContent=hasVal(inn.run_str)?`Current Score: ${inn.run_str} · Run Rate: ${hasVal(inn.run_rate)?inn.run_rate:'—'}`:'Live scorecard feed';
-  }
-
-  const batScoreText=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'0'}`:(isUpcomingState?'Starts 5:00 PM IST':'Yet to bat'));
+  const batScoreText=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'0'}`:'Yet to bat');
   $('teamsGrid').innerHTML=`
     <div class="team-box">
-      <div class="team-head"><div><div class="team-name">${esc(meta.bat)}</div><div class="team-role">${isUpcomingState?'SCHEDULED · 3RD ODI':'BATTING'}</div></div></div>
+      <div class="team-head"><div><div class="team-name">${esc(meta.bat)}</div><div class="team-role">BATTING · 2ND T20I</div></div></div>
       <div class="team-score">${esc(batScoreText)}</div>
     </div>
   `;
 
-  $('batInnMeta').textContent=hasVal(inn.run_str)?inn.run_str:(innList.length?inningLabel(inn,selectedInnIndex):'5:00 PM IST');
+  $('batInnMeta').textContent=hasVal(inn.run_str)?inn.run_str:(innList.length?inningLabel(inn,selectedInnIndex):'Live');
   $('bowlInnMeta').textContent=hasVal(inn.overs)?`${inn.overs} Overs`:'Bowling Figures';
 
   const bats=Array.isArray(inn.player_batting_order)?inn.player_batting_order:(Array.isArray(inn.batsmen)?inn.batsmen:[]);
@@ -252,7 +216,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td>${esc(b.sixes)}</td>
       <td>${esc(b.strike_rate)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'Match starts at 7 Dec, 5:00 PM IST':'No batting data yet'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${hasScoreData?'No batting data yet':'Syncing live batting data...'}</td></tr>`;
 
   const bowls=Array.isArray(inn.player_bowling_order)?inn.player_bowling_order:(Array.isArray(inn.bowlers)?inn.bowlers:[]);
   $('bowlBody').innerHTML=bowls.length?bowls.map(p=>{
@@ -265,14 +229,14 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td><strong>${esc(bw.wickets)}</strong></td>
       <td>${esc(bw.economy??bw.econ)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'Match starts at 7 Dec, 5:00 PM IST':'No bowling data yet'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${hasScoreData?'No bowling data yet':'Syncing live bowling data...'}</td></tr>`;
 
   $('inningTitle').textContent=(innList.length?inningLabel(inn,selectedInnIndex):'Match')+' Summary';
-  $('inningScore').textContent=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'—'}`:(isUpcomingState?'7 Dec · 5:00 PM IST':'—'));
+  $('inningScore').textContent=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'—'}`:'—');
 
   const extrasDetail=`Total ${inn.extras??0} (w ${inn.wide??0}, nb ${inn.noball??0}, lb ${inn.legbye??0}, b ${inn.bye??0}, p ${inn.penalty??0})`;
   $('metricsGrid').innerHTML=`
-    <div class="metric"><div class="metric-label">Score &amp; Overs</div><div class="metric-val">${esc(hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${inn.wickets??'—'} (${inn.overs??'—'} ov)`:(isUpcomingState?'Yet to start':'—')))}</div></div>
+    <div class="metric"><div class="metric-label">Score &amp; Overs</div><div class="metric-val">${esc(hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${inn.wickets??'—'} (${inn.overs??'—'} ov)`:'Live'))}</div></div>
     <div class="metric"><div class="metric-label">Run Rate</div><div class="metric-val">${esc(inn.run_rate)}</div></div>
     <div class="metric"><div class="metric-label">Extras</div><div class="metric-val">${esc(extrasDetail)}</div></div>
     <div class="metric"><div class="metric-label">Innings Time</div><div class="metric-val">${hasVal(inn.totalTime)?esc(`${inn.totalTime} mins`):'—'}</div></div>
@@ -283,7 +247,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   const infoBlocks=[];
   if(fow.length)infoBlocks.push(`<div><strong>Fall of Wickets:</strong><div class="chips">${fow.map(w=>`<span class="chip">${esc(w)}</span>`).join('')}</div></div>`);
   if(ytb.length)infoBlocks.push(`<div><strong>Yet to Bat:</strong> ${esc(ytb.join(', '))}</div>`);
-  $('extraInfo').innerHTML=infoBlocks.join('<div style="height:10px"></div>')||`<div><strong>Status:</strong> ${isUpcomingState?'3rd ODI scheduled for 7 Dec at 5:00 PM IST':'Live scorecard active'}</div>`;
+  $('extraInfo').innerHTML=infoBlocks.join('<div style="height:10px"></div>')||`<div><strong>Status:</strong> 2nd T20I live scorecard active</div>`;
 
   const fStamp=stamp||payload.datetime||payload.modified||'';
   $('updatedTop').textContent=fStamp.split(' ')[1]||new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
@@ -311,7 +275,6 @@ async function fetchMatch(){
     renderData(json,json.datetime||json.modified,{forceLatest:true});
   }catch(_){
     $('updatedTop').textContent='Pending · 2m';
-    tickCountdown();
   }finally{
     clearTimeout(timer);
     busy=false;
@@ -319,12 +282,10 @@ async function fetchMatch(){
 }
 
 renderData(INITIAL_DATA,null,{forceLatest:true});
-setInterval(tickCountdown,1000);
 fetchMatch();
 setInterval(fetchMatch,REFRESH_MS);
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden){
-    tickCountdown();
     fetchMatch();
   }
 });
