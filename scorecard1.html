@@ -201,20 +201,52 @@ function oversToBalls(ov){
   return whole*6+balls;
 }
 
-function hasActiveInningsData(inn){
+function isInningsCompleted(inn){
+  if(!inn||typeof inn!=='object')return false;
+  const w=numVal(inn.wickets);
+  const balls=oversToBalls(inn.overs);
+  return (w!==null&&w>=10)||(balls!==null&&balls>=120)||Boolean(inn.declared)||Boolean(inn.is_completed);
+}
+
+function hasStartedInnings(inn){
   if(!inn||typeof inn!=='object')return false;
   const r=numVal(inn.runs);
+  const w=numVal(inn.wickets);
   const balls=oversToBalls(inn.overs);
   const batLen=Array.isArray(inn.player_batting_order)?inn.player_batting_order.length:0;
   const bowlLen=Array.isArray(inn.player_bowling_order)?inn.player_bowling_order.length:0;
-  return (r!==null&&r>0)||(balls!==null&&balls>0)||batLen>0||bowlLen>0;
+  return (r!==null&&r>0)||(w!==null&&w>0)||(balls!==null&&balls>0)||batLen>0||bowlLen>0;
 }
 
-function findActiveInningsIndex(innList){
+function findCurrentInningsIndex(innList){
   if(!Array.isArray(innList)||innList.length===0)return 0;
+
+  // Prefer an innings that has started and is not yet completed (e.g. a 2nd innings at 3/0 in 0.1 even if listed first)
   for(let i=innList.length-1;i>=0;i--){
-    if(hasActiveInningsData(innList[i]))return i;
+    const inn=innList[i];
+    if(hasStartedInnings(inn)&&!isInningsCompleted(inn)){
+      const num=inningNumber(inn,i);
+      if(num>=2)return i;
+    }
   }
+  for(let i=0;i<innList.length;i++){
+    const inn=innList[i];
+    if(hasStartedInnings(inn)&&!isInningsCompleted(inn)){
+      const num=inningNumber(inn,i);
+      if(num>=2)return i;
+    }
+  }
+
+  // Otherwise find any started, uncompleted innings
+  for(let i=innList.length-1;i>=0;i--){
+    if(hasStartedInnings(innList[i])&&!isInningsCompleted(innList[i]))return i;
+  }
+
+  // Fallback to the latest started innings
+  for(let i=innList.length-1;i>=0;i--){
+    if(hasStartedInnings(innList[i]))return i;
+  }
+
   return innList.length-1;
 }
 
@@ -235,7 +267,7 @@ function buildChaseOrLeadNote(innList,currentInn){
   const currRuns=numVal(currentInn?.runs);
   if(currRuns===null)return '';
   const currMeta=teamMetaFromKey(currentInn.key);
-  const otherInn=innList.find(item=>item!==currentInn&&hasActiveInningsData(item));
+  const otherInn=innList.find(item=>item!==currentInn&&hasStartedInnings(item));
   if(!otherInn)return `${currMeta.short} batting · ${currentInn.totalTime?`${currentInn.totalTime}m elapsed`:'Innings in progress'}`;
   const firstRuns=numVal(otherInn.runs);
   if(firstRuns===null||firstRuns===0)return '';
@@ -275,13 +307,20 @@ function renderTeamsOverview(innList,currentIdx,isUpcoming){
   const byTeam={MLR:[],PRS:[]};
   innList.forEach((inn,idx)=>{
     const m=teamMetaFromKey(inn.key);
-    byTeam[m.short].push({inn,idx,num:inningNumber(inn,idx),isCurrent:idx===currentIdx,hasData:hasActiveInningsData(inn)});
+    byTeam[m.short].push({
+      inn,
+      idx,
+      num:inningNumber(inn,idx),
+      isCurrent:idx===currentIdx,
+      hasData:hasStartedInnings(inn),
+      completed:isInningsCompleted(inn)
+    });
   });
 
   grid.innerHTML=['MLR','PRS'].map(code=>{
     const name=code==='MLR'?'Melbourne Renegades (MLR)':'Perth Scorchers (PRS)';
     const entries=byTeam[code]||[];
-    const activeEntry=entries.find(e=>e.isCurrent&&e.hasData)||entries.find(e=>e.hasData);
+    const activeEntry=entries.find(e=>e.isCurrent)||entries.find(e=>e.hasData);
     if(!activeEntry){
       return `<div class="team-box">
         <div class="team-name">${name}</div>
@@ -290,10 +329,12 @@ function renderTeamsOverview(innList,currentIdx,isUpcoming){
         <div class="team-sub">Awaiting innings</div>
       </div>`;
     }
-    const roleText=activeEntry.isCurrent?'BATTING':'BOWLED';
+    const roleText=activeEntry.isCurrent
+      ?'BATTING'
+      :(activeEntry.completed?'INNINGS DONE':'FIELDING');
     const scoreLines=entries.filter(e=>e.hasData).map(e=>`Inn ${e.num}: ${formatInnScore(e.inn)}`).join(' · ');
     const rrText=hasVal(activeEntry.inn.run_rate)?`CRR ${activeEntry.inn.run_rate}`:'';
-    return `<div class="team-box active-bat">
+    return `<div class="team-box${activeEntry.isCurrent?' active-bat':''}">
       <div class="team-name">${name}</div>
       <div class="team-role">${roleText}</div>
       <div class="team-score">${esc(activeEntry.inn.run_str||formatInnScore(activeEntry.inn))}</div>
@@ -302,7 +343,7 @@ function renderTeamsOverview(innList,currentIdx,isUpcoming){
   }).join('');
 }
 
-function renderAllInningsList(innList,activeIdx){
+function renderAllInningsList(innList,activeIdx,currentIdx){
   $('allInnCount').textContent=`${innList.length} ${innList.length===1?'Innings':'Innings'}`;
   if(!innList.length){
     $('allInnList').innerHTML=`<div class="inn-row"><div class="inn-row-title" style="color:var(--muted)">No innings data available yet</div></div>`;
@@ -310,7 +351,7 @@ function renderAllInningsList(innList,activeIdx){
   }
   $('allInnList').innerHTML=innList.map((inn,i)=>{
     const label=inningLabel(inn,i);
-    const isLive=i===activeIdx&&hasActiveInningsData(inn);
+    const isLive=i===currentIdx&&hasStartedInnings(inn)&&!isInningsCompleted(inn);
     const rr=hasVal(inn.run_rate)?`RR ${inn.run_rate}`:'';
     const wkts=Array.isArray(inn.fall_of_wickets)?inn.fall_of_wickets.length:0;
     const subParts=[rr,wkts?`${wkts} wkts`:'',hasVal(inn.totalTime)&&Number(inn.totalTime)>0?`${inn.totalTime}m`:''].filter(Boolean).join(' · ');
@@ -331,7 +372,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   if(!r||typeof r!=='object')return;
 
   const innList=Array.isArray(r.innings_batting_order)?r.innings_batting_order:(Array.isArray(r.innings)?r.innings:[]);
-  const currentIdx=findActiveInningsIndex(innList);
+  const currentIdx=findCurrentInningsIndex(innList);
 
   if(forceLatest || !userPickedInn || selectedInnIndex===null || selectedInnIndex>=innList.length){
     selectedInnIndex=currentIdx;
@@ -349,7 +390,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   const currentInn=innList[currentIdx]||{};
   const meta=teamMetaFromKey(inn.key);
   const title=r.title||MATCH_LABEL;
-  const hasScoreData=innList.some(item=>hasActiveInningsData(item));
+  const hasScoreData=innList.some(item=>hasStartedInnings(item));
   const beforeStart=Date.now()<MATCH_START_MS;
 
   isUpcomingState=!hasScoreData&&(beforeStart||innList.length===0);
@@ -357,7 +398,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   if(isUpcomingState){
     $('statusDot').style.background=$('statusStr').style.color='var(--yellow)';
     $('statusStr').textContent='UPCOMING';
-    $('gameState').textContent='· 12 DEC, 9:50 AM IST';
+    $('gameState').textContent='· 1ST MATCH · BBL 2026-27';
     $('matchTitle').textContent=title;
     $('matchNote').textContent='T20 Match · Full Scorecard · Auto-refreshes every 2m';
     tickCountdown();
@@ -395,7 +436,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td>${esc(b.sixes)}</td>
       <td>${esc(b.strike_rate)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'BBL 2026-27 opener scorecard awaiting live feed':'No batting data yet'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'BBL 2026-27 opener scorecard awaiting live feed':'No batting data yet for this innings'}</td></tr>`;
 
   const bowls=Array.isArray(inn.player_bowling_order)?inn.player_bowling_order:(Array.isArray(inn.bowlers)?inn.bowlers:[]);
   $('bowlBody').innerHTML=bowls.length?bowls.map(p=>{
@@ -408,7 +449,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td><strong>${esc(bw.wickets)}</strong></td>
       <td>${esc(bw.economy??bw.econ)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'BBL 2026-27 opener scorecard awaiting live feed':'No bowling data yet'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'BBL 2026-27 opener scorecard awaiting live feed':'No bowling data yet for this innings'}</td></tr>`;
 
   $('inningTitle').textContent=(innList.length?inningLabel(inn,selectedInnIndex):'Innings')+' Summary';
   $('inningScore').textContent=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'—'}`:'—');
@@ -428,7 +469,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   if(ytb.length)infoBlocks.push(`<div><strong>Yet to Bat:</strong> ${esc(ytb.join(', '))}</div>`);
   $('extraInfo').innerHTML=infoBlocks.join('<div style="height:10px"></div>')||`<div><strong>Status:</strong> ${isUpcomingState?'BBL 2026-27 opener scorecard awaiting live feed':'Full scorecard synced'}</div>`;
 
-  renderAllInningsList(innList,selectedInnIndex);
+  renderAllInningsList(innList,selectedInnIndex,currentIdx);
 
   const fStamp=stamp||payload.datetime||payload.modified||'';
   $('updatedTop').textContent=fStamp.split(' ')[1]||new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
@@ -447,7 +488,7 @@ function handleInnSelect(e){
 $('inningTabs').addEventListener('click',handleInnSelect);
 $('allInnList').addEventListener('click',handleInnSelect);
 
-async function fetchMatch({forceLatest=false}={}){
+async function fetchMatch({forceLatest=true}={}){
   if(busy||document.hidden)return;
   busy=true;
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9e3);
@@ -469,12 +510,12 @@ async function fetchMatch({forceLatest=false}={}){
 
 renderData(INITIAL_DATA,null,{forceLatest:true});
 setInterval(tickCountdown,1000);
-fetchMatch({forceLatest:false});
-setInterval(()=>fetchMatch({forceLatest:false}),REFRESH_MS);
+fetchMatch({forceLatest:true});
+setInterval(()=>fetchMatch({forceLatest:true}),REFRESH_MS);
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden){
     tickCountdown();
-    fetchMatch({forceLatest:false});
+    fetchMatch({forceLatest:true});
   }
 });
 })();
