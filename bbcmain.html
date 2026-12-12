@@ -499,31 +499,79 @@ function getUKDateTime() {
     return { year, month, day, minutesNow: hour * 60 + minute };
 }
 
-// BBC Radio 5 Sports Extra Schedule (Fri, 11 Dec 2026 | UK Time)
+// BBC Radio 5 Sports Extra Schedule (Sat, 12 Dec 2026 | UK Time)
 const EVENTS_CONFIG = [
     {
         sport: "CRICKET",
         program: "International Cricket",
-        title: "Australia v New Zealand - 1st Test, Day 3",
+        title: "Australia v New Zealand - 1st Test, Day 4",
         timeDisplay: "2:00 AM",
-        dateDisplay: "Fri, 11 Dec",
+        dateDisplay: "Sat, 12 Dec",
         year: 2026,
         month: 12,
-        day: 11,
+        day: 12,
         startMin: 120,
-        endMin: 540
+        endMin: 585
+    },
+    {
+        sport: "CRICKET",
+        program: "Big Bash League 2026",
+        title: "Melbourne Renegades v Perth Scorchers",
+        timeDisplay: "9:45 AM",
+        dateDisplay: "Sat, 12 Dec",
+        year: 2026,
+        month: 12,
+        day: 12,
+        startMin: 585,
+        endMin: 770
     },
     {
         sport: "RUGBY UNION",
         program: "Rugby Union",
-        title: "Stade Francais v Northampton Saints",
-        timeDisplay: "7:00 PM",
-        dateDisplay: "Fri, 11 Dec",
+        title: "Ulster v Bayonne",
+        timeDisplay: "12:50 PM",
+        dateDisplay: "Sat, 12 Dec",
         year: 2026,
         month: 12,
-        day: 11,
-        startMin: 1140,
-        endMin: 1290
+        day: 12,
+        startMin: 770,
+        endMin: 895
+    },
+    {
+        sport: "FOOTBALL",
+        program: "Premier League Football",
+        title: "Fulham v Brentford",
+        timeDisplay: "2:55 PM",
+        dateDisplay: "Sat, 12 Dec",
+        year: 2026,
+        month: 12,
+        day: 12,
+        startMin: 895,
+        endMin: 1040
+    },
+    {
+        sport: "RUGBY UNION",
+        program: "Rugby Union",
+        title: "Sharks v Scarlets",
+        timeDisplay: "5:20 PM",
+        dateDisplay: "Sat, 12 Dec",
+        year: 2026,
+        month: 12,
+        day: 12,
+        startMin: 1040,
+        endMin: 1185
+    },
+    {
+        sport: "RUGBY UNION",
+        program: "Rugby Union",
+        title: "Bristol Bears v Munster",
+        timeDisplay: "7:45 PM",
+        dateDisplay: "Sat, 12 Dec",
+        year: 2026,
+        month: 12,
+        day: 12,
+        startMin: 1185,
+        endMin: 1320
     }
 ];
 
