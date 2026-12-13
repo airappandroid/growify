@@ -22,7 +22,7 @@
   {
     "channel": "fm rainbow",
     "time": "12:02 AM",
-    "title": "ZERO HOUR SHOW — Songs Suitable for the Late Night Mood."
+    "title": "ZERO HOUR SHOW — Songs suitable for the Late Night Mood."
   },
   {
     "channel": "indraprastha",
@@ -42,12 +42,12 @@
   {
     "channel": "indraprastha",
     "time": "12:10 AM",
-    "title": "सुरों का सफ़रनामा - HASAN KAMAAL"
+    "title": "सुरों का सफ़रनामा - NAWAB AARZOO"
   },
   {
     "channel": "fm gold",
     "time": "12:10 AM",
-    "title": "NISHIGANDHA - (SUPERHIT EVERGREENS FILM SONGS SUITABLE FOR THE NIGHT, SOOTHING, MELODIOUS AND SOULFUL NUMBERS)"
+    "title": "पानी पर लिखी कहानी - वो रात, वो अकेली लड़कियाँ (Story Rendition)"
   },
   {
     "channel": "indraprastha",
@@ -57,7 +57,7 @@
   {
     "channel": "fm gold",
     "time": "1:00 AM",
-    "title": "NEWS BULLETIN HINDI"
+    "title": "NEWS IN HINDI"
   },
   {
     "channel": "vividh bharati",
@@ -87,7 +87,7 @@
   {
     "channel": "indraprastha",
     "time": "1:10 AM",
-    "title": "गीत सुनहरे - Golden Era (फिल्म संगीत)"
+    "title": "गीत सुनहरे - Golden Era (फिल्म संगीत) OLD HINDI FILM SONGS OF GOLDEN ERA"
   },
   {
     "channel": "fm gold",
@@ -147,12 +147,12 @@
   {
     "channel": "fm gold",
     "time": "3:00 AM",
-    "title": "NEWS BULLETIN HINDI"
+    "title": "NEWS IN HINDI"
   },
   {
     "channel": "vividh bharati",
     "time": "3:00 AM",
-    "title": "हैलो सहेली (phone in prog) (WOMEN'S PROGM) (Repeat of previous day progm)"
+    "title": "चित्रपट संगीत / मैटिनी शो (PROGRAM BASED ON INFOTAINMENT)"
   },
   {
     "channel": "fm rainbow",
@@ -177,17 +177,22 @@
   {
     "channel": "indraprastha",
     "time": "3:10 AM",
-    "title": "ग़ज़ल / गीत"
+    "title": "गीत / ग़ज़ल"
   },
   {
     "channel": "fm gold",
     "time": "3:10 AM",
-    "title": "HUMRAHI HIT FILMI DUETS (OLD CLASSICS)"
+    "title": "HUMRAHI - HIT FILMI DUETS (OLD CLASSICS)"
+  },
+  {
+    "channel": "vividh bharati",
+    "time": "3:30 AM",
+    "title": "नाट्यतरंग - नाटक: शकुंतला (भाग - 1) (DRAMA) (Repeat of previous day progm)"
   },
   {
     "channel": "indraprastha",
     "time": "4:00 AM",
-    "title": "Archana (Devotional Programme in Carnatic Style) DEVOTIONAL MUSIC BY P. LEELA"
+    "title": "ARCHANA - DEVOTIONAL MUSIC BY SARASWATI RAJGOPALAN"
   },
   {
     "channel": "fm gold",
@@ -197,7 +202,7 @@
   {
     "channel": "vividh bharati",
     "time": "4:00 AM",
-    "title": "तराने नए पुराने (Nonstop Hindi Film Songs) (Repeat of previous day progm)"
+    "title": "तराने नए पुराने (Repeat of previous day progm)"
   },
   {
     "channel": "fm rainbow",
@@ -222,7 +227,7 @@
   {
     "channel": "indraprastha",
     "time": "4:20 AM",
-    "title": "भक्ति रसधार (फ़िल्मी और गैर फ़िल्मी भक्ति संगीत)"
+    "title": "नाद ब्रह्म - Carnatic Music"
   },
   {
     "channel": "indraprastha",
@@ -237,12 +242,12 @@
   {
     "channel": "fm gold",
     "time": "5:00 AM",
-    "title": "NEWS BULLETIN HINDI"
+    "title": "NEWS IN HINDI"
   },
   {
     "channel": "vividh bharati",
     "time": "5:00 AM",
-    "title": "जागो सुबह हो गई"
+    "title": "जागो सुबह हो गई (DEVOTIONAL SONGS PROGM)"
   },
   {
     "channel": "fm rainbow",
@@ -262,12 +267,12 @@
   {
     "channel": "fm gold",
     "time": "5:05 AM",
-    "title": "NEWS BULLETIN (ENGLISH)"
+    "title": "NEWS IN ENGLISH"
   },
   {
     "channel": "indraprastha",
     "time": "5:10 AM",
-    "title": "आओ योग करें (Yoga for Wellness) - योग: Shoulder Movement (कंधे का मूवमेंट) और ताड़ासन"
+    "title": "आओ योग करें (Yoga for Wellness) - योग: उज्जायी प्राणायाम और वृक्षासन"
   },
   {
     "channel": "fm gold",
@@ -277,12 +282,12 @@
   {
     "channel": "indraprastha",
     "time": "5:20 AM",
-    "title": "देश भक्ति संगीत - हिंदी फिल्मों से - Seva Mai Teri Bharat"
+    "title": "देश भक्ति संगीत - हिंदी फिल्मों से - Desh Gaan: Jai Jai Janhey"
   },
   {
     "channel": "indraprastha",
     "time": "5:30 AM",
-    "title": "स्वर रंजनी (HINDUSANI CLASSICAL MUSIC) - VIPUL CHHABRA - DHRUPAD VOCAL - RAAG BHAIRAV"
+    "title": "स्वर रंजनी (HINDUSANI CLASSICAL MUSIC) - SONALI NATTA - VOCAL THUMRI IN RAAG MISHRA RAMDASI MALHAR & MISHRA SINDH BHAIRAVI"
   },
   {
     "channel": "vividh bharati",
@@ -347,7 +352,7 @@
   {
     "channel": "vividh bharati",
     "time": "6:05 AM",
-    "title": "वंदनवार / चिंतन"
+    "title": "वंदनवार / चिंतन (DEVOTIONAL SONGS PROGM)"
   },
   {
     "channel": "indraprastha",
@@ -362,32 +367,32 @@
   {
     "channel": "vividh bharati",
     "time": "6:30 AM",
-    "title": "झरोखा (रूपरेखा)"
+    "title": "झरोखा (रूपरेखा) (PROGRAMME SUMMERY)"
   },
   {
     "channel": "vividh bharati",
     "time": "6:35 AM",
-    "title": "श्रीराम चरित मानस (भाग - 400) (DEVOTIONAL)"
+    "title": "श्रीराम चरित मानस (भाग - 401) (DEVOTIONAL)"
   },
   {
     "channel": "indraprastha",
     "time": "6:40 AM",
-    "title": "चिंतन - अहिंसा की शक्ति पर गांधी जी के विचार"
+    "title": "चिंतन - गीता में योग का बहुआयामी अर्थ"
   },
   {
     "channel": "fm gold",
     "time": "6:44 AM",
-    "title": "Shri Ram Charit Manas Gaan - किष्किन्धा कांड - भाग 08"
+    "title": "Shri Ram Charit Manas Gaan - किष्किन्धा कांड - भाग 09"
   },
   {
     "channel": "indraprastha",
     "time": "6:45 AM",
-    "title": "राम चरित मानस - किष्किंधा कांड भाग - 03"
+    "title": "किष्किंधा कांड भाग - 04"
   },
   {
     "channel": "vividh bharati",
     "time": "6:45 AM",
-    "title": "संगीत सरिता - श्रृंखला: भारतीय ताल वाद्य और फिल्म संगीत (कलाकार: तबला वादक और संगीतकार बालकृष्ण अय्यर, भाग - 4)"
+    "title": "संगीत सरिता - श्रृंखला: भारतीय ताल वाद्य और फिल्म संगीत (कलाकार: तबला वादक और संगीतकार बालकृष्ण अय्यर, भाग - 5)"
   },
   {
     "channel": "indraprastha",
@@ -437,7 +442,7 @@
   {
     "channel": "indraprastha",
     "time": "7:10 AM",
-    "title": "SANGEETIKA - SUMIT KUMAR - BHAJAN"
+    "title": "SANGEETIKA - Satendar Kumar Varma - Bhajan"
   },
   {
     "channel": "fm gold",
@@ -467,7 +472,7 @@
   {
     "channel": "fm gold",
     "time": "8:00 AM",
-    "title": "HINDI NEWS समाचार प्रभात"
+    "title": "HINDI NEWS - समाचार प्रभात"
   },
   {
     "channel": "vividh bharati",
@@ -517,7 +522,7 @@
   {
     "channel": "indraprastha",
     "time": "8:45 AM",
-    "title": "स्वास्थ्य पत्रिका हमारी सेहत (Osteoarthritis & Knee Replacement / Physiotherapy for Post Surgery Recovery)"
+    "title": "साहित्यकी - मेरा साहित्यिक सफर: वरिष्ठ साहित्यकार डॉ. रामशरण गौड़ से भेंटवार्ता"
   },
   {
     "channel": "fm gold",
@@ -547,22 +552,27 @@
   {
     "channel": "fm gold",
     "time": "9:10 AM",
-    "title": "MUSICAL DILLAGI - आयुष्मान भारत - प्रधानमंत्री जन आरोग्य योजना (AB-PMJAY) / International Universal Health Coverage Day"
+    "title": "MUSICAL DILLAGI (CONTINUED) - सागर माला परियोजना / Birth Anniversary of Pandit Ilachandra Joshi"
   },
   {
     "channel": "indraprastha",
     "time": "9:15 AM",
-    "title": "धरती आकाश - भेंटवार्ता: \"वैकल्पिक ईंधन और प्रौद्योगिकी विकास में CSIR-भारतीय पेट्रोलियम संस्थान (IIP) देहरादून के कार्य\""
+    "title": "हमारे अतिथि - Ek Pravasi Bhartiye Lekhika aur Swatantra Patrakar Shikha Varshney se Bhentvarta"
   },
   {
     "channel": "indraprastha",
     "time": "9:30 AM",
-    "title": "Mitti Di Mehak - Sehat Sambhal: H1 N1 and Common Flu"
+    "title": "Mitti Di Mehak - Punjabi Play: Kalyan / Ik Gaana: Aaja Bhabhi Jhoot Le"
+  },
+  {
+    "channel": "fm gold",
+    "time": "9:30 AM",
+    "title": "SPONSORED PROG. \"WATAN KA RAAG\""
   },
   {
     "channel": "vividh bharati",
     "time": "9:30 AM",
-    "title": "आज के फ़नकार - अभिनेता रजनीकांत"
+    "title": "आज के फ़नकार - अभिनेत्री स्मिता पाटील"
   },
   {
     "channel": "indraprastha",
@@ -577,7 +587,7 @@
   {
     "channel": "vividh bharati",
     "time": "10:00 AM",
-    "title": "पिटारा : गीतों भरी कहानी - 'दो पंछी, दो तिनके' (STORY & SONGS) (Repeat of previous day progm)"
+    "title": "पिटारा : बॉम्बे टॉकीज - लेखक, गीतकार अशोक मिश्र से ममता सिंह की बातचीत (भाग - 1) (Repeat of previous day progm)"
   },
   {
     "channel": "fm rainbow",
@@ -602,7 +612,7 @@
   {
     "channel": "indraprastha",
     "time": "10:10 AM",
-    "title": "फिल्म संगीत - आपकी पसंद"
+    "title": "आप की पसंद"
   },
   {
     "channel": "fm gold",
@@ -637,17 +647,12 @@
   {
     "channel": "vividh bharati",
     "time": "11:00 AM",
-    "title": "मनचाहे गीत (LISTENERS CHOICE SONGS THROUGH LETTER)"
+    "title": "हैलो फर्माईश (LISTENERS CHOICE SONGS PHONE IN PROGRAM)"
   },
   {
     "channel": "fm rainbow",
     "time": "11:00 AM",
-    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
-  },
-  {
-    "channel": "fm rainbow",
-    "time": "11:02 AM",
-    "title": "BOLLYWOOD TRAILS (Bollywood updates and songs / 8th Khelo India Youth Games 2026 / STUMPED)"
+    "title": "पोस्ट बॉक्स नंबर 111 - विषय: सिख गुरुओं का जीवन दर्शन सेवा, त्याग और बलिदान"
   },
   {
     "channel": "indraprastha",
@@ -667,12 +672,12 @@
   {
     "channel": "fm gold",
     "time": "11:10 AM",
-    "title": "तस्वीर - मुन्नार (केरल) (BASED ON EK BHARAT SHRESHTH BHARAT)"
+    "title": "आज के मेहमान - अभिनेता विकास कुमार से विनीत ठाकुर की बातचीत (Part-1)"
   },
   {
     "channel": "indraprastha",
     "time": "11:30 AM",
-    "title": "सुर मंजरी - हिन्दुस्तानी शास्त्रीय संगीत (Hindustani Classical Music) - VASUNDHARA RATURI - VOCAL - RAAG MADHUVANTI"
+    "title": "सुर मंजरी - हिन्दुस्तानी शास्त्रीय संगीत (Hindustani Classical Music) - Mahendra Sharma (vocal) Raag Shuddha Sarang"
   },
   {
     "channel": "indraprastha",
@@ -717,12 +722,12 @@
   {
     "channel": "indraprastha",
     "time": "12:10 PM",
-    "title": "महिला कार्यक्रम - घर आंगन"
+    "title": "महिला कार्यक्रम - चर्चा: बाल विवाह की रोकथाम / ग्रामीण महिलाओं के लिए पोषण वाटिका / योजना: प्रधान मंत्री जन औषधि योजना"
   },
   {
     "channel": "fm gold",
     "time": "12:10 PM",
-    "title": "AKASHVANI FM GOLD WOMEN & FAMILY SHOW - GHAR AANGAN"
+    "title": "WO JO EK FILM THI - फिल्म: आखिर क्यों (1985)"
   },
   {
     "channel": "indraprastha",
@@ -762,12 +767,17 @@
   {
     "channel": "indraprastha",
     "time": "1:10 PM",
-    "title": "एक ही फिल्म से - NAGINA"
+    "title": "एक ही फिल्म से - JAI SANTOSHI MAA"
   },
   {
     "channel": "fm gold",
     "time": "1:10 PM",
-    "title": "कलाकार बेमिसाल - संगीतकार खेमचंद प्रकाश"
+    "title": "DIL DHOONDHTA HAI - (SUNDAY) (OLD EVERGREEN FILM SONGS)"
+  },
+  {
+    "channel": "fm gold",
+    "time": "1:30 PM",
+    "title": "Sanskrit Saptahiki - (Sunday) - NSD Programme"
   },
   {
     "channel": "indraprastha",
@@ -807,7 +817,7 @@
   {
     "channel": "fm rainbow",
     "time": "2:02 PM",
-    "title": "AASHIYANA (Entertainment with compering / 8th Khelo India Youth Games 2026 Live Updates)"
+    "title": "AASHIYANA (Chhote Ustad - Children based programme / 8th Khelo India Youth Games 2026 Live Updates)"
   },
   {
     "channel": "indraprastha",
@@ -827,7 +837,7 @@
   {
     "channel": "indraprastha",
     "time": "2:30 PM",
-    "title": "एक ही कलाकार - RAJNIKANT"
+    "title": "एक ही कलाकार - N. DUTTA"
   },
   {
     "channel": "fm gold",
@@ -857,7 +867,7 @@
   {
     "channel": "fm rainbow",
     "time": "3:00 PM",
-    "title": "RADIO DOCTOR (PHONE-IN: TOPIC - Frozen Shoulder - Causes & Cure / 8th Khelo India Youth Games 2026 Live Updates)"
+    "title": "RADIO DOCTOR (PHONE-IN: TOPIC - COPD / 8th Khelo India Youth Games 2026 Live Updates)"
   },
   {
     "channel": "fm gold",
@@ -867,27 +877,32 @@
   {
     "channel": "fm gold",
     "time": "3:10 PM",
-    "title": "\"PURVOTTAR DIARY\" (REPEAT BROADCAST)"
+    "title": "\"NORTH EAST DIARY\" (REPEAT BROADCAST)"
   },
   {
     "channel": "fm gold",
     "time": "3:25 PM",
-    "title": "MANBHAVAN - (REQUEST SHOW)"
+    "title": "FILM MUSIC"
   },
   {
     "channel": "indraprastha",
     "time": "3:30 PM",
-    "title": "नाटक - कड़ी धुप घनी छांव"
+    "title": "रेडियो किड्स (REPEAT BROADCAST)"
+  },
+  {
+    "channel": "fm gold",
+    "time": "3:30 PM",
+    "title": "रेडियो किड्स - सीखें कुछ नया हमेशा / ऊर्जा संरक्षण / ब्रेल लिपि के बारे मे जानकारी (REPEAT BROADCAST)"
   },
   {
     "channel": "vividh bharati",
     "time": "3:30 PM",
-    "title": "नाट्यतरंग - नाटक: शकुंतला (भाग - 1) (DRAMA)"
+    "title": "नाट्यतरंग - नाटक: शकुंतला (भाग - 2) (DRAMA)"
   },
   {
     "channel": "indraprastha",
     "time": "4:00 PM",
-    "title": "NEWS IN HINDI"
+    "title": "स्वांग - किस्सा: अजित सिंह राजबाला"
   },
   {
     "channel": "fm gold",
@@ -897,7 +912,7 @@
   {
     "channel": "vividh bharati",
     "time": "4:00 PM",
-    "title": "पिटारा : बॉम्बे टॉकीज - लेखक, गीतकार अशोक मिश्र से ममता सिंह की बातचीत (भाग - 1)"
+    "title": "पिटारा : उजाले उनकी यादों के - गीतकार एवं संगीतकार रविंद्र जैन से अमरकांत दुबे की बातचीत (भाग - 1)"
   },
   {
     "channel": "fm rainbow",
@@ -907,12 +922,7 @@
   {
     "channel": "fm rainbow",
     "time": "4:02 PM",
-    "title": "ALPHA GEN (Let's Detox / 8th Khelo India Youth Games 2026 Live Updates)"
-  },
-  {
-    "channel": "indraprastha",
-    "time": "4:05 PM",
-    "title": "NEWS IN ENGLISH"
+    "title": "ALPHA GEN (Rainbow Genius - Quiz Program / 8th Khelo India Youth Games 2026 Live Updates)"
   },
   {
     "channel": "fm gold",
@@ -920,34 +930,14 @@
     "title": "NEWS IN ENGLISH"
   },
   {
-    "channel": "indraprastha",
-    "time": "4:10 PM",
-    "title": "SOS (गुमशुदा व्यक्तियों के सम्बन्ध में सूचना) / कार्यक्रम विवरण / प्रोमो / जिंगल"
-  },
-  {
     "channel": "fm gold",
     "time": "4:10 PM",
-    "title": "Film Songs with Promos/Jingles/Traffic Updates/Spots etc."
-  },
-  {
-    "channel": "indraprastha",
-    "time": "4:15 PM",
-    "title": "YUVVANI LIVE"
-  },
-  {
-    "channel": "indraprastha",
-    "time": "4:20 PM",
-    "title": "EMPLOYMENT NEWS (NSD)"
+    "title": "Film Songs with Promos / Jingles / Traffic Updates / Spots etc."
   },
   {
     "channel": "fm gold",
     "time": "4:20 PM",
     "title": "EMPLOYMENT NEWS (ENGLISH) AND ROZGAR SAMACHAR (HINDI)"
-  },
-  {
-    "channel": "indraprastha",
-    "time": "4:30 PM",
-    "title": "PARIKRAMA (NSD - Bilingual)"
   },
   {
     "channel": "fm gold",
@@ -992,7 +982,7 @@
   {
     "channel": "indraprastha",
     "time": "5:10 PM",
-    "title": "लोक रंजनी (चर्चा - सामाजिक समरसता)"
+    "title": "लोक संगीत का कार्यक्रम लोक रंजनी"
   },
   {
     "channel": "fm gold",
@@ -1005,9 +995,19 @@
     "title": "दैनिक कार्यक्रम \" खेल खिलाड़ी \""
   },
   {
+    "channel": "fm gold",
+    "time": "5:30 PM",
+    "title": "पूर्वोत्तर डायरी (SUNDAY)"
+  },
+  {
     "channel": "vividh bharati",
     "time": "5:30 PM",
     "title": "तराने नए पुराने (New & Old Film Songs)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "5:30 PM",
+    "title": "Programme Farm 2 City (विषय - माइक्रोग्रीन्स और स्पराउट्स)"
   },
   {
     "channel": "indraprastha",
@@ -1072,7 +1072,7 @@
   {
     "channel": "indraprastha",
     "time": "6:30 PM",
-    "title": "कार्यक्रम - ग्राम संसार (चर्चा - अंतर्राष्ट्रीय सार्वभौमिक स्वास्थ्य कवरेज दिवस / अंतर्राष्ट्रीय तटस्थता दिवस)"
+    "title": "कार्यक्रम - ग्राम संसार (चर्चा: सर्दियों में बच्चों एवं बुजुर्गों के स्वास्थ्य की विशेष देखभाल / साइबर ठगी से बचाव)"
   },
   {
     "channel": "fm gold",
@@ -1092,7 +1092,7 @@
   {
     "channel": "vividh bharati",
     "time": "6:45 PM",
-    "title": "संगीत सरिता - श्रृंखला: भारतीय ताल वाद्य और फिल्म संगीत (कलाकार: तबला वादक और संगीतकार बालकृष्ण अय्यर, भाग - 4)"
+    "title": "संगीत सरिता - श्रृंखला: भारतीय ताल वाद्य और फिल्म संगीत (कलाकार: तबला वादक और संगीतकार बालकृष्ण अय्यर, भाग - 5)"
   },
   {
     "channel": "indraprastha",
@@ -1107,7 +1107,7 @@
   {
     "channel": "vividh bharati",
     "time": "7:00 PM",
-    "title": "विशेष जयमाला - अभिनेता राज कपूर की स्मृतियों पर आधारीत विशेष जयमाला (PROGM BASED ON FILM SONGS FOR SOLDIERS)"
+    "title": "विशेष जयमाला - सैनिकों की शौर्य गाथा: महावीरचक्र लेफ्टनंट कर्नल कुशल चंद (PROGM BASED ON FILM SONGS FOR SOLDIERS)"
   },
   {
     "channel": "fm rainbow",
@@ -1117,12 +1117,12 @@
   {
     "channel": "fm rainbow",
     "time": "7:02 PM",
-    "title": "WESTERN MUSIC (Saturday Sizzlers)"
+    "title": "WESTERN MUSIC (LIVE WIRE)"
   },
   {
     "channel": "indraprastha",
     "time": "7:05 PM",
-    "title": "किसान वाणी (विषय - तिलहनी और दलहनी फसलों में समसामयिक कार्य)"
+    "title": "कार्यक्रम - कृषि जगत (कृषि पत्रोत्तर कार्यक्रम लोकसंगीत के साथ)"
   },
   {
     "channel": "fm gold",
@@ -1142,7 +1142,7 @@
   {
     "channel": "indraprastha",
     "time": "7:35 PM",
-    "title": "GHAZAL/QAWWALI"
+    "title": "ग़ज़ल / क़व्वाली"
   },
   {
     "channel": "indraprastha",
@@ -1157,12 +1157,12 @@
   {
     "channel": "vividh bharati",
     "time": "7:45 PM",
-    "title": "इंद्रधनुष : जिज्ञासा - JEE ADVANCED (2022) Ranker हर्षल सिंह सिंदल से यूनुस खान की बातचीत"
+    "title": "इंद्रधनुष : साज और आवाज - क्लेरनेट: अमर सिंह जस्सल"
   },
   {
     "channel": "indraprastha",
     "time": "8:00 PM",
-    "title": "MUSHAIRA"
+    "title": "कवि गोष्ठी"
   },
   {
     "channel": "fm gold",
@@ -1172,7 +1172,7 @@
   {
     "channel": "vividh bharati",
     "time": "8:00 PM",
-    "title": "हवामहल - सुनो कहानी: अंतिम प्यार से (भाग - 1) (गुरुदेव रविन्द्रनाथ टैगोर की लिखी कहानी)"
+    "title": "हवामहल - झलकी: लॉटरी (SKIT & SHORT PLAY)"
   },
   {
     "channel": "fm rainbow",
@@ -1192,7 +1192,12 @@
   {
     "channel": "fm gold",
     "time": "8:10 PM",
-    "title": "MADHURIMA - (FILM SONGS BASED ON RAGAS/SEMI CLASSICAL)"
+    "title": "FILM SONGS"
+  },
+  {
+    "channel": "fm gold",
+    "time": "8:15 PM",
+    "title": "SWAR DHAROHAR - EMINENT FILMMAKER SHYAM BENEGAL"
   },
   {
     "channel": "vividh bharati",
@@ -1202,12 +1207,12 @@
   {
     "channel": "indraprastha",
     "time": "8:30 PM",
-    "title": "FILM MUSIC"
+    "title": "FILM SANGEET"
   },
   {
     "channel": "fm gold",
     "time": "8:30 PM",
-    "title": "SPORTS SCAN (All 7 Days)"
+    "title": "SPORTS SCAN - (Live) (All 7 Days)"
   },
   {
     "channel": "indraprastha",
@@ -1262,22 +1267,22 @@
   {
     "channel": "indraprastha",
     "time": "9:30 PM",
-    "title": "अखिल भारतीय पत्रिका कार्यक्रम संस्कृतिभारती"
+    "title": "NATIONAL PROGRAMME OF FEATURES (ENGLISH) - TITLE: ECHOES OF HORNBILL FESTIVAL"
   },
   {
     "channel": "fm gold",
     "time": "9:30 PM",
-    "title": "अखिल भारतीय सांस्कृतिक पत्रिका कार्यक्रम - संस्कृति भारती"
+    "title": "NATIONAL PROGRAMME OF FEATURES (ENGLISH) - TITLE: ECHOES OF HORNBILL FESTIVAL"
   },
   {
     "channel": "vividh bharati",
     "time": "9:30 PM",
-    "title": "आज के फनकार - संगीतकार खेमचंद प्रकाश"
+    "title": "आज के फनकार - अभिनेत्री रती अग्निहोत्री"
   },
   {
     "channel": "indraprastha",
     "time": "10:00 PM",
-    "title": "संगीत का अखिल भारतीय कार्यक्रम (NATIONAL PROGRAMME OF MUSIC) - VIOLIN RECITAL BY SRI. MYSORE N KARTHIK"
+    "title": "अखिल भारतीय रविवासरीय संगीत सभा - RASS - SHEHNAI RECITAL BY PT. RAJENDRA PRASANNA"
   },
   {
     "channel": "fm gold",
@@ -1317,7 +1322,7 @@
   {
     "channel": "fm rainbow",
     "time": "10:30 PM",
-    "title": "WESTERN MUSIC (In The Groove)"
+    "title": "WESTERN MUSIC (Sunday Requests)"
   },
   {
     "channel": "vividh bharati",
@@ -1337,7 +1342,7 @@
   {
     "channel": "vividh bharati",
     "time": "11:00 PM",
-    "title": "मनचाहे गीत (LISTENERS CHOICE SONGS THROUGH LETTER) (Repeat of 11.00 am progm)"
+    "title": "हैलो फर्माईश (LISTENERS CHOICE SONGS PHONE IN PROGRAM) (Repeat of 11 am Progm)"
   },
   {
     "channel": "fm rainbow",
@@ -1362,7 +1367,7 @@
   {
     "channel": "indraprastha",
     "time": "11:10 PM",
-    "title": "फिल्म संगीत - आपकी फरमाइश"
+    "title": "फिल्म संगीत - आप की फरमाइश"
   },
   {
     "channel": "fm gold",
