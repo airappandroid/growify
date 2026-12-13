@@ -499,83 +499,59 @@ function getUKDateTime() {
     return { year, month, day, minutesNow: hour * 60 + minute };
 }
 
-// BBC Radio 5 Sports Extra Schedule (Sat, 12 Dec 2026 | UK Time)
+// BBC Radio 5 Sports Extra Schedule (Sun, 13 Dec 2026 | UK Time)
 const EVENTS_CONFIG = [
     {
         sport: "CRICKET",
         program: "International Cricket",
-        title: "Australia v New Zealand - 1st Test, Day 4",
+        title: "Australia v New Zealand - 1st Test, Day 5",
         timeDisplay: "2:00 AM",
-        dateDisplay: "Sat, 12 Dec",
+        dateDisplay: "Sun, 13 Dec",
         year: 2026,
         month: 12,
-        day: 12,
+        day: 13,
         startMin: 120,
-        endMin: 585
+        endMin: 705
     },
     {
-        sport: "CRICKET",
-        program: "Big Bash League 2026",
-        title: "Melbourne Renegades v Perth Scorchers",
-        timeDisplay: "9:45 AM",
-        dateDisplay: "Sat, 12 Dec",
+        sport: "FOOTBALL",
+        program: "Women's Super League Football",
+        title: "Crystal Palace v Manchester City",
+        timeDisplay: "11:45 AM",
+        dateDisplay: "Sun, 13 Dec",
         year: 2026,
         month: 12,
-        day: 12,
-        startMin: 585,
-        endMin: 770
-    },
-    {
-        sport: "RUGBY UNION",
-        program: "Rugby Union",
-        title: "Ulster v Bayonne",
-        timeDisplay: "12:50 PM",
-        dateDisplay: "Sat, 12 Dec",
-        year: 2026,
-        month: 12,
-        day: 12,
-        startMin: 770,
-        endMin: 895
+        day: 13,
+        startMin: 705,
+        endMin: 960
     },
     {
         sport: "FOOTBALL",
         program: "Premier League Football",
-        title: "Fulham v Brentford",
-        timeDisplay: "2:55 PM",
-        dateDisplay: "Sat, 12 Dec",
+        title: "Brighton & Hove Albion v Everton",
+        timeDisplay: "4:00 PM",
+        dateDisplay: "Sun, 13 Dec",
         year: 2026,
         month: 12,
-        day: 12,
-        startMin: 895,
-        endMin: 1040
+        day: 13,
+        startMin: 960,
+        endMin: 1200
     },
     {
         sport: "RUGBY UNION",
         program: "Rugby Union",
-        title: "Sharks v Scarlets",
-        timeDisplay: "5:20 PM",
-        dateDisplay: "Sat, 12 Dec",
+        title: "Racing 92 v Gloucester",
+        timeDisplay: "8:00 PM",
+        dateDisplay: "Sun, 13 Dec",
         year: 2026,
         month: 12,
-        day: 12,
-        startMin: 1040,
-        endMin: 1185
-    },
-    {
-        sport: "RUGBY UNION",
-        program: "Rugby Union",
-        title: "Bristol Bears v Munster",
-        timeDisplay: "7:45 PM",
-        dateDisplay: "Sat, 12 Dec",
-        year: 2026,
-        month: 12,
-        day: 12,
-        startMin: 1185,
-        endMin: 1320
+        day: 13,
+        startMin: 1200,
+        endMin: 1340
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff94cee09946f77bd545";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=69e3a4e0a54fc8e6ddf57534";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
