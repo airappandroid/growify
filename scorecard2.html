@@ -18,6 +18,7 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:1
 .match-title{font-size:19px;font-weight:800;margin-top:12px;line-height:1.3}
 .match-note{font-size:12px;color:#aebbd2;margin-top:4px;line-height:1.45}
 .banner-note{margin-top:10px;padding:9px 12px;border-radius:11px;background:rgba(255,177,132,.1);border:1px solid rgba(255,177,132,.25);color:var(--accent2);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.banner-note:empty{display:none}
 .teams{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
 .team-box{min-width:0;background:#0c1424;border:1px solid var(--line);border-radius:14px;padding:11px}
 .team-head{display:flex;align-items:center;gap:8px}
@@ -49,7 +50,6 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
 .filters[hidden]{display:none}
 .filter-btn{border:1px solid var(--line);background:var(--card2);color:#c5d2e8;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:750;cursor:pointer}
 .filter-btn.active{background:#ff8757;border-color:transparent;color:#141720}
-.empty-box{padding:16px 14px;text-align:center;color:var(--muted);font-size:12px}
 .footer{text-align:center;color:#7686a3;font-size:11px;padding:10px 6px 20px}
 </style>
 </head>
@@ -59,12 +59,12 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
     <div class="status-row">
       <span class="dot" id="statusDot"></span>
       <span id="statusStr">LIVE</span>
-      <span class="status-sub" id="gameState">· TOSS COMPLETED</span>
+      <span class="status-sub" id="gameState"></span>
       <span class="updated-top" id="updatedTop">Syncing...</span>
     </div>
     <div class="match-title" id="matchTitle">India vs Sri Lanka, 1st ODI</div>
-    <div class="match-note" id="matchNote">1st ODI · Toss completed · Live Scorecard</div>
-    <div class="banner-note" id="tossBanner">Toss completed · Syncing live scorecard...</div>
+    <div class="match-note" id="matchNote">1st ODI · Live Scorecard</div>
+    <div class="banner-note" id="tossBanner"></div>
     <div class="teams" id="teamsGrid"></div>
   </section>
 
@@ -113,7 +113,7 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
 const MATCH_ID='6a9670e7474dc1787d3e8c65',
 MATCH_LABEL='India vs Sri Lanka, 1st ODI',
 API_URL=`https://cricvoice2.aminurmarch.workers.dev/?matchId=${MATCH_ID}`,
-REFRESH_MS=12e4,
+REFRESH_MS=120000,
 $=id=>document.getElementById(id),
 hasVal=v=>v!==undefined&&v!==null&&String(v).trim()!==''&&String(v).trim()!=='—',
 esc=v=>hasVal(v)?String(v).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])):'—';
@@ -124,7 +124,6 @@ const INITIAL_DATA={
     result:{
       _id:MATCH_ID,
       title:MATCH_LABEL,
-      toss:'Toss completed',
       innings_batting_order:[]
     }
   }
@@ -156,7 +155,7 @@ function inningLabel(inn,idx){
   return `${meta.short} Innings ${num}`;
 }
 
-function resolveTossText(r){
+function resolveStatusNote(r){
   const raw=r.toss_str||r.toss||r.toss_info||r.toss_text||r.toss_details||r.status_note||r.match_status_str||'';
   if(typeof raw==='string'&&hasVal(raw))return raw.trim();
   if(raw&&typeof raw==='object'){
@@ -165,7 +164,7 @@ function resolveTossText(r){
     if(hasVal(winner)&&hasVal(decision))return `${winner} won the toss and elected to ${decision}`;
     if(hasVal(winner))return `${winner} won the toss`;
   }
-  return 'Toss completed';
+  return '';
 }
 
 function renderData(payload,stamp,{forceLatest=false}={}){
@@ -193,21 +192,24 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   const meta=teamMetaFromKey(inn.key);
   const isCurrentInn=selectedInnIndex===currentIdx;
   const title=r.title||MATCH_LABEL;
-  const tossText=resolveTossText(r);
+  const statusNote=resolveStatusNote(r);
   const hasScoreData=innList.length>0&&(hasVal(inn.run_str)||hasVal(inn.runs)||(Array.isArray(inn.player_batting_order)&&inn.player_batting_order.length>0));
 
   $('statusDot').style.background=$('statusStr').style.color='var(--green)';
   $('statusStr').textContent='LIVE';
-  $('gameState').textContent=inn.key?`· ${String(inn.key).toUpperCase()}${isCurrentInn?' · CURRENT':''}`:'· TOSS COMPLETED';
+  $('gameState').textContent=inn.key?`· ${String(inn.key).toUpperCase()}${isCurrentInn?' · CURRENT':''}`:'';
   $('matchTitle').textContent=title;
   $('matchNote').textContent=innList.length>0
     ?`${inningLabel(inn,selectedInnIndex)} · ${meta.bat} batting vs ${meta.bowl}`
-    :`1st ODI · ${tossText}`;
-  $('tossBanner').textContent=hasVal(inn.run_str)
-    ?`${tossText} · Score: ${inn.run_str} · RR: ${hasVal(inn.run_rate)?inn.run_rate:'—'}`
-    :tossText;
+    :'1st ODI · Live Scorecard';
 
-  const batScoreText=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'0'}`:'Toss done · Yet to bat');
+  const bannerParts=[];
+  if(hasVal(statusNote))bannerParts.push(statusNote);
+  if(hasVal(inn.run_str))bannerParts.push(`Score: ${inn.run_str}`);
+  if(hasVal(inn.run_rate))bannerParts.push(`RR: ${inn.run_rate}`);
+  $('tossBanner').textContent=bannerParts.join(' · ');
+
+  const batScoreText=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'0'}`:'—');
   $('teamsGrid').innerHTML=`
     <div class="team-box">
       <div class="team-head"><div><div class="team-name">${esc(meta.bat)}</div><div class="team-role">BATTING · 1ST ODI</div></div></div>
@@ -215,7 +217,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
     </div>
   `;
 
-  $('batInnMeta').textContent=hasVal(inn.run_str)?inn.run_str:(innList.length?inningLabel(inn,selectedInnIndex):'Toss done');
+  $('batInnMeta').textContent=hasVal(inn.run_str)?inn.run_str:(innList.length?inningLabel(inn,selectedInnIndex):'—');
   $('bowlInnMeta').textContent=hasVal(inn.overs)?`${inn.overs} Overs`:'Bowling Figures';
 
   const bats=Array.isArray(inn.player_batting_order)?inn.player_batting_order:(Array.isArray(inn.batsmen)?inn.batsmen:[]);
@@ -234,7 +236,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td>${esc(b.sixes)}</td>
       <td>${esc(b.strike_rate)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${hasScoreData?'No batting data yet':'Toss completed · Syncing batting data...'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${hasScoreData?'No batting data yet':'Syncing batting data...'}</td></tr>`;
 
   const bowls=Array.isArray(inn.player_bowling_order)?inn.player_bowling_order:(Array.isArray(inn.bowlers)?inn.bowlers:[]);
   $('bowlBody').innerHTML=bowls.length?bowls.map(p=>{
@@ -247,14 +249,14 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td><strong>${esc(bw.wickets)}</strong></td>
       <td>${esc(bw.economy??bw.econ)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${hasScoreData?'No bowling data yet':'Toss completed · Syncing bowling data...'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${hasScoreData?'No bowling data yet':'Syncing bowling data...'}</td></tr>`;
 
   $('inningTitle').textContent=(innList.length?inningLabel(inn,selectedInnIndex):'Match')+' Summary';
-  $('inningScore').textContent=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'—'}`:'Toss done');
+  $('inningScore').textContent=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'—'}`:'—');
 
   const extrasDetail=`Total ${inn.extras??0} (w ${inn.wide??0}, nb ${inn.noball??0}, lb ${inn.legbye??0}, b ${inn.bye??0}, p ${inn.penalty??0})`;
   $('metricsGrid').innerHTML=`
-    <div class="metric"><div class="metric-label">Score &amp; Overs</div><div class="metric-val">${esc(hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${inn.wickets??'—'} (${inn.overs??'—'} ov)`:'Toss completed'))}</div></div>
+    <div class="metric"><div class="metric-label">Score &amp; Overs</div><div class="metric-val">${esc(hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${inn.wickets??'—'} (${inn.overs??'—'} ov)`:'—'))}</div></div>
     <div class="metric"><div class="metric-label">Run Rate</div><div class="metric-val">${esc(inn.run_rate)}</div></div>
     <div class="metric"><div class="metric-label">Extras</div><div class="metric-val">${esc(extrasDetail)}</div></div>
     <div class="metric"><div class="metric-label">Innings Time</div><div class="metric-val">${hasVal(inn.totalTime)?esc(`${inn.totalTime} mins`):'—'}</div></div>
@@ -262,10 +264,11 @@ function renderData(payload,stamp,{forceLatest=false}={}){
 
   const fow=Array.isArray(inn.fall_of_wickets)?inn.fall_of_wickets.filter(Boolean):[];
   const ytb=Array.isArray(inn.yet_to_bat)?inn.yet_to_bat.map(x=>x?.name||x).filter(Boolean):[];
-  const infoBlocks=[`<div><strong>Toss Status:</strong> ${esc(tossText)}</div>`];
+  const infoBlocks=[];
+  if(hasVal(statusNote))infoBlocks.push(`<div><strong>Match Update:</strong> ${esc(statusNote)}</div>`);
   if(fow.length)infoBlocks.push(`<div><strong>Fall of Wickets:</strong><div class="chips">${fow.map(w=>`<span class="chip">${esc(w)}</span>`).join('')}</div></div>`);
   if(ytb.length)infoBlocks.push(`<div><strong>Yet to Bat:</strong> ${esc(ytb.join(', '))}</div>`);
-  $('extraInfo').innerHTML=infoBlocks.join('<div style="height:10px"></div>');
+  $('extraInfo').innerHTML=infoBlocks.length?infoBlocks.join('<div style="height:10px"></div>'):'Waiting for live innings updates...';
 
   const fStamp=stamp||payload.datetime||payload.modified||'';
   $('updatedTop').textContent=fStamp.split(' ')[1]||new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
