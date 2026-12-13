@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080d19">
-<title>MLR vs PRS, 1st Match, Big Bash League 2026-27 — Full Scorecard</title>
+<title>Australia vs New Zealand, 1st Test — Full Scorecard</title>
 <style>
 :root{--bg:#080d19;--card:#111a2b;--card2:#18243a;--text:#f5f7ff;--muted:#91a0bb;--accent:#ff8757;--accent2:#ffb184;--green:#4ade80;--yellow:#fbbf24;--line:rgba(255,255,255,.085)}
 *{box-sizing:border-box}
@@ -67,11 +67,11 @@ table.score-table{width:100%;border-collapse:collapse;min-width:310px;font-size:
     <div class="status-row">
       <span class="dot" id="statusDot"></span>
       <span id="statusStr">LIVE</span>
-      <span class="status-sub" id="gameState">· 1ST MATCH · BBL 2026-27</span>
+      <span class="status-sub" id="gameState">· 1ST TEST</span>
       <span class="updated-top" id="updatedTop">Syncing...</span>
     </div>
-    <div class="match-title" id="matchTitle">MLR vs PRS, 1st Match, Big Bash League 2026-27</div>
-    <div class="match-note" id="matchNote">T20 Match · Full Scorecard · Auto-refreshes every 2m</div>
+    <div class="match-title" id="matchTitle">Australia vs New Zealand, 1st Test</div>
+    <div class="match-note" id="matchNote">Test Match · Full Scorecard · Auto-refreshes every 2m</div>
     <div class="banner-note" id="tossBanner">Syncing live scorecard...</div>
     <div class="teams" id="teamsGrid"></div>
   </section>
@@ -126,17 +126,17 @@ table.score-table{width:100%;border-collapse:collapse;min-width:310px;font-size:
 <script>
 (()=>{
 'use strict';
-const MATCH_ID='6a92ff94cee09946f77bd545',
-MATCH_START_MS=Date.parse('2026-12-12T09:50:00+05:30'),
-MATCH_LABEL='MLR vs PRS, 1st Match, Big Bash League 2026-27',
-API_URL='https://cricvoice2.aminurmarch.workers.dev/?matchId=6a92ff94cee09946f77bd545',
+const MATCH_ID='69e3a4e0a54fc8e6ddf57534',
+MATCH_START_MS=Date.parse('2026-12-09T02:00:00+05:30'),
+MATCH_LABEL='Australia vs New Zealand, 1st Test',
+API_URL='https://cricvoice2.aminurmarch.workers.dev/?matchId=69e3a4e0a54fc8e6ddf57534',
 REFRESH_MS=120000,
 $=id=>document.getElementById(id),
 hasVal=v=>v!==undefined&&v!==null&&String(v).trim()!==''&&String(v).trim()!=='—',
 numVal=v=>{const n=Number(v);return Number.isFinite(n)?n:null;},
 esc=v=>hasVal(v)?String(v).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])):'—';
 
-const INITIAL_DATA={"statusCode":1,"responseData":{"result":{"_id":"6a92ff94cee09946f77bd545","title":"MLR vs PRS, 1st Match, Big Bash League 2026-27","innings_batting_order":[{"key":"b_1","runs":0,"run_str":"0/0 in 0.0","run_rate":"","wickets":0,"extras":0,"wide":0,"noball":0,"legbye":0,"bye":0,"penalty":0,"overs":"0.0","fall_of_wickets":[],"totalTime":0,"yet_to_bat":[],"player_batting_order":[],"player_bowling_order":[]},{"key":"a_1","runs":18,"run_str":"18/3 in 4.4","run_rate":"3.86","wickets":3,"extras":1,"wide":1,"noball":0,"legbye":0,"bye":0,"penalty":0,"overs":"4.4","fall_of_wickets":["0/1 (J Brown, 0.3 ov)","12/2 (C Lynn, 3.3 ov)","18/3 (J Fraser-McGurk, 4.4 ov)"],"totalTime":19,"yet_to_bat":[{"name":"Michael Bracewell","playerId":"651d8ecc4f1d9c939de74690"},{"name":"Will Sutherland","playerId":"6210bab5dc9ed18aa4b01134"},{"name":"Ben Manenti","playerId":"6210bb76dc9ed18aa4b01349"},{"name":"Tom Rogers","playerId":"656de53a6c0dc5ae77bc970c"},{"name":"Brendan Doggett","playerId":"6210ba57dc9ed18aa4b010b2"},{"name":"Matt Hennig","playerId":"66b9267c4d992ebfb8232ff8"},{"name":"Callum Stow","playerId":"66b7d5314d992ebfb8232fb6"},{"name":"Harry Dixon","playerId":"65095f207d1cef7ea6421c46"}],"player_batting_order":[{"fullname":"Josh Brown","name":"Josh Brown","mobileName":"JSC Brown","playerId":"6399971416376ed496cb7797","batting":{"dismissed":true,"runs":0,"balls":3,"fours":0,"sixes":0,"strike_rate":0,"out_str":"(c) J Curtis (b) C Connolly"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Jake Fraser-McGurk","name":"Jake Fraser-McGurk","mobileName":"J Fraser-McGurk","playerId":"65125164a8716b6523a106b4","batting":{"dismissed":true,"runs":8,"balls":8,"fours":1,"sixes":0,"strike_rate":100,"out_str":"(b) A Agar"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Chris Lynn","name":"Chris Lynn","mobileName":"CA Lynn","playerId":"61a8724114cc8cbc7554cb2f","batting":{"dismissed":true,"runs":8,"balls":13,"fours":1,"sixes":0,"strike_rate":61.54,"out_str":"(c) C Harrison (b) L Morris"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Jonny Bairstow","name":"Jonny Bairstow","mobileName":"JM Bairstow","playerId":"61a86e9414cc8cbc7554c54a","batting":{"dismissed":false,"runs":1,"balls":4,"fours":0,"sixes":0,"strike_rate":25,"out_str":""},"isWicketKeeper":true,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false}],"player_bowling_order":[{"fullname":"Cooper Connolly","name":"Cooper Connolly","mobileName":"CPL Connolly","playerId":"61b0834e14cc8cbc7565db7b","bowling":{"dots":9,"runs":6,"balls":12,"maiden_overs":1,"wickets":1,"economy":3,"overs":"2.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Jhye Richardson","name":"Jhye Richardson","mobileName":"JA Richardson","playerId":"61a8721014cc8cbc7554cada","bowling":{"dots":3,"runs":5,"balls":6,"maiden_overs":0,"wickets":0,"economy":5,"overs":"1.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Lance Morris","name":"Lance Morris","mobileName":"LR Morris","playerId":"6210bb3fdc9ed18aa4b012fb","bowling":{"dots":5,"runs":1,"balls":6,"maiden_overs":0,"wickets":1,"economy":1,"overs":"1.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Ashton Agar","name":"Ashton Agar","mobileName":"AC Agar","playerId":"6210b653dc9ed18aa4b0068b","bowling":{"dots":1,"runs":6,"balls":4,"maiden_overs":0,"wickets":1,"economy":9,"overs":"0.4"},"isImpactPlayer":false,"isConcussionPlayer":false}]}]}}};
+const INITIAL_DATA={"statusCode":1,"responseData":{"result":{"_id":"69e3a4e0a54fc8e6ddf57534","innings_batting_order":[{"key":"a_1","runs":379,"run_str":"379/10 in 112.5","run_rate":"3.36","wickets":10,"extras":20,"wide":2,"noball":4,"legbye":13,"bye":1,"penalty":0,"overs":"112.5","fall_of_wickets":["4/1 (T Head, 3.0 ov)","38/2 (M Renshaw, 13.3 ov)","93/3 (S Smith, 28.5 ov)","208/4 (C Green, 57.3 ov)","230/5 (J Inglis, 67.1 ov)","249/6 (A Carey, 73.0 ov)","324/7 (P Cummins, 98.4 ov)","359/8 (M Starc, 105.3 ov)","377/9 (J Clayton, 111.0 ov)","379/10 (C Rocchiccioli, 112.5 ov)"],"totalTime":473,"declare":false,"yet_to_bat":[],"player_batting_order":[{"fullname":"Travis Head","name":"Travis Head","mobileName":"TM Head","playerId":"6210b64edc9ed18aa4b00685","batting":{"dismissed":true,"runs":3,"balls":12,"fours":0,"sixes":0,"strike_rate":25,"out_str":"(c) T Blundell (b) M Henry"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Matt Renshaw","name":"Matt Renshaw","mobileName":"MT Renshaw","playerId":"6210bbb5dc9ed18aa4b013b8","batting":{"dismissed":true,"runs":25,"balls":48,"fours":2,"sixes":1,"strike_rate":52.08,"out_str":"(c) T Blundell (b) N Smith"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Jack Clayton","name":"Jack Clayton","mobileName":"J Clayton","playerId":"61d999f314cc8cbc757d7e4e","batting":{"dismissed":true,"runs":144,"balls":339,"fours":21,"sixes":2,"strike_rate":42.48,"out_str":"(c) G Phillips (b) N Smith"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Steven Smith","name":"Steven Smith","mobileName":"SPD Smith","playerId":"61a8728014cc8cbc7554cba9","batting":{"dismissed":true,"runs":28,"balls":40,"fours":5,"sixes":0,"strike_rate":70,"out_str":"(c) H Nicholls (b) K Jamieson"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Cameron Green","name":"Cameron Green","mobileName":"C Green","playerId":"6210b656dc9ed18aa4b00690","batting":{"dismissed":true,"runs":59,"balls":77,"fours":9,"sixes":0,"strike_rate":76.62,"out_str":"(c) D Mitchell (b) R Ravindra"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Josh Inglis","name":"Josh Inglis","mobileName":"JP Inglis","playerId":"6210bb98dc9ed18aa4b01373","batting":{"dismissed":true,"runs":14,"balls":20,"fours":2,"sixes":0,"strike_rate":70,"out_str":"(c) N Smith (b) R Ravindra"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Alex Carey","name":"Alex Carey","mobileName":"AT Carey","playerId":"6210b65edc9ed18aa4b00699","batting":{"dismissed":true,"runs":9,"balls":22,"fours":1,"sixes":0,"strike_rate":40.91,"out_str":"(b) W O’Rourke"},"isWicketKeeper":true,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Pat Cummins","name":"Pat Cummins","mobileName":"PJ Cummins","playerId":"61a8717414cc8cbc7554c9d6","batting":{"dismissed":true,"runs":51,"balls":79,"fours":8,"sixes":0,"strike_rate":64.56,"out_str":"(c) G Phillips (b) K Jamieson"},"isWicketKeeper":false,"isCaptain":true,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Mitchell Starc","name":"Mitchell Starc","mobileName":"MA Starc","playerId":"6210b669dc9ed18aa4b006ab","batting":{"dismissed":true,"runs":17,"balls":21,"fours":2,"sixes":0,"strike_rate":80.95,"out_str":"(c) D Mitchell (b) R Ravindra"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Corey Rocchiccioli","name":"Corey Rocchiccioli","mobileName":"CJ Rocchiccioli","playerId":"6399971416376ed496cb77b8","batting":{"dismissed":true,"runs":9,"balls":18,"fours":0,"sixes":1,"strike_rate":50,"out_str":"(c) T Latham (b) N Smith"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Scott Boland","name":"Scott Boland","mobileName":"SM Boland","playerId":"6210bafcdc9ed18aa4b01217","batting":{"dismissed":false,"runs":0,"balls":5,"fours":0,"sixes":0,"strike_rate":0,"out_str":""},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false}],"player_bowling_order":[{"fullname":"Matt Henry","name":"Matt Henry","mobileName":"MJ Henry","playerId":"61a86e1d14cc8cbc7554c49d","bowling":{"dots":52,"runs":58,"balls":72,"maiden_overs":3,"wickets":1,"economy":4.83,"overs":"12.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Kyle Jamieson","name":"Kyle Jamieson","mobileName":"KA Jamieson","playerId":"61a871f314cc8cbc7554cab2","bowling":{"dots":94,"runs":74,"balls":126,"maiden_overs":4,"wickets":2,"economy":3.52,"overs":"21.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Nathan Smith","name":"Nathan Smith","mobileName":"NG Smith","playerId":"651d8eab6a580fbe3538e60a","bowling":{"dots":128,"runs":72,"balls":155,"maiden_overs":5,"wickets":3,"economy":2.79,"overs":"25.5"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Will O’Rourke","name":"Will O’Rourke","mobileName":"W O'Rourke","playerId":"651d8e8b6a580fbe3538e492","bowling":{"dots":99,"runs":81,"balls":132,"maiden_overs":3,"wickets":1,"economy":3.68,"overs":"22.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Glenn Phillips","name":"Glenn Phillips","mobileName":"GD Phillips","playerId":"61a86fe414cc8cbc7554c748","bowling":{"dots":49,"runs":36,"balls":72,"maiden_overs":0,"wickets":0,"economy":3,"overs":"12.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Rachin Ravindra","name":"Rachin Ravindra","mobileName":"R Ravindra","playerId":"61515a8429feaf5887339216","bowling":{"dots":97,"runs":44,"balls":120,"maiden_overs":6,"wickets":3,"economy":2.2,"overs":"20.0"},"isImpactPlayer":false,"isConcussionPlayer":false}]},{"key":"b_1","runs":480,"run_str":"480/10 in 168.2","run_rate":"2.85","wickets":10,"extras":19,"wide":1,"noball":5,"legbye":13,"bye":0,"penalty":0,"overs":"168.2","fall_of_wickets":["2/1 (T Latham, 0.3 ov)","141/2 (D Conway, 53.0 ov)","161/3 (W O’Rourke, 66.4 ov)","195/4 (R Ravindra, 81.0 ov)","239/5 (H Nicholls, 97.3 ov)","242/6 (D Mitchell, 99.2 ov)","383/7 (G Phillips, 143.3 ov)","456/8 (N Smith, 163.5 ov)","474/9 (K Jamieson, 166.0 ov)","480/10 (T Blundell, 168.2 ov)"],"totalTime":737,"declare":false,"yet_to_bat":[],"player_batting_order":[{"fullname":"Tom Latham","name":"Tom Latham","mobileName":"TWM Latham","playerId":"61a86e1514cc8cbc7554c495","batting":{"dismissed":true,"runs":2,"balls":3,"fours":0,"sixes":0,"strike_rate":66.67,"out_str":"(c) A Carey (b) M Starc"},"isWicketKeeper":false,"isCaptain":true,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Devon Conway","name":"Devon Conway","mobileName":"DP Conway","playerId":"628cc05b60b528f3d8198954","batting":{"dismissed":true,"runs":68,"balls":156,"fours":8,"sixes":1,"strike_rate":43.59,"out_str":"lbw C Rocchiccioli"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Henry Nicholls","name":"Henry Nicholls","mobileName":"HM Nicholls","playerId":"61a86e0514cc8cbc7554c477","batting":{"dismissed":true,"runs":125,"balls":277,"fours":13,"sixes":0,"strike_rate":45.13,"out_str":"(c) P Cummins (b) C Rocchiccioli"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Will O’Rourke","name":"Will O’Rourke","mobileName":"W O'Rourke","playerId":"651d8e8b6a580fbe3538e492","batting":{"dismissed":true,"runs":3,"balls":46,"fours":0,"sixes":0,"strike_rate":6.52,"out_str":"(c) C Green (b) S Boland"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Rachin Ravindra","name":"Rachin Ravindra","mobileName":"R Ravindra","playerId":"61515a8429feaf5887339216","batting":{"dismissed":true,"runs":12,"balls":51,"fours":1,"sixes":0,"strike_rate":23.53,"out_str":"(c) S Smith (b) M Starc"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Daryl Mitchell","name":"Daryl Mitchell","mobileName":"DJ Mitchell","playerId":"628cc0e360b528f3d8198c1d","batting":{"dismissed":true,"runs":24,"balls":62,"fours":1,"sixes":1,"strike_rate":38.71,"out_str":"st A Carey C Rocchiccioli"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Tom Blundell","name":"Tom Blundell","mobileName":"TA Blundell","playerId":"61a86e1814cc8cbc7554c497","batting":{"dismissed":true,"runs":100,"balls":193,"fours":8,"sixes":1,"strike_rate":51.81,"out_str":"(c) J Clayton (b) S Boland"},"isWicketKeeper":true,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Glenn Phillips","name":"Glenn Phillips","mobileName":"GD Phillips","playerId":"61a86fe414cc8cbc7554c748","batting":{"dismissed":true,"runs":79,"balls":154,"fours":6,"sixes":0,"strike_rate":51.3,"out_str":"(b) C Rocchiccioli"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Nathan Smith","name":"Nathan Smith","mobileName":"NG Smith","playerId":"651d8eab6a580fbe3538e60a","batting":{"dismissed":true,"runs":38,"balls":65,"fours":4,"sixes":0,"strike_rate":58.46,"out_str":"(c) A Carey (b) P Cummins"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Kyle Jamieson","name":"Kyle Jamieson","mobileName":"KA Jamieson","playerId":"61a871f314cc8cbc7554cab2","batting":{"dismissed":true,"runs":10,"balls":7,"fours":2,"sixes":0,"strike_rate":142.86,"out_str":"(c) J Weatherald (b) P Cummins"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Matt Henry","name":"Matt Henry","mobileName":"MJ Henry","playerId":"61a86e1d14cc8cbc7554c49d","batting":{"dismissed":false,"runs":0,"balls":1,"fours":0,"sixes":0,"strike_rate":0,"out_str":""},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false}],"player_bowling_order":[{"fullname":"Mitchell Starc","name":"Mitchell Starc","mobileName":"MA Starc","playerId":"6210b669dc9ed18aa4b006ab","bowling":{"dots":160,"runs":80,"balls":204,"maiden_overs":8,"wickets":2,"economy":2.35,"overs":"34.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Pat Cummins","name":"Pat Cummins","mobileName":"PJ Cummins","playerId":"61a8717414cc8cbc7554c9d6","bowling":{"dots":138,"runs":109,"balls":192,"maiden_overs":5,"wickets":2,"economy":3.41,"overs":"32.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Scott Boland","name":"Scott Boland","mobileName":"SM Boland","playerId":"6210bafcdc9ed18aa4b01217","bowling":{"dots":134,"runs":81,"balls":176,"maiden_overs":5,"wickets":2,"economy":2.76,"overs":"29.2"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Corey Rocchiccioli","name":"Corey Rocchiccioli","mobileName":"CJ Rocchiccioli","playerId":"6399971416376ed496cb77b8","bowling":{"dots":179,"runs":125,"balls":258,"maiden_overs":4,"wickets":4,"economy":2.91,"overs":"43.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Cameron Green","name":"Cameron Green","mobileName":"C Green","playerId":"6210b656dc9ed18aa4b00690","bowling":{"dots":65,"runs":36,"balls":84,"maiden_overs":2,"wickets":0,"economy":2.57,"overs":"14.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Matt Renshaw","name":"Matt Renshaw","mobileName":"MT Renshaw","playerId":"6210bbb5dc9ed18aa4b013b8","bowling":{"dots":43,"runs":14,"balls":54,"maiden_overs":2,"wickets":0,"economy":1.56,"overs":"9.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Travis Head","name":"Travis Head","mobileName":"TM Head","playerId":"6210b64edc9ed18aa4b00685","bowling":{"dots":23,"runs":22,"balls":42,"maiden_overs":0,"wickets":0,"economy":3.14,"overs":"7.0"},"isImpactPlayer":false,"isConcussionPlayer":false}]},{"key":"a_2","runs":286,"run_str":"286/6 in 112.0","run_rate":"2.55","wickets":6,"extras":24,"wide":2,"noball":6,"legbye":4,"bye":12,"penalty":0,"overs":"112.0","fall_of_wickets":["32/1 (T Head, 11.4 ov)","51/2 (M Renshaw, 21.0 ov)","145/3 (S Smith, 47.3 ov)","165/4 (J Clayton, 52.0 ov)","199/5 (J Inglis, 69.2 ov)","255/6 (C Green, 87.3 ov)"],"totalTime":468,"declare":false,"yet_to_bat":[{"name":"Mitchell Starc","playerId":"6210b669dc9ed18aa4b006ab"},{"name":"Corey Rocchiccioli","playerId":"6399971416376ed496cb77b8"},{"name":"Scott Boland","playerId":"6210bafcdc9ed18aa4b01217"}],"player_batting_order":[{"fullname":"Travis Head","name":"Travis Head","mobileName":"TM Head","playerId":"6210b64edc9ed18aa4b00685","batting":{"dismissed":true,"runs":24,"balls":39,"fours":3,"sixes":0,"strike_rate":61.54,"out_str":"(c) T Latham (b) W O’Rourke"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Matt Renshaw","name":"Matt Renshaw","mobileName":"MT Renshaw","playerId":"6210bbb5dc9ed18aa4b013b8","batting":{"dismissed":true,"runs":15,"balls":60,"fours":1,"sixes":1,"strike_rate":25,"out_str":"(b) K Jamieson"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Jack Clayton","name":"Jack Clayton","mobileName":"J Clayton","playerId":"61d999f314cc8cbc757d7e4e","batting":{"dismissed":true,"runs":65,"balls":133,"fours":9,"sixes":0,"strike_rate":48.87,"out_str":"(c) D Foxcroft (b) W O’Rourke"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Steven Smith","name":"Steven Smith","mobileName":"SPD Smith","playerId":"61a8728014cc8cbc7554cba9","batting":{"dismissed":true,"runs":44,"balls":72,"fours":5,"sixes":0,"strike_rate":61.11,"out_str":"(b) W O’Rourke"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Cameron Green","name":"Cameron Green","mobileName":"C Green","playerId":"6210b656dc9ed18aa4b00690","batting":{"dismissed":true,"runs":48,"balls":107,"fours":6,"sixes":0,"strike_rate":44.86,"out_str":"(c) T Latham (b) W O’Rourke"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Josh Inglis","name":"Josh Inglis","mobileName":"JP Inglis","playerId":"6210bb98dc9ed18aa4b01373","batting":{"dismissed":true,"runs":11,"balls":53,"fours":2,"sixes":0,"strike_rate":20.75,"out_str":"(c) W Young (b) W O’Rourke"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Alex Carey","name":"Alex Carey","mobileName":"AT Carey","playerId":"6210b65edc9ed18aa4b00699","batting":{"dismissed":false,"runs":53,"balls":131,"fours":4,"sixes":0,"strike_rate":40.46,"out_str":""},"isWicketKeeper":true,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Pat Cummins","name":"Pat Cummins","mobileName":"PJ Cummins","playerId":"61a8717414cc8cbc7554c9d6","batting":{"dismissed":false,"runs":2,"balls":83,"fours":0,"sixes":0,"strike_rate":2.41,"out_str":""},"isWicketKeeper":false,"isCaptain":true,"isImpactPlayer":false,"isConcussionPlayer":false}],"player_bowling_order":[{"fullname":"Kyle Jamieson","name":"Kyle Jamieson","mobileName":"KA Jamieson","playerId":"61a871f314cc8cbc7554cab2","bowling":{"dots":104,"runs":64,"balls":132,"maiden_overs":5,"wickets":1,"economy":2.91,"overs":"22.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Nathan Smith","name":"Nathan Smith","mobileName":"NG Smith","playerId":"651d8eab6a580fbe3538e60a","bowling":{"dots":120,"runs":58,"balls":144,"maiden_overs":6,"wickets":0,"economy":2.42,"overs":"24.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Will O’Rourke","name":"Will O’Rourke","mobileName":"W O'Rourke","playerId":"651d8e8b6a580fbe3538e492","bowling":{"dots":109,"runs":44,"balls":132,"maiden_overs":9,"wickets":5,"economy":2,"overs":"22.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Rachin Ravindra","name":"Rachin Ravindra","mobileName":"R Ravindra","playerId":"61515a8429feaf5887339216","bowling":{"dots":77,"runs":53,"balls":114,"maiden_overs":1,"wickets":0,"economy":2.79,"overs":"19.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Glenn Phillips","name":"Glenn Phillips","mobileName":"GD Phillips","playerId":"61a86fe414cc8cbc7554c748","bowling":{"dots":117,"runs":51,"balls":150,"maiden_overs":6,"wickets":0,"economy":2.04,"overs":"25.0"},"isImpactPlayer":false,"isConcussionPlayer":false}]}]}}}
 
 let busy=false,latestPayload=INITIAL_DATA,latestStamp='',selectedInnIndex=null,userPickedInn=false,isUpcomingState=false;
 
@@ -156,10 +156,10 @@ function tickCountdown(){
   if(diff>0){
     $('statusDot').style.background=$('statusStr').style.color='var(--yellow)';
     $('statusStr').textContent='UPCOMING';
-    $('gameState').textContent='· 12 DEC, 9:50 AM IST';
-    $('tossBanner').textContent=`STARTS IN ${formatCountdown(diff)} · 12 Dec, 9:50 AM IST`;
+    $('gameState').textContent='· 1ST TEST';
+    $('tossBanner').textContent=`STARTS IN ${formatCountdown(diff)}`;
   }else{
-    $('tossBanner').textContent='BBL 2026-27 opener live · Syncing scorecard...';
+    $('tossBanner').textContent='Australia vs New Zealand 1st Test live · Syncing scorecard...';
   }
 }
 
@@ -175,10 +175,10 @@ function extractResult(payload){
 
 function teamMetaFromKey(key){
   const k=String(key||'').toLowerCase().trim();
-  if(k.startsWith('b_')||k.includes('prs')||k.includes('perth')||k.includes('scorchers')){
-    return {bat:'Perth Scorchers',short:'PRS',bowl:'Melbourne Renegades',bowlShort:'MLR'};
+  if(k.startsWith('b_')||k.includes('nz')||k.includes('new zealand')||k.includes('blackcaps')){
+    return {bat:'New Zealand',short:'NZ',bowl:'Australia',bowlShort:'AUS'};
   }
-  return {bat:'Melbourne Renegades',short:'MLR',bowl:'Perth Scorchers',bowlShort:'PRS'};
+  return {bat:'Australia',short:'AUS',bowl:'New Zealand',bowlShort:'NZ'};
 }
 
 function inningNumber(inn,idx){
@@ -204,8 +204,7 @@ function oversToBalls(ov){
 function isInningsCompleted(inn){
   if(!inn||typeof inn!=='object')return false;
   const w=numVal(inn.wickets);
-  const balls=oversToBalls(inn.overs);
-  return (w!==null&&w>=10)||(balls!==null&&balls>=120)||Boolean(inn.declared)||Boolean(inn.is_completed);
+  return (w!==null&&w>=10)||Boolean(inn.declared)||Boolean(inn.declare)||Boolean(inn.is_completed);
 }
 
 function hasStartedInnings(inn){
@@ -221,32 +220,12 @@ function hasStartedInnings(inn){
 function findCurrentInningsIndex(innList){
   if(!Array.isArray(innList)||innList.length===0)return 0;
 
-  // Prefer an innings that has started and is not yet completed (e.g. a 2nd innings at 3/0 in 0.1 even if listed first)
-  for(let i=innList.length-1;i>=0;i--){
-    const inn=innList[i];
-    if(hasStartedInnings(inn)&&!isInningsCompleted(inn)){
-      const num=inningNumber(inn,i);
-      if(num>=2)return i;
-    }
-  }
-  for(let i=0;i<innList.length;i++){
-    const inn=innList[i];
-    if(hasStartedInnings(inn)&&!isInningsCompleted(inn)){
-      const num=inningNumber(inn,i);
-      if(num>=2)return i;
-    }
-  }
-
-  // Otherwise find any started, uncompleted innings
   for(let i=innList.length-1;i>=0;i--){
     if(hasStartedInnings(innList[i])&&!isInningsCompleted(innList[i]))return i;
   }
-
-  // Fallback to the latest started innings
   for(let i=innList.length-1;i>=0;i--){
     if(hasStartedInnings(innList[i]))return i;
   }
-
   return innList.length-1;
 }
 
@@ -262,28 +241,20 @@ function formatInnScore(inn){
   return 'Yet to bat';
 }
 
-function buildChaseOrLeadNote(innList,currentInn){
+function buildLeadNote(innList,currentInn){
   if(!Array.isArray(innList)||innList.length<2||!currentInn)return '';
-  const currRuns=numVal(currentInn?.runs);
-  if(currRuns===null)return '';
+  const byTeam={AUS:0,NZ:0};
+  innList.forEach(item=>{
+    if(!hasStartedInnings(item))return;
+    const m=teamMetaFromKey(item.key);
+    const runs=numVal(item.runs);
+    if(runs!==null)byTeam[m.short]=(byTeam[m.short]||0)+runs;
+  });
+  const diff=byTeam.AUS-byTeam.NZ;
   const currMeta=teamMetaFromKey(currentInn.key);
-  const otherInn=innList.find(item=>item!==currentInn&&hasStartedInnings(item));
-  if(!otherInn)return `${currMeta.short} batting · ${currentInn.totalTime?`${currentInn.totalTime}m elapsed`:'Innings in progress'}`;
-  const firstRuns=numVal(otherInn.runs);
-  if(firstRuns===null||firstRuns===0)return '';
-  const target=firstRuns+1;
-  const need=target-currRuns;
-  const ballsBowled=oversToBalls(currentInn.overs);
-  const remBalls=ballsBowled!==null?Math.max(0,120-ballsBowled):null;
-
-  if(need<=0){
-    return `${currMeta.short} reached target (${target})`;
-  }
-  if(remBalls!==null&&remBalls>0){
-    const rrr=((need*6)/remBalls).toFixed(2);
-    return `${currMeta.short} need ${need} runs in ${remBalls} balls · RRR ${rrr}`;
-  }
-  return `${currMeta.short} need ${need} runs to win (Target ${target})`;
+  if(diff>0)return `AUS lead by ${diff} runs`;
+  if(diff<0)return `NZ lead by ${Math.abs(diff)} runs`;
+  return `${currMeta.short} level on aggregate runs`;
 }
 
 function renderTeamsOverview(innList,currentIdx,isUpcoming){
@@ -291,20 +262,20 @@ function renderTeamsOverview(innList,currentIdx,isUpcoming){
   if(!Array.isArray(innList)||innList.length===0){
     grid.innerHTML=`
       <div class="team-box">
-        <div class="team-name">Melbourne Renegades (MLR)</div>
+        <div class="team-name">Australia (AUS)</div>
         <div class="team-role">${isUpcoming?'SCHEDULED':'SYNCING'}</div>
-        <div class="team-score">${isUpcoming?'9:50 AM IST':'—'}</div>
+        <div class="team-score">—</div>
       </div>
       <div class="team-box">
-        <div class="team-name">Perth Scorchers (PRS)</div>
+        <div class="team-name">New Zealand (NZ)</div>
         <div class="team-role">${isUpcoming?'SCHEDULED':'SYNCING'}</div>
-        <div class="team-score">${isUpcoming?'9:50 AM IST':'—'}</div>
+        <div class="team-score">—</div>
       </div>
     `;
     return;
   }
 
-  const byTeam={MLR:[],PRS:[]};
+  const byTeam={AUS:[],NZ:[]};
   innList.forEach((inn,idx)=>{
     const m=teamMetaFromKey(inn.key);
     byTeam[m.short].push({
@@ -317,10 +288,10 @@ function renderTeamsOverview(innList,currentIdx,isUpcoming){
     });
   });
 
-  grid.innerHTML=['MLR','PRS'].map(code=>{
-    const name=code==='MLR'?'Melbourne Renegades (MLR)':'Perth Scorchers (PRS)';
+  grid.innerHTML=['AUS','NZ'].map(code=>{
+    const name=code==='AUS'?'Australia (AUS)':'New Zealand (NZ)';
     const entries=byTeam[code]||[];
-    const activeEntry=entries.find(e=>e.isCurrent)||entries.find(e=>e.hasData);
+    const activeEntry=entries.find(e=>e.isCurrent)||entries.slice().reverse().find(e=>e.hasData);
     if(!activeEntry){
       return `<div class="team-box">
         <div class="team-name">${name}</div>
@@ -398,9 +369,9 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   if(isUpcomingState){
     $('statusDot').style.background=$('statusStr').style.color='var(--yellow)';
     $('statusStr').textContent='UPCOMING';
-    $('gameState').textContent='· 1ST MATCH · BBL 2026-27';
+    $('gameState').textContent='· 1ST TEST';
     $('matchTitle').textContent=title;
-    $('matchNote').textContent='T20 Match · Full Scorecard · Auto-refreshes every 2m';
+    $('matchNote').textContent='Test Match · Full Scorecard · Auto-refreshes every 2m';
     tickCountdown();
   }else{
     $('statusDot').style.background=$('statusStr').style.color='var(--green)';
@@ -409,10 +380,10 @@ function renderData(payload,stamp,{forceLatest=false}={}){
     $('gameState').textContent=keyTag?`· ${keyTag} · CURRENT`:'· CURRENT INNINGS';
     $('matchTitle').textContent=title;
     $('matchNote').textContent=`Viewing ${inningLabel(inn,selectedInnIndex)} · ${meta.bat} batting vs ${meta.bowl}`;
-    const chaseNote=buildChaseOrLeadNote(innList,currentInn);
+    const leadNote=buildLeadNote(innList,currentInn);
     const rrPart=hasVal(currentInn.run_rate)?`CRR: ${currentInn.run_rate}`:'';
     const scorePart=hasVal(currentInn.run_str)?`${teamMetaFromKey(currentInn.key).short} ${currentInn.run_str}`:'Live scorecard feed';
-    $('tossBanner').textContent=[scorePart,rrPart,chaseNote].filter(Boolean).join(' · ');
+    $('tossBanner').textContent=[scorePart,rrPart,leadNote].filter(Boolean).join(' · ');
   }
 
   renderTeamsOverview(innList,currentIdx,isUpcomingState);
@@ -436,7 +407,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td>${esc(b.sixes)}</td>
       <td>${esc(b.strike_rate)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'BBL 2026-27 opener scorecard awaiting live feed':'No batting data yet for this innings'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'1st Test scorecard awaiting live feed':'No batting data yet for this innings'}</td></tr>`;
 
   const bowls=Array.isArray(inn.player_bowling_order)?inn.player_bowling_order:(Array.isArray(inn.bowlers)?inn.bowlers:[]);
   $('bowlBody').innerHTML=bowls.length?bowls.map(p=>{
@@ -449,7 +420,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td><strong>${esc(bw.wickets)}</strong></td>
       <td>${esc(bw.economy??bw.econ)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'BBL 2026-27 opener scorecard awaiting live feed':'No bowling data yet for this innings'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'1st Test scorecard awaiting live feed':'No bowling data yet for this innings'}</td></tr>`;
 
   $('inningTitle').textContent=(innList.length?inningLabel(inn,selectedInnIndex):'Innings')+' Summary';
   $('inningScore').textContent=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'—'}`:'—');
@@ -467,7 +438,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   const infoBlocks=[];
   if(fow.length)infoBlocks.push(`<div><strong>Fall of Wickets:</strong><div class="chips">${fow.map(w=>`<span class="chip">${esc(w)}</span>`).join('')}</div></div>`);
   if(ytb.length)infoBlocks.push(`<div><strong>Yet to Bat:</strong> ${esc(ytb.join(', '))}</div>`);
-  $('extraInfo').innerHTML=infoBlocks.join('<div style="height:10px"></div>')||`<div><strong>Status:</strong> ${isUpcomingState?'BBL 2026-27 opener scorecard awaiting live feed':'Full scorecard synced'}</div>`;
+  $('extraInfo').innerHTML=infoBlocks.join('<div style="height:10px"></div>')||`<div><strong>Status:</strong> ${isUpcomingState?'1st Test scorecard awaiting live feed':'Full scorecard synced'}</div>`;
 
   renderAllInningsList(innList,selectedInnIndex,currentIdx);
 
