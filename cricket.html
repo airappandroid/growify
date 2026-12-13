@@ -96,7 +96,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     </div>
   </div>
   <div class="match-switch" role="group" aria-label="Select match">
-    <button type="button" id="matchSABANG" class="active" aria-pressed="true">🇿🇦 South Africa vs Bangladesh</button>
+    <button type="button" id="matchSABANG" class="active" aria-pressed="true">🇮🇳 India vs Sri Lanka</button>
     <button type="button" id="matchAUSNZ" aria-pressed="false">🇦🇺 Australia vs New Zealand</button>
   </div>
 </header>
@@ -106,9 +106,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     <div class="match-head">
       <div class="match-head-left">
         <div class="live"><span class="dot" id="liveDot" style="background:var(--green)"></span><span class="live-text" id="liveLabel">LIVE</span><span class="status" id="status">STARTED</span></div>
-        <div class="note" id="matchNote">SOUTH AFRICA vs BANGLADESH · 2nd T20I</div>
+        <div class="note" id="matchNote">INDIA vs SRI LANKA · 1st ODI</div>
       </div>
-      <button class="inline-audio-btn" id="audioBtn" type="button" aria-label="South Africa vs Bangladesh, 2nd T20I Audio Commentary">🎙️ Audio</button>
+      <button class="inline-audio-btn" id="audioBtn" type="button" aria-label="India vs Sri Lanka, 1st ODI Audio Commentary">🎙️ Audio</button>
     </div>
     <div class="timer-bar" id="timerBar" hidden>
       <span class="timer-pill" id="matchTimer">00:00</span>
@@ -138,12 +138,12 @@ const AUSNZ_START_MS = Date.parse('2026-12-09T07:50:00+05:30');
 
 const MATCHES={
   sabang:{
-    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a6f433078dcf0657031566b',
-    id:'6a6f433078dcf0657031566b',
-    name:'South Africa vs Bangladesh, 2nd T20I',
-    team1:{flag:'🇿🇦',name:'South Africa',code:'SA'},
-    team2:{flag:'🇧🇩',name:'Bangladesh',code:'BAN'},
-    fallback:'SOUTH AFRICA vs BANGLADESH · 2nd T20I',
+    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a9670e7474dc1787d3e8c65',
+    id:'6a9670e7474dc1787d3e8c65',
+    name:'India vs Sri Lanka, 1st ODI',
+    team1:{flag:'🇮🇳',name:'India',code:'IND'},
+    team2:{flag:'🇱🇰',name:'Sri Lanka',code:'SL'},
+    fallback:'INDIA vs SRI LANKA · 1st ODI',
     startTimeMs: null
   },
   ausnz:{
