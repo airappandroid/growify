@@ -129,6 +129,13 @@ const INITIAL_DATA={
   }
 };
 
+const SL_PLAYERS=new Set([
+  'pathum nissanka','avishka fernando','kusal mendis','sadeera samarawickrama',
+  'charith asalanka','janith liyanage','dunith wellalage','wanindu hasaranga',
+  'dasun shanaka','maheesh theekshana','asitha fernando','dilshan madushanka',
+  'dushmantha chameera','jeffrey vandersay','nuwan thushara'
+]);
+
 let busy=false,latestPayload=INITIAL_DATA,latestStamp='',selectedInnIndex=null,userPickedInn=false;
 
 function extractResult(payload){
@@ -141,17 +148,42 @@ function extractResult(payload){
          payload;
 }
 
-function teamMetaFromKey(key){
-  const k=String(key||'').toLowerCase();
-  if(k.startsWith('s')||k.includes('sl')||k.includes('lanka'))return {bat:'Sri Lanka',short:'SL',bowl:'India',bowlShort:'IND'};
+function isSriLankaInning(inn,idx=0,innList=[]){
+  const k=String(inn?.key||'').toLowerCase().trim();
+  const teamField=String(
+    inn?.batting_team||inn?.team_name||inn?.team||inn?.bat_team||inn?.side||inn?.title||''
+  ).toLowerCase();
+
+  if(teamField.includes('sri lanka')||/\bsl\b/.test(teamField))return true;
+  if(teamField.includes('india')||/\bind\b/.test(teamField))return false;
+
+  if(k.startsWith('s')||k.includes('sl')||k.includes('lanka'))return true;
+  if(k.startsWith('i')||k.includes('ind'))return false;
+
+  const bats=Array.isArray(inn?.player_batting_order)?inn.player_batting_order:(Array.isArray(inn?.batsmen)?inn.batsmen:[]);
+  const slCount=bats.filter(p=>SL_PLAYERS.has(String(p?.fullname||p?.name||p?.mobileName||'').toLowerCase().trim())).length;
+  if(slCount>0)return true;
+
+  // In this 1st ODI, India batted 1st (340 all out) and Sri Lanka bats 2nd.
+  if(k.includes('2')||k.includes('b_')||idx>0||(Array.isArray(innList)&&innList.length>=2&&idx===innList.length-1)){
+    return true;
+  }
+
+  return false;
+}
+
+function teamMetaForInning(inn,idx=0,innList=[]){
+  if(isSriLankaInning(inn,idx,innList)){
+    return {bat:'Sri Lanka',short:'SL',bowl:'India',bowlShort:'IND'};
+  }
   return {bat:'India',short:'IND',bowl:'Sri Lanka',bowlShort:'SL'};
 }
 
-function inningLabel(inn,idx){
+function inningLabel(inn,idx,innList=[]){
   const k=String(inn?.key||'').toLowerCase();
-  const numMatch=k.match(/_(\d+)/);
+  const numMatch=k.match(/_(\d+)/)||k.match(/(\d+)/);
   const num=numMatch?Number(numMatch[1]):(inn?.number||idx+1);
-  const meta=teamMetaFromKey(k);
+  const meta=teamMetaForInning(inn,idx,innList);
   return `${meta.short} Innings ${num}`;
 }
 
@@ -183,13 +215,13 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   const tabsEl=$('inningTabs');
   if(innList.length>1){
     tabsEl.hidden=false;
-    tabsEl.innerHTML=innList.map((inn,i)=>`<button type="button" class="filter-btn${i===selectedInnIndex?' active':''}" data-idx="${i}">${esc(inningLabel(inn,i))}</button>`).join('');
+    tabsEl.innerHTML=innList.map((inn,i)=>`<button type="button" class="filter-btn${i===selectedInnIndex?' active':''}" data-idx="${i}">${esc(inningLabel(inn,i,innList))}</button>`).join('');
   }else{
     tabsEl.hidden=true;
   }
 
   const inn=innList[selectedInnIndex]||{};
-  const meta=teamMetaFromKey(inn.key);
+  const meta=teamMetaForInning(inn,selectedInnIndex,innList);
   const isCurrentInn=selectedInnIndex===currentIdx;
   const title=r.title||MATCH_LABEL;
   const statusNote=resolveStatusNote(r);
@@ -200,7 +232,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   $('gameState').textContent=inn.key?`· ${String(inn.key).toUpperCase()}${isCurrentInn?' · CURRENT':''}`:'';
   $('matchTitle').textContent=title;
   $('matchNote').textContent=innList.length>0
-    ?`${inningLabel(inn,selectedInnIndex)} · ${meta.bat} batting vs ${meta.bowl}`
+    ?`${inningLabel(inn,selectedInnIndex,innList)} · ${meta.bat} batting vs ${meta.bowl}`
     :'1st ODI · Live Scorecard';
 
   const bannerParts=[];
@@ -217,7 +249,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
     </div>
   `;
 
-  $('batInnMeta').textContent=hasVal(inn.run_str)?inn.run_str:(innList.length?inningLabel(inn,selectedInnIndex):'—');
+  $('batInnMeta').textContent=hasVal(inn.run_str)?inn.run_str:(innList.length?inningLabel(inn,selectedInnIndex,innList):'—');
   $('bowlInnMeta').textContent=hasVal(inn.overs)?`${inn.overs} Overs`:'Bowling Figures';
 
   const bats=Array.isArray(inn.player_batting_order)?inn.player_batting_order:(Array.isArray(inn.batsmen)?inn.batsmen:[]);
@@ -251,7 +283,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
     </tr>`;
   }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${hasScoreData?'No bowling data yet':'Syncing bowling data...'}</td></tr>`;
 
-  $('inningTitle').textContent=(innList.length?inningLabel(inn,selectedInnIndex):'Match')+' Summary';
+  $('inningTitle').textContent=(innList.length?inningLabel(inn,selectedInnIndex,innList):'Match')+' Summary';
   $('inningScore').textContent=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'—'}`:'—');
 
   const extrasDetail=`Total ${inn.extras??0} (w ${inn.wide??0}, nb ${inn.noball??0}, lb ${inn.legbye??0}, b ${inn.bye??0}, p ${inn.penalty??0})`;
