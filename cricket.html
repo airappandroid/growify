@@ -97,7 +97,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   </div>
   <div class="match-switch" role="group" aria-label="Select match">
     <button type="button" id="matchSABANG" class="active" aria-pressed="true">🇮🇳 India vs Sri Lanka</button>
-    <button type="button" id="matchAUSNZ" aria-pressed="false">🇦🇺 Australia vs New Zealand</button>
+    <button type="button" id="matchBHSS" aria-pressed="false">🔥 Brisbane Heat vs Sydney Sixers</button>
   </div>
 </header>
 
@@ -133,8 +133,8 @@ For privacy questions, contact the app developer: aminurmarch4@gmail.com</p>
 (function(){
 'use strict';
 
-// 9 Dec, 7:50 AM IST (+05:30)
-const AUSNZ_START_MS = Date.parse('2026-12-09T07:50:00+05:30');
+// 15 Dec 2026, 1:45 PM IST (+05:30)
+const BHSS_START_MS = Date.parse('2026-12-15T13:45:00+05:30');
 
 const MATCHES={
   sabang:{
@@ -146,14 +146,14 @@ const MATCHES={
     fallback:'INDIA vs SRI LANKA · 1st ODI',
     startTimeMs: null
   },
-  ausnz:{
-    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=69e3a4e0a54fc8e6ddf57534',
-    id:'69e3a4e0a54fc8e6ddf57534',
-    name:'Australia vs New Zealand, 1st Test',
-    team1:{flag:'🇦🇺',name:'Australia',code:'AUS'},
-    team2:{flag:'🇳🇿',name:'New Zealand',code:'NZ'},
-    fallback:'AUSTRALIA vs NEW ZEALAND · 1st Test · 9 DEC, 7:50 AM IST',
-    startTimeMs: AUSNZ_START_MS
+  bhss:{
+    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ffa0cee09946f77bd54e',
+    id:'6a92ffa0cee09946f77bd54e',
+    name:'Brisbane Heat vs Sydney Sixers, 2nd Match',
+    team1:{flag:'🔥',name:'Brisbane Heat',code:'BH'},
+    team2:{flag:'🟣',name:'Sydney Sixers',code:'SS'},
+    fallback:'BRISBANE HEAT vs SYDNEY SIXERS · 2nd Match · 15 DEC, 1:45 PM IST',
+    startTimeMs: BHSS_START_MS
   }
 };
 const REFRESH_MS=2 * 60 * 1000;
@@ -230,9 +230,9 @@ function selectMatch(key){
   if(controller)controller.abort();
   controller=null;busy=false;
   $('matchSABANG').classList.toggle('active',key==='sabang');
-  $('matchAUSNZ').classList.toggle('active',key==='ausnz');
+  $('matchBHSS').classList.toggle('active',key==='bhss');
   $('matchSABANG').setAttribute('aria-pressed',String(key==='sabang'));
-  $('matchAUSNZ').setAttribute('aria-pressed',String(key==='ausnz'));
+  $('matchBHSS').setAttribute('aria-pressed',String(key==='bhss'));
   syncMatchAudioButton();
   if(currentMatch.forceDraw){
     currentMatchIsActiveOrDone=true;
@@ -254,7 +254,7 @@ function selectMatch(key){
   update();
 }
 $('matchSABANG').onclick=()=>selectMatch('sabang');
-$('matchAUSNZ').onclick=()=>selectMatch('ausnz');
+$('matchBHSS').onclick=()=>selectMatch('bhss');
 
 $('scorecardBtn').onclick=()=>{location.href=currentMatch===MATCHES.sabang?'go:card1':'go:card';};
 $('audioBtn').onclick=()=>{location.href='go:commentary';};
