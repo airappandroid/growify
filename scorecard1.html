@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080d19">
-<title>Australia vs New Zealand, 1st Test — Full Scorecard</title>
+<title>Brisbane Heat vs Sydney Sixers, 2nd Match — Full Scorecard</title>
 <style>
 :root{--bg:#080d19;--card:#111a2b;--card2:#18243a;--text:#f5f7ff;--muted:#91a0bb;--accent:#ff8757;--accent2:#ffb184;--green:#4ade80;--yellow:#fbbf24;--line:rgba(255,255,255,.085)}
 *{box-sizing:border-box}
@@ -66,13 +66,13 @@ table.score-table{width:100%;border-collapse:collapse;min-width:310px;font-size:
   <section class="match-card">
     <div class="status-row">
       <span class="dot" id="statusDot"></span>
-      <span id="statusStr">DRAWN</span>
-      <span class="status-sub" id="gameState">· MATCH DRAWN</span>
+      <span id="statusStr">LIVE</span>
+      <span class="status-sub" id="gameState">· T20 MATCH</span>
       <span class="updated-top" id="updatedTop">Syncing...</span>
     </div>
-    <div class="match-title" id="matchTitle">Australia vs New Zealand, 1st Test</div>
-    <div class="match-note" id="matchNote">Match Drawn · Perth Stadium · Auto-refreshes every 2m</div>
-    <div class="banner-note" id="tossBanner">Match Drawn · AUS 379 &amp; 307/6d vs NZ 480</div>
+    <div class="match-title" id="matchTitle">Brisbane Heat vs Sydney Sixers, 2nd Match</div>
+    <div class="match-note" id="matchNote">15 Dec · 1:45 PM IST · Auto-refreshes every 2m</div>
+    <div class="banner-note" id="tossBanner">Syncing live T20 scorecard...</div>
     <div class="teams" id="teamsGrid"></div>
   </section>
 
@@ -126,28 +126,37 @@ table.score-table{width:100%;border-collapse:collapse;min-width:310px;font-size:
 <script>
 (()=>{
 'use strict';
-const MATCH_ID='69e3a4e0a54fc8e6ddf57534',
-MATCH_START_MS=Date.parse('2026-12-09T02:00:00+05:30'),
-MATCH_LABEL='Australia vs New Zealand, 1st Test',
-API_URL='https://cricvoice2.aminurmarch.workers.dev/?matchId=69e3a4e0a54fc8e6ddf57534',
+const MATCH_ID='6a92ffa0cee09946f77bd54e',
+MATCH_START_MS=Date.parse('2026-12-15T13:45:00+05:30'),
+MATCH_LABEL='Brisbane Heat vs Sydney Sixers, 2nd Match',
+API_URL=`https://cricvoice2.aminurmarch.workers.dev/?matchId=${MATCH_ID}`,
 REFRESH_MS=120000,
 $=id=>document.getElementById(id),
 hasVal=v=>v!==undefined&&v!==null&&String(v).trim()!==''&&String(v).trim()!=='—',
 numVal=v=>{const n=Number(v);return Number.isFinite(n)?n:null;},
 esc=v=>hasVal(v)?String(v).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])):'—';
 
-// Manual override: mode = 'auto' | 'live' | 'upcoming' | 'stumps' | 'lunch' | 'tea' | 'drinks' | 'innings_break' | 'drawn' | 'result'
+// Manual override: mode = 'auto' | 'live' | 'upcoming' | 'innings_break' | 'drinks' | 'result'
 const MANUAL_STATUS={
-  mode:'drawn',
-  statusText:'DRAWN',
-  subText:'· MATCH DRAWN',
-  bannerText:'Match Drawn · AUS 379 & 307/6d vs NZ 480 (+206 runs ahead)',
-  matchNote:'Match Drawn · Perth Stadium · Series level 0-0 heading to Adelaide'
+  mode:'auto',
+  statusText:'',
+  subText:'',
+  bannerText:'',
+  matchNote:'15 Dec · 1:45 PM IST · Auto-refreshes every 2m'
 };
 
-const INITIAL_DATA={"statusCode":1,"responseData":{"result":{"_id":"69e3a4e0a54fc8e6ddf57534","innings_batting_order":[{"key":"a_1","runs":379,"run_str":"379/10 in 112.5","run_rate":"3.36","wickets":10,"extras":20,"wide":2,"noball":4,"legbye":13,"bye":1,"penalty":0,"overs":"112.5","fall_of_wickets":["4/1 (T Head, 3.0 ov)","38/2 (M Renshaw, 13.3 ov)","93/3 (S Smith, 28.5 ov)","208/4 (C Green, 57.3 ov)","230/5 (J Inglis, 67.1 ov)","249/6 (A Carey, 73.0 ov)","324/7 (P Cummins, 98.4 ov)","359/8 (M Starc, 105.3 ov)","377/9 (J Clayton, 111.0 ov)","379/10 (C Rocchiccioli, 112.5 ov)"],"totalTime":473,"declare":false,"yet_to_bat":[],"player_batting_order":[{"fullname":"Travis Head","name":"Travis Head","mobileName":"TM Head","playerId":"6210b64edc9ed18aa4b00685","batting":{"dismissed":true,"runs":3,"balls":12,"fours":0,"sixes":0,"strike_rate":25,"out_str":"(c) T Blundell (b) M Henry"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Matt Renshaw","name":"Matt Renshaw","mobileName":"MT Renshaw","playerId":"6210bbb5dc9ed18aa4b013b8","batting":{"dismissed":true,"runs":25,"balls":48,"fours":2,"sixes":1,"strike_rate":52.08,"out_str":"(c) T Blundell (b) N Smith"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Jack Clayton","name":"Jack Clayton","mobileName":"J Clayton","playerId":"61d999f314cc8cbc757d7e4e","batting":{"dismissed":true,"runs":144,"balls":339,"fours":21,"sixes":2,"strike_rate":42.48,"out_str":"(c) G Phillips (b) N Smith"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Steven Smith","name":"Steven Smith","mobileName":"SPD Smith","playerId":"61a8728014cc8cbc7554cba9","batting":{"dismissed":true,"runs":28,"balls":40,"fours":5,"sixes":0,"strike_rate":70,"out_str":"(c) H Nicholls (b) K Jamieson"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Cameron Green","name":"Cameron Green","mobileName":"C Green","playerId":"6210b656dc9ed18aa4b00690","batting":{"dismissed":true,"runs":59,"balls":77,"fours":9,"sixes":0,"strike_rate":76.62,"out_str":"(c) D Mitchell (b) R Ravindra"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Josh Inglis","name":"Josh Inglis","mobileName":"JP Inglis","playerId":"6210bb98dc9ed18aa4b01373","batting":{"dismissed":true,"runs":14,"balls":20,"fours":2,"sixes":0,"strike_rate":70,"out_str":"(c) N Smith (b) R Ravindra"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Alex Carey","name":"Alex Carey","mobileName":"AT Carey","playerId":"6210b65edc9ed18aa4b00699","batting":{"dismissed":true,"runs":9,"balls":22,"fours":1,"sixes":0,"strike_rate":40.91,"out_str":"(b) W O’Rourke"},"isWicketKeeper":true,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Pat Cummins","name":"Pat Cummins","mobileName":"PJ Cummins","playerId":"61a8717414cc8cbc7554c9d6","batting":{"dismissed":true,"runs":51,"balls":79,"fours":8,"sixes":0,"strike_rate":64.56,"out_str":"(c) G Phillips (b) K Jamieson"},"isWicketKeeper":false,"isCaptain":true,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Mitchell Starc","name":"Mitchell Starc","mobileName":"MA Starc","playerId":"6210b669dc9ed18aa4b006ab","batting":{"dismissed":true,"runs":17,"balls":21,"fours":2,"sixes":0,"strike_rate":80.95,"out_str":"(c) D Mitchell (b) R Ravindra"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Corey Rocchiccioli","name":"Corey Rocchiccioli","mobileName":"CJ Rocchiccioli","playerId":"6399971416376ed496cb77b8","batting":{"dismissed":true,"runs":9,"balls":18,"fours":0,"sixes":1,"strike_rate":50,"out_str":"(c) T Latham (b) N Smith"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Scott Boland","name":"Scott Boland","mobileName":"SM Boland","playerId":"6210bafcdc9ed18aa4b01217","batting":{"dismissed":false,"runs":0,"balls":5,"fours":0,"sixes":0,"strike_rate":0,"out_str":""},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false}],"player_bowling_order":[{"fullname":"Matt Henry","name":"Matt Henry","mobileName":"MJ Henry","playerId":"61a86e1d14cc8cbc7554c49d","bowling":{"dots":52,"runs":58,"balls":72,"maiden_overs":3,"wickets":1,"economy":4.83,"overs":"12.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Kyle Jamieson","name":"Kyle Jamieson","mobileName":"KA Jamieson","playerId":"61a871f314cc8cbc7554cab2","bowling":{"dots":94,"runs":74,"balls":126,"maiden_overs":4,"wickets":2,"economy":3.52,"overs":"21.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Nathan Smith","name":"Nathan Smith","mobileName":"NG Smith","playerId":"651d8eab6a580fbe3538e60a","bowling":{"dots":128,"runs":72,"balls":155,"maiden_overs":5,"wickets":3,"economy":2.79,"overs":"25.5"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Will O’Rourke","name":"Will O’Rourke","mobileName":"W O'Rourke","playerId":"651d8e8b6a580fbe3538e492","bowling":{"dots":99,"runs":81,"balls":132,"maiden_overs":3,"wickets":1,"economy":3.68,"overs":"22.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Glenn Phillips","name":"Glenn Phillips","mobileName":"GD Phillips","playerId":"61a86fe414cc8cbc7554c748","bowling":{"dots":49,"runs":36,"balls":72,"maiden_overs":0,"wickets":0,"economy":3,"overs":"12.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Rachin Ravindra","name":"Rachin Ravindra","mobileName":"R Ravindra","playerId":"61515a8429feaf5887339216","bowling":{"dots":97,"runs":44,"balls":120,"maiden_overs":6,"wickets":3,"economy":2.2,"overs":"20.0"},"isImpactPlayer":false,"isConcussionPlayer":false}]},{"key":"b_1","runs":480,"run_str":"480/10 in 168.2","run_rate":"2.85","wickets":10,"extras":19,"wide":1,"noball":5,"legbye":13,"bye":0,"penalty":0,"overs":"168.2","fall_of_wickets":["2/1 (T Latham, 0.3 ov)","141/2 (D Conway, 53.0 ov)","161/3 (W O’Rourke, 66.4 ov)","195/4 (R Ravindra, 81.0 ov)","239/5 (H Nicholls, 97.3 ov)","242/6 (D Mitchell, 99.2 ov)","383/7 (G Phillips, 143.3 ov)","456/8 (N Smith, 163.5 ov)","474/9 (K Jamieson, 166.0 ov)","480/10 (T Blundell, 168.2 ov)"],"totalTime":737,"declare":false,"yet_to_bat":[],"player_batting_order":[{"fullname":"Tom Latham","name":"Tom Latham","mobileName":"TWM Latham","playerId":"61a86e1514cc8cbc7554c495","batting":{"dismissed":true,"runs":2,"balls":3,"fours":0,"sixes":0,"strike_rate":66.67,"out_str":"(c) A Carey (b) M Starc"},"isWicketKeeper":false,"isCaptain":true,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Devon Conway","name":"Devon Conway","mobileName":"DP Conway","playerId":"628cc05b60b528f3d8198954","batting":{"dismissed":true,"runs":68,"balls":156,"fours":8,"sixes":1,"strike_rate":43.59,"out_str":"lbw C Rocchiccioli"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Henry Nicholls","name":"Henry Nicholls","mobileName":"HM Nicholls","playerId":"61a86e0514cc8cbc7554c477","batting":{"dismissed":true,"runs":125,"balls":277,"fours":13,"sixes":0,"strike_rate":45.13,"out_str":"(c) P Cummins (b) C Rocchiccioli"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Will O’Rourke","name":"Will O’Rourke","mobileName":"W O'Rourke","playerId":"651d8e8b6a580fbe3538e492","batting":{"dismissed":true,"runs":3,"balls":46,"fours":0,"sixes":0,"strike_rate":6.52,"out_str":"(c) C Green (b) S Boland"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Rachin Ravindra","name":"Rachin Ravindra","mobileName":"R Ravindra","playerId":"61515a8429feaf5887339216","batting":{"dismissed":true,"runs":12,"balls":51,"fours":1,"sixes":0,"strike_rate":23.53,"out_str":"(c) S Smith (b) M Starc"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Daryl Mitchell","name":"Daryl Mitchell","mobileName":"DJ Mitchell","playerId":"628cc0e360b528f3d8198c1d","batting":{"dismissed":true,"runs":24,"balls":62,"fours":1,"sixes":1,"strike_rate":38.71,"out_str":"st A Carey C Rocchiccioli"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Tom Blundell","name":"Tom Blundell","mobileName":"TA Blundell","playerId":"61a86e1814cc8cbc7554c497","batting":{"dismissed":true,"runs":100,"balls":193,"fours":8,"sixes":1,"strike_rate":51.81,"out_str":"(c) J Clayton (b) S Boland"},"isWicketKeeper":true,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Glenn Phillips","name":"Glenn Phillips","mobileName":"GD Phillips","playerId":"61a86fe414cc8cbc7554c748","batting":{"dismissed":true,"runs":79,"balls":154,"fours":6,"sixes":0,"strike_rate":51.3,"out_str":"(b) C Rocchiccioli"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Nathan Smith","name":"Nathan Smith","mobileName":"NG Smith","playerId":"651d8eab6a580fbe3538e60a","batting":{"dismissed":true,"runs":38,"balls":65,"fours":4,"sixes":0,"strike_rate":58.46,"out_str":"(c) A Carey (b) P Cummins"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Kyle Jamieson","name":"Kyle Jamieson","mobileName":"KA Jamieson","playerId":"61a871f314cc8cbc7554cab2","batting":{"dismissed":true,"runs":10,"balls":7,"fours":2,"sixes":0,"strike_rate":142.86,"out_str":"(c) J Weatherald (b) P Cummins"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Matt Henry","name":"Matt Henry","mobileName":"MJ Henry","playerId":"61a86e1d14cc8cbc7554c49d","batting":{"dismissed":false,"runs":0,"balls":1,"fours":0,"sixes":0,"strike_rate":0,"out_str":""},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false}],"player_bowling_order":[{"fullname":"Mitchell Starc","name":"Mitchell Starc","mobileName":"MA Starc","playerId":"6210b669dc9ed18aa4b006ab","bowling":{"dots":160,"runs":80,"balls":204,"maiden_overs":8,"wickets":2,"economy":2.35,"overs":"34.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Pat Cummins","name":"Pat Cummins","mobileName":"PJ Cummins","playerId":"61a8717414cc8cbc7554c9d6","bowling":{"dots":138,"runs":109,"balls":192,"maiden_overs":5,"wickets":2,"economy":3.41,"overs":"32.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Scott Boland","name":"Scott Boland","mobileName":"SM Boland","playerId":"6210bafcdc9ed18aa4b01217","bowling":{"dots":134,"runs":81,"balls":176,"maiden_overs":5,"wickets":2,"economy":2.76,"overs":"29.2"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Corey Rocchiccioli","name":"Corey Rocchiccioli","mobileName":"CJ Rocchiccioli","playerId":"6399971416376ed496cb77b8","bowling":{"dots":179,"runs":125,"balls":258,"maiden_overs":4,"wickets":4,"economy":2.91,"overs":"43.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Cameron Green","name":"Cameron Green","mobileName":"C Green","playerId":"6210b656dc9ed18aa4b00690","bowling":{"dots":65,"runs":36,"balls":84,"maiden_overs":2,"wickets":0,"economy":2.57,"overs":"14.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Matt Renshaw","name":"Matt Renshaw","mobileName":"MT Renshaw","playerId":"6210bbb5dc9ed18aa4b013b8","bowling":{"dots":43,"runs":14,"balls":54,"maiden_overs":2,"wickets":0,"economy":1.56,"overs":"9.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Travis Head","name":"Travis Head","mobileName":"TM Head","playerId":"6210b64edc9ed18aa4b00685","bowling":{"dots":23,"runs":22,"balls":42,"maiden_overs":0,"wickets":0,"economy":3.14,"overs":"7.0"},"isImpactPlayer":false}]},{"key":"a_2","runs":307,"run_str":"307/6d","run_rate":"2.29","wickets":6,"extras":24,"wide":2,"noball":6,"legbye":4,"bye":12,"penalty":0,"overs":"134.0","fall_of_wickets":["32/1 (T Head, 11.4 ov)","51/2 (M Renshaw, 21.0 ov)","145/3 (S Smith, 47.3 ov)","165/4 (J Clayton, 52.0 ov)","199/5 (J Inglis, 69.2 ov)","255/6 (C Green, 87.3 ov)"],"totalTime":468,"declare":true,"yet_to_bat":[{"name":"Mitchell Starc","playerId":"6210b669dc9ed18aa4b006ab"},{"name":"Corey Rocchiccioli","playerId":"6399971416376ed496cb77b8"},{"name":"Scott Boland","playerId":"6210bafcdc9ed18aa4b01217"}],"player_batting_order":[{"fullname":"Travis Head","name":"Travis Head","mobileName":"TM Head","playerId":"6210b64edc9ed18aa4b00685","batting":{"dismissed":true,"runs":24,"balls":39,"fours":3,"sixes":0,"strike_rate":61.54,"out_str":"(c) T Latham (b) W O’Rourke"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Matt Renshaw","name":"Matt Renshaw","mobileName":"MT Renshaw","playerId":"6210bbb5dc9ed18aa4b013b8","batting":{"dismissed":true,"runs":15,"balls":60,"fours":1,"sixes":1,"strike_rate":25,"out_str":"(b) K Jamieson"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Jack Clayton","name":"Jack Clayton","mobileName":"J Clayton","playerId":"61d999f314cc8cbc757d7e4e","batting":{"dismissed":true,"runs":65,"balls":133,"fours":9,"sixes":0,"strike_rate":48.87,"out_str":"(c) D Foxcroft (b) W O’Rourke"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Steven Smith","name":"Steven Smith","mobileName":"SPD Smith","playerId":"61a8728014cc8cbc7554cba9","batting":{"dismissed":true,"runs":44,"balls":72,"fours":5,"sixes":0,"strike_rate":61.11,"out_str":"(b) W O’Rourke"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Cameron Green","name":"Cameron Green","mobileName":"C Green","playerId":"6210b656dc9ed18aa4b00690","batting":{"dismissed":true,"runs":48,"balls":107,"fours":6,"sixes":0,"strike_rate":44.86,"out_str":"(c) T Latham (b) W O’Rourke"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Josh Inglis","name":"Josh Inglis","mobileName":"JP Inglis","playerId":"6210bb98dc9ed18aa4b01373","batting":{"dismissed":true,"runs":11,"balls":53,"fours":2,"sixes":0,"strike_rate":20.75,"out_str":"(c) W Young (b) W O’Rourke"},"isWicketKeeper":false,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Alex Carey","name":"Alex Carey","mobileName":"AT Carey","playerId":"6210b65edc9ed18aa4b00699","batting":{"dismissed":false,"runs":58,"balls":145,"fours":4,"sixes":0,"strike_rate":40,"out_str":""},"isWicketKeeper":true,"isCaptain":false,"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Pat Cummins","name":"Pat Cummins","mobileName":"PJ Cummins","playerId":"61a8717414cc8cbc7554c9d6","batting":{"dismissed":false,"runs":14,"balls":96,"fours":0,"sixes":4,"strike_rate":14.58,"out_str":""},"isWicketKeeper":false,"isCaptain":true,"isImpactPlayer":false,"isConcussionPlayer":false}],"player_bowling_order":[{"fullname":"Kyle Jamieson","name":"Kyle Jamieson","mobileName":"KA Jamieson","playerId":"61a871f314cc8cbc7554cab2","bowling":{"dots":104,"runs":64,"balls":132,"maiden_overs":5,"wickets":1,"economy":2.91,"overs":"22.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Nathan Smith","name":"Nathan Smith","mobileName":"NG Smith","playerId":"651d8eab6a580fbe3538e60a","bowling":{"dots":120,"runs":58,"balls":144,"maiden_overs":6,"wickets":0,"economy":2.42,"overs":"24.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Will O’Rourke","name":"Will O’Rourke","mobileName":"W O'Rourke","playerId":"651d8e8b6a580fbe3538e492","bowling":{"dots":109,"runs":44,"balls":132,"maiden_overs":9,"wickets":5,"economy":2,"overs":"22.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Rachin Ravindra","name":"Rachin Ravindra","mobileName":"R Ravindra","playerId":"61515a8429feaf5887339216","bowling":{"dots":77,"runs":53,"balls":114,"maiden_overs":1,"wickets":0,"economy":2.79,"overs":"19.0"},"isImpactPlayer":false,"isConcussionPlayer":false},{"fullname":"Glenn Phillips","name":"Glenn Phillips","mobileName":"GD Phillips","playerId":"61a86fe414cc8cbc7554c748","bowling":{"dots":117,"runs":51,"balls":150,"maiden_overs":6,"wickets":0,"economy":2.04,"overs":"25.0"},"isImpactPlayer":false,"isConcussionPlayer":false}]}]}}}
+const INITIAL_DATA={
+  statusCode:1,
+  responseData:{
+    result:{
+      _id:MATCH_ID,
+      title:MATCH_LABEL,
+      innings_batting_order:[]
+    }
+  }
+};
 
-let busy=false,latestPayload=INITIAL_DATA,latestStamp='',selectedInnIndex=null,userPickedInn=false,isUpcomingState=false;
+let busy=false,latestPayload=INITIAL_DATA,latestStamp='',selectedInnIndex=null,userPickedInn=false,isUpcomingState=false,latestChaseLine='Brisbane Heat vs Sydney Sixers · T20';
 
 function pad2(n){return String(Math.max(0,Math.floor(n))).padStart(2,'0');}
 
@@ -169,11 +178,12 @@ function tickCountdown(){
   if(!isUpcomingState)return;
   const diff=MATCH_START_MS-Date.now();
   if(diff>0){
-    setBadge('var(--yellow)','UPCOMING','· 1ST TEST');
-    $('tossBanner').textContent=MANUAL_STATUS.bannerText||`STARTS IN ${formatCountdown(diff)}`;
+    setBadge('var(--yellow)','UPCOMING','· 15 DEC · 1:45 PM IST');
+    $('tossBanner').textContent=MANUAL_STATUS.bannerText||`STARTS IN ${formatCountdown(diff)} (15 Dec, 1:45 PM IST)`;
   }else{
-    setBadge('var(--green)','LIVE','· 1ST TEST');
-    $('tossBanner').textContent=MANUAL_STATUS.bannerText||'Australia vs New Zealand 1st Test live · Syncing scorecard...';
+    isUpcomingState=false;
+    setBadge('var(--green)','LIVE','· 2ND MATCH · T20');
+    $('tossBanner').textContent=MANUAL_STATUS.bannerText||latestChaseLine;
   }
 }
 
@@ -189,10 +199,10 @@ function extractResult(payload){
 
 function teamMetaFromKey(key){
   const k=String(key||'').toLowerCase().trim();
-  if(k.startsWith('b_')||k.includes('nz')||k.includes('new zealand')||k.includes('blackcaps')){
-    return {bat:'New Zealand',short:'NZ',bowl:'Australia',bowlShort:'AUS'};
+  if(k.startsWith('b_')||k.includes('six')||k.includes('sydney')||k.includes('ss')){
+    return {bat:'Sydney Sixers',short:'SIX',bowl:'Brisbane Heat',bowlShort:'HEA'};
   }
-  return {bat:'Australia',short:'AUS',bowl:'New Zealand',bowlShort:'NZ'};
+  return {bat:'Brisbane Heat',short:'HEA',bowl:'Sydney Sixers',bowlShort:'SIX'};
 }
 
 function inningNumber(inn,idx){
@@ -218,7 +228,8 @@ function oversToBalls(ov){
 function isInningsCompleted(inn){
   if(!inn||typeof inn!=='object')return false;
   const w=numVal(inn.wickets);
-  return (w!==null&&w>=10)||Boolean(inn.declared)||Boolean(inn.declare)||Boolean(inn.is_completed);
+  const balls=oversToBalls(inn.overs);
+  return (w!==null&&w>=10)||(balls!==null&&balls>=120)||Boolean(inn.declared)||Boolean(inn.declare)||Boolean(inn.is_completed);
 }
 
 function hasStartedInnings(inn){
@@ -254,69 +265,68 @@ function formatInnScore(inn){
   return 'Yet to bat';
 }
 
-function calculateScorecardSummary(innList,currentInn){
+function calculateT20ChaseSummary(innList,currentInn){
   if(!Array.isArray(innList)||innList.length===0){
-    return {ausTotal:0,nzTotal:0,diff:0,leadText:'',trailText:'',currentSide:'AUS'};
+    return {heaScore:'—',sixScore:'—',statusLine:'Match starts 15 Dec, 1:45 PM IST'};
   }
-  const totals={AUS:0,NZ:0};
-  innList.forEach(item=>{
-    if(!hasStartedInnings(item))return;
-    const m=teamMetaFromKey(item.key);
-    const runs=numVal(item.runs);
-    if(runs!==null)totals[m.short]=(totals[m.short]||0)+runs;
-  });
-  const diff=totals.AUS-totals.NZ;
-  const currMeta=teamMetaFromKey(currentInn?.key);
-  let leadText='';
-  let trailText='';
-  if(diff>0){
-    leadText=`AUS lead by ${diff} runs`;
-    trailText=`NZ trail by ${diff} runs`;
-  }else if(diff<0){
-    const absDiff=Math.abs(diff);
-    leadText=`NZ lead by ${absDiff} runs`;
-    trailText=`AUS trail by ${absDiff} runs`;
+  const firstInn=innList[0];
+  const secondInn=innList[1];
+  const firstMeta=teamMetaFromKey(firstInn?.key);
+  const firstRuns=numVal(firstInn?.runs);
+  const secondRuns=numVal(secondInn?.runs);
+  const secondBalls=oversToBalls(secondInn?.overs);
+  const secondWkts=numVal(secondInn?.wickets);
+
+  let statusLine='';
+  if(secondInn&&hasStartedInnings(secondInn)&&firstRuns!==null&&secondRuns!==null){
+    const target=firstRuns+1;
+    const needed=target-secondRuns;
+    const ballsRem=secondBalls!==null?Math.max(0,120-secondBalls):null;
+    const wktsRem=secondWkts!==null?Math.max(0,10-secondWkts):null;
+    if(needed<=0){
+      statusLine=`${teamMetaFromKey(secondInn.key).bat} win by ${wktsRem??0} wickets`;
+    }else if(isInningsCompleted(secondInn)){
+      statusLine=`${firstMeta.bat} win by ${firstRuns-secondRuns} runs`;
+    }else{
+      statusLine=`Target ${target} · Need ${needed}${ballsRem!==null?` off ${ballsRem} balls`:''}`;
+    }
+  }else if(firstInn&&hasStartedInnings(firstInn)){
+    const crr=hasVal(firstInn.run_rate)?`CRR ${firstInn.run_rate}`:'';
+    statusLine=[`${firstMeta.short} ${formatInnScore(firstInn)}`,crr].filter(Boolean).join(' · ');
   }else{
-    leadText=`${currMeta.short} level on aggregate runs`;
-    trailText=`Scores level (${totals.AUS} all)`;
+    statusLine='Brisbane Heat vs Sydney Sixers · T20';
   }
+
+  const heaInn=innList.find(x=>teamMetaFromKey(x.key).short==='HEA');
+  const sixInn=innList.find(x=>teamMetaFromKey(x.key).short==='SIX');
   return {
-    ausTotal:totals.AUS,
-    nzTotal:totals.NZ,
-    diff,
-    leadText,
-    trailText,
-    currentSide:currMeta.short
+    heaScore:heaInn&&hasStartedInnings(heaInn)?formatInnScore(heaInn):'Yet to bat',
+    sixScore:sixInn&&hasStartedInnings(sixInn)?formatInnScore(sixInn):'Yet to bat',
+    statusLine,
+    currMeta:teamMetaFromKey(currentInn?.key)
   };
 }
 
 function applyManualStatus(summary,currentInn,selectedInn,selectedIdx,innList,isUpcoming){
   const mode=String(MANUAL_STATUS.mode||'auto').toLowerCase();
-  const currMeta=teamMetaFromKey(currentInn?.key);
   const selMeta=teamMetaFromKey(selectedInn?.key);
-  const rrPart=hasVal(currentInn?.run_rate)?`CRR: ${currentInn.run_rate}`:'';
-  const scorePart=hasVal(currentInn?.run_str)?`${currMeta.short} ${currentInn.run_str}`:'Live scorecard feed';
-  const autoBanner=[scorePart,rrPart,summary.leadText].filter(Boolean).join(' · ');
+  latestChaseLine=summary.statusLine||'Brisbane Heat vs Sydney Sixers · T20';
   const autoNote=innList.length
-    ?`Viewing ${inningLabel(selectedInn,selectedIdx)} · ${selMeta.bat} vs ${selMeta.bowl} · ${summary.leadText}`
-    :'Test Match · Full Scorecard · Auto-refreshes every 2m';
+    ?`Viewing ${inningLabel(selectedInn,selectedIdx)} · ${selMeta.bat} vs ${selMeta.bowl} · ${summary.statusLine}`
+    :'15 Dec · 1:45 PM IST · Auto-refreshes every 2m';
 
-  if(mode==='upcoming' || (mode==='auto' && isUpcoming)){
+  if(mode==='upcoming' || (mode==='auto' && isUpcoming && Date.now()<MATCH_START_MS)){
     isUpcomingState=true;
     tickCountdown();
-    $('matchNote').textContent=MANUAL_STATUS.matchNote||'Test Match · Full Scorecard · Auto-refreshes every 2m';
+    $('matchNote').textContent=MANUAL_STATUS.matchNote||'15 Dec · 1:45 PM IST · Auto-refreshes every 2m';
     return;
   }
 
   isUpcomingState=false;
   const presets={
-    live:{color:'var(--green)',str:'LIVE',sub:currentInn?.key?`· ${String(currentInn.key).toUpperCase()} · CURRENT`:'· CURRENT INNINGS'},
-    stumps:{color:'var(--yellow)',str:'STUMPS',sub:'· DAY PLAY ENDED'},
-    lunch:{color:'var(--yellow)',str:'LUNCH',sub:'· SESSION BREAK'},
-    tea:{color:'var(--yellow)',str:'TEA',sub:'· SESSION BREAK'},
-    drinks:{color:'var(--yellow)',str:'DRINKS',sub:'· SHORT BREAK'},
-    innings_break:{color:'var(--accent2)',str:'INNINGS BREAK',sub:'· CHANGE OF INNINGS'},
-    drawn:{color:'var(--yellow)',str:'DRAWN',sub:'· MATCH DRAWN'},
+    live:{color:'var(--green)',str:'LIVE',sub:currentInn?.key?`· ${String(currentInn.key).toUpperCase()} · T20`:'· T20 MATCH'},
+    innings_break:{color:'var(--accent2)',str:'INNINGS BREAK',sub:'· T20 INTERVAL'},
+    drinks:{color:'var(--yellow)',str:'DRINKS',sub:'· T20 BREAK'},
     result:{color:'var(--green)',str:'RESULT',sub:'· MATCH COMPLETED'}
   };
   const activePreset=presets[mode]||presets.live;
@@ -326,7 +336,7 @@ function applyManualStatus(summary,currentInn,selectedInn,selectedIdx,innList,is
     MANUAL_STATUS.subText||activePreset.sub
   );
   $('matchNote').textContent=MANUAL_STATUS.matchNote||autoNote;
-  $('tossBanner').textContent=MANUAL_STATUS.bannerText||autoBanner;
+  $('tossBanner').textContent=MANUAL_STATUS.bannerText||summary.statusLine;
 }
 
 function renderTeamsOverview(innList,currentIdx,isUpcoming,summary){
@@ -334,56 +344,46 @@ function renderTeamsOverview(innList,currentIdx,isUpcoming,summary){
   if(!Array.isArray(innList)||innList.length===0){
     grid.innerHTML=`
       <div class="team-box">
-        <div class="team-name">Australia (AUS)</div>
-        <div class="team-role">${isUpcoming?'SCHEDULED':'SYNCING'}</div>
+        <div class="team-name">Brisbane Heat (HEA)</div>
+        <div class="team-role">${isUpcoming?'15 DEC · 1:45 PM IST':'SYNCING'}</div>
         <div class="team-score">—</div>
       </div>
       <div class="team-box">
-        <div class="team-name">New Zealand (NZ)</div>
-        <div class="team-role">${isUpcoming?'SCHEDULED':'SYNCING'}</div>
+        <div class="team-name">Sydney Sixers (SIX)</div>
+        <div class="team-role">${isUpcoming?'15 DEC · 1:45 PM IST':'SYNCING'}</div>
         <div class="team-score">—</div>
       </div>
     `;
     return;
   }
 
-  const byTeam={AUS:[],NZ:[]};
+  const byShort={HEA:null,SIX:null};
   innList.forEach((inn,idx)=>{
     const m=teamMetaFromKey(inn.key);
-    byTeam[m.short].push({
-      inn,
-      idx,
-      num:inningNumber(inn,idx),
-      isCurrent:idx===currentIdx,
-      hasData:hasStartedInnings(inn),
-      completed:isInningsCompleted(inn)
-    });
+    byShort[m.short]={inn,idx,isCurrent:idx===currentIdx,hasData:hasStartedInnings(inn),completed:isInningsCompleted(inn)};
   });
 
-  grid.innerHTML=['AUS','NZ'].map(code=>{
-    const name=code==='AUS'?'Australia (AUS)':'New Zealand (NZ)';
-    const entries=byTeam[code]||[];
-    const activeEntry=entries.find(e=>e.isCurrent)||entries.slice().reverse().find(e=>e.hasData);
-    if(!activeEntry){
+  const isFinalMode=String(MANUAL_STATUS.mode||'').toLowerCase()==='result';
+  grid.innerHTML=[
+    {code:'HEA',label:'Brisbane Heat (HEA)'},
+    {code:'SIX',label:'Sydney Sixers (SIX)'}
+  ].map(item=>{
+    const entry=byShort[item.code];
+    if(!entry||!entry.hasData){
       return `<div class="team-box">
-        <div class="team-name">${name}</div>
+        <div class="team-name">${item.label}</div>
         <div class="team-role">YET TO BAT</div>
         <div class="team-score">—</div>
-        <div class="team-sub">Awaiting innings</div>
+        <div class="team-sub">Awaiting T20 innings</div>
       </div>`;
     }
-    const isFinalMode=['drawn','result'].includes(String(MANUAL_STATUS.mode||'').toLowerCase());
-    const roleText=isFinalMode
-      ?'MATCH DRAWN'
-      :(activeEntry.isCurrent?'BATTING':(activeEntry.completed?'INNINGS DONE':'FIELDING'));
-    const scoreLines=entries.filter(e=>e.hasData).map(e=>`Inn ${e.num}: ${formatInnScore(e.inn)}`).join(' · ');
-    const aggText=`Agg: ${code==='AUS'?summary.ausTotal:summary.nzTotal}`;
-    const rrText=hasVal(activeEntry.inn.run_rate)?`RR ${activeEntry.inn.run_rate}`:'';
-    return `<div class="team-box${activeEntry.isCurrent&&!isFinalMode?' active-bat':''}">
-      <div class="team-name">${name}</div>
+    const roleText=isFinalMode?'COMPLETED':(entry.isCurrent?'BATTING':(entry.completed?'INNINGS DONE':'FIELDING'));
+    const rrText=hasVal(entry.inn.run_rate)?`CRR ${entry.inn.run_rate}`:'';
+    return `<div class="team-box${entry.isCurrent&&!isFinalMode?' active-bat':''}">
+      <div class="team-name">${item.label}</div>
       <div class="team-role">${roleText}</div>
-      <div class="team-score">${esc(activeEntry.inn.run_str||formatInnScore(activeEntry.inn))}</div>
-      <div class="team-sub">${esc([scoreLines,aggText,rrText].filter(Boolean).join(' · '))}</div>
+      <div class="team-score">${esc(entry.inn.run_str||formatInnScore(entry.inn))}</div>
+      <div class="team-sub">${esc(rrText||'T20 Innings')}</div>
     </div>`;
   }).join('');
 }
@@ -391,20 +391,20 @@ function renderTeamsOverview(innList,currentIdx,isUpcoming,summary){
 function renderAllInningsList(innList,activeIdx,currentIdx){
   $('allInnCount').textContent=`${innList.length} ${innList.length===1?'Innings':'Innings'}`;
   if(!innList.length){
-    $('allInnList').innerHTML=`<div class="inn-row"><div class="inn-row-title" style="color:var(--muted)">No innings data available yet</div></div>`;
+    $('allInnList').innerHTML=`<div class="inn-row"><div class="inn-row-title" style="color:var(--muted)">No T20 innings data available yet</div></div>`;
     return;
   }
-  const isFinalMode=['drawn','result'].includes(String(MANUAL_STATUS.mode||'').toLowerCase());
+  const isFinalMode=String(MANUAL_STATUS.mode||'').toLowerCase()==='result';
   $('allInnList').innerHTML=innList.map((inn,i)=>{
     const label=inningLabel(inn,i);
     const isLive=!isFinalMode&&i===currentIdx&&hasStartedInnings(inn)&&!isInningsCompleted(inn);
     const rr=hasVal(inn.run_rate)?`RR ${inn.run_rate}`:'';
     const wkts=Array.isArray(inn.fall_of_wickets)?inn.fall_of_wickets.length:0;
-    const subParts=[rr,wkts?`${wkts} wkts`:'',hasVal(inn.totalTime)&&Number(inn.totalTime)>0?`${inn.totalTime}m`:''].filter(Boolean).join(' · ');
+    const subParts=[rr,wkts?`${wkts} wkts`:''].filter(Boolean).join(' · ');
     return `<div class="inn-row${i===activeIdx?' selected':''}" data-idx="${i}">
       <div>
         <div class="inn-row-title">${esc(label)}${isLive?' · LIVE':''}</div>
-        <div class="inn-row-sub">${esc(subParts||'Tap to view full scorecard')}</div>
+        <div class="inn-row-sub">${esc(subParts||'Tap to view innings scorecard')}</div>
       </div>
       <div class="inn-row-score">${esc(formatInnScore(inn))}</div>
     </div>`;
@@ -438,7 +438,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   const hasScoreData=innList.some(item=>hasStartedInnings(item));
   const beforeStart=Date.now()<MATCH_START_MS;
   const upcomingFlag=!hasScoreData&&(beforeStart||innList.length===0);
-  const summary=calculateScorecardSummary(innList,currentInn);
+  const summary=calculateT20ChaseSummary(innList,currentInn);
 
   $('matchTitle').textContent=title;
   applyManualStatus(summary,currentInn,inn,selectedInnIndex,innList,upcomingFlag);
@@ -463,7 +463,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td>${esc(b.sixes)}</td>
       <td>${esc(b.strike_rate)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'1st Test scorecard awaiting live feed':'No batting data yet for this innings'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'Starts 15 Dec, 1:45 PM IST · Awaiting live feed':'No batting data yet for this innings'}</td></tr>`;
 
   const bowls=Array.isArray(inn.player_bowling_order)?inn.player_bowling_order:(Array.isArray(inn.bowlers)?inn.bowlers:[]);
   $('bowlBody').innerHTML=bowls.length?bowls.map(p=>{
@@ -476,7 +476,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td><strong>${esc(bw.wickets)}</strong></td>
       <td>${esc(bw.economy??bw.econ)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'1st Test scorecard awaiting live feed':'No bowling data yet for this innings'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'Starts 15 Dec, 1:45 PM IST · Awaiting live feed':'No bowling data yet for this innings'}</td></tr>`;
 
   $('inningTitle').textContent=(innList.length?inningLabel(inn,selectedInnIndex):'Innings')+' Summary';
   $('inningScore').textContent=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'—'}`:'—');
@@ -486,7 +486,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
     <div class="metric"><div class="metric-label">Score &amp; Overs</div><div class="metric-val">${esc(formatInnScore(inn))}</div></div>
     <div class="metric"><div class="metric-label">Run Rate</div><div class="metric-val">${esc(inn.run_rate)}</div></div>
     <div class="metric"><div class="metric-label">Extras</div><div class="metric-val">${esc(extrasDetail)}</div></div>
-    <div class="metric"><div class="metric-label">Match Aggregate</div><div class="metric-val">${esc(`AUS ${summary.ausTotal} · NZ ${summary.nzTotal} (${summary.leadText||'—'})`)}</div></div>
+    <div class="metric"><div class="metric-label">Match State</div><div class="metric-val">${esc(summary.statusLine)}</div></div>
   `;
 
   const fow=Array.isArray(inn.fall_of_wickets)?inn.fall_of_wickets.filter(Boolean):[];
@@ -494,7 +494,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   const infoBlocks=[];
   if(fow.length)infoBlocks.push(`<div><strong>Fall of Wickets:</strong><div class="chips">${fow.map(w=>`<span class="chip">${esc(w)}</span>`).join('')}</div></div>`);
   if(ytb.length)infoBlocks.push(`<div><strong>Yet to Bat:</strong> ${esc(ytb.join(', '))}</div>`);
-  $('extraInfo').innerHTML=infoBlocks.join('<div style="height:10px"></div>')||`<div><strong>Status:</strong> ${isUpcomingState?'1st Test scorecard awaiting live feed':'Full scorecard synced'}</div>`;
+  $('extraInfo').innerHTML=infoBlocks.join('<div style="height:10px"></div>')||`<div><strong>Start Time:</strong> 15 Dec 2026, 1:45 PM IST · Auto-refreshes every 2m</div>`;
 
   renderAllInningsList(innList,selectedInnIndex,currentIdx);
 
