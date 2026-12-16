@@ -3,21 +3,21 @@
     "id": "hindi",
     "tabTitle": "Hindi",
     "name": "AIR Hindi Samachar",
-    "time": "15 DEC • 9:00 PM",
-    "streamUrl": "https://newsonair.gov.in/wp-content/uploads/2026/12/Samachar-Sandhya-20455-2100.mp3"
+    "time": "16 DEC • 9:00 PM",
+    "streamUrl": "https://newsonair.gov.in/wp-content/uploads/2026/12/Samachar-Sandhya-2045-2100-11.mp3"
   },
   {
     "id": "english",
     "tabTitle": "English",
     "name": "AIR English News",
-    "time": "15 DEC • 9:00 PM",
-    "streamUrl": "https://newsonair.gov.in/wp-content/uploads/2026/12/News-At-Nine-5.mp3"
+    "time": "16 DEC • 9:00 PM",
+    "streamUrl": "https://newsonair.gov.in/wp-content/uploads/2026/12/News-At-Nine-2100-2115-5.mp3"
   },
   {
     "id": "bbc",
     "tabTitle": "BBC",
     "name": "BBC Hindi Dinbhar",
-    "time": "15 DEC • 9:00 PM",
-    "streamUrl": "https://aod-dash-ww-live.akamaized.net/usp/auth/vod/piff_abr_full_audio/2235bc-p0ptcw3h/vf_p0ptcw3h_36bb423d-19ac-4865-bcea-0e1b03c271bb.ism/dash/vf_p0ptcw3h_36bb423d-19ac-4865-bcea-0e1b03c271bb-audio_eng_1=96000-7.m3u8"
+    "time": "16 DEC • 9:00 PM",
+    "streamUrl": "https://aod-dash-ww.live.cf.md.bbci.co.uk/usp/auth/vod/piff_abr_full_audio/69e5f9-p0ptkq9v/vf_p0ptkq9v_3fbdd1ba-ef46-4628-87df-3b00d703f26a.ism/dash/vf_p0ptkq9v_3fbdd1ba-ef46-4628-87df-3b00d703f26a-audio_eng_1=96000-6.m3u8"
   }
 ]
