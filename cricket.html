@@ -97,7 +97,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   </div>
   <div class="match-switch" role="group" aria-label="Select match">
     <button type="button" id="matchSABANG" class="active" aria-pressed="true">🇮🇳 India vs Sri Lanka</button>
-    <button type="button" id="matchBHSS" aria-pressed="false">🔥 Brisbane Heat vs Sydney Sixers</button>
+    <button type="button" id="matchBHSS" aria-pressed="false">⚡ Sydney Thunder vs Adelaide Strikers</button>
   </div>
 </header>
 
@@ -133,8 +133,8 @@ For privacy questions, contact the app developer: aminurmarch4@gmail.com</p>
 (function(){
 'use strict';
 
-// 15 Dec 2026, 1:45 PM IST (+05:30)
-const BHSS_START_MS = Date.parse('2026-12-15T13:45:00+05:30');
+// 16 Dec 2026, 1:45 PM IST (+05:30)
+const STAS_START_MS = Date.parse('2026-12-16T13:45:00+05:30');
 
 const MATCHES={
   sabang:{
@@ -147,13 +147,13 @@ const MATCHES={
     startTimeMs: null
   },
   bhss:{
-    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ffa0cee09946f77bd54e',
-    id:'6a92ffa0cee09946f77bd54e',
-    name:'Brisbane Heat vs Sydney Sixers, 2nd Match',
-    team1:{flag:'🔥',name:'Brisbane Heat',code:'BH'},
-    team2:{flag:'🟣',name:'Sydney Sixers',code:'SS'},
-    fallback:'BRISBANE HEAT vs SYDNEY SIXERS · 2nd Match · 15 DEC, 1:45 PM IST',
-    startTimeMs: BHSS_START_MS
+    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff97cee09946f77bd547',
+    id:'6a92ff97cee09946f77bd547',
+    name:'Sydney Thunder vs Adelaide Strikers',
+    team1:{flag:'⚡',name:'Sydney Thunder',code:'THU'},
+    team2:{flag:'🔵',name:'Adelaide Strikers',code:'STR'},
+    fallback:'SYDNEY THUNDER vs ADELAIDE STRIKERS · BBL · 16 DEC, 1:45 PM IST',
+    startTimeMs: STAS_START_MS
   }
 };
 const REFRESH_MS=2 * 60 * 1000;
