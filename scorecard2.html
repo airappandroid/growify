@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080d19">
-<title>India vs Sri Lanka, 1st ODI — Live Scorecard</title>
+<title>India vs Sri Lanka, 2nd ODI — Live Scorecard</title>
 <style>
 :root{--bg:#080d19;--card:#111a2b;--card2:#18243a;--text:#f5f7ff;--muted:#91a0bb;--accent:#ff8757;--accent2:#ffb184;--green:#4ade80;--yellow:#fbbf24;--line:rgba(255,255,255,.085)}
 *{box-sizing:border-box}
@@ -63,7 +63,7 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
       <span class="updated-top" id="updatedTop">Syncing...</span>
     </div>
     <div class="match-title" id="matchTitle">India vs Sri Lanka, 2nd ODI</div>
-    <div class="match-note" id="matchNote">1st ODI · Live Scorecard</div>
+    <div class="match-note" id="matchNote">2nd ODI · Live Scorecard</div>
     <div class="banner-note" id="tossBanner"></div>
     <div class="teams" id="teamsGrid"></div>
   </section>
@@ -111,7 +111,7 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
 (()=>{
 'use strict';
 const MATCH_ID='6a9670e8474dc1787d3e8c66',
-MATCH_LABEL='India vs Sri Lanka, 1st ODI',
+MATCH_LABEL='India vs Sri Lanka, 2nd ODI',
 API_URL=`https://cricvoice2.aminurmarch.workers.dev/?matchId=${MATCH_ID}`,
 REFRESH_MS=120000,
 $=id=>document.getElementById(id),
@@ -164,7 +164,7 @@ function isSriLankaInning(inn,idx=0,innList=[]){
   const slCount=bats.filter(p=>SL_PLAYERS.has(String(p?.fullname||p?.name||p?.mobileName||'').toLowerCase().trim())).length;
   if(slCount>0)return true;
 
-  // In this 1st ODI, India batted 1st (340 all out) and Sri Lanka bats 2nd.
+  // In this 2nd ODI, India bats 1st and Sri Lanka bats 2nd.
   if(k.includes('2')||k.includes('b_')||idx>0||(Array.isArray(innList)&&innList.length>=2&&idx===innList.length-1)){
     return true;
   }
@@ -233,7 +233,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   $('matchTitle').textContent=title;
   $('matchNote').textContent=innList.length>0
     ?`${inningLabel(inn,selectedInnIndex,innList)} · ${meta.bat} batting vs ${meta.bowl}`
-    :'1st ODI · Live Scorecard';
+    :'2nd ODI · Live Scorecard';
 
   const bannerParts=[];
   if(hasVal(statusNote))bannerParts.push(statusNote);
@@ -244,7 +244,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   const batScoreText=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'0'}`:'—');
   $('teamsGrid').innerHTML=`
     <div class="team-box">
-      <div class="team-head"><div><div class="team-name">${esc(meta.bat)}</div><div class="team-role">BATTING · 1ST ODI</div></div></div>
+      <div class="team-head"><div><div class="team-name">${esc(meta.bat)}</div><div class="team-role">BATTING · 2ND ODI</div></div></div>
       <div class="team-score">${esc(batScoreText)}</div>
     </div>
   `;
