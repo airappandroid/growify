@@ -499,35 +499,35 @@ function getUKDateTime() {
     return { year, month, day, minutesNow: hour * 60 + minute };
 }
 
-// BBC Radio 5 Sports Extra Schedule (Wed, 16 Dec 2026 | UK Time)
+// BBC Radio 5 Sports Extra Schedule (Thu, 17 Dec 2026 | UK Time)
 const EVENTS_CONFIG = [
     {
         sport: "CRICKET",
         program: "Big Bash League 2026",
-        title: "Sydney Thunder v Adelaide Strikers",
-        timeDisplay: "8:00 AM",
-        dateDisplay: "Wed, 16 Dec",
+        title: "Hobart Hurricanes v Brisbane Heat",
+        timeDisplay: "8:10 AM",
+        dateDisplay: "Thu, 17 Dec",
         year: 2026,
         month: 12,
-        day: 16,
-        startMin: 480,
-        endMin: 720
+        day: 17,
+        startMin: 490,
+        endMin: 730
     },
     {
         sport: "FOOTBALL",
-        program: "EFL Cup Football",
-        title: "Crystal Palace v Sunderland",
-        timeDisplay: "7:25 PM",
-        dateDisplay: "Wed, 16 Dec",
+        program: "Sportsound: Conference League",
+        title: "Pafos v Hearts",
+        timeDisplay: "7:05 PM",
+        dateDisplay: "Thu, 17 Dec",
         year: 2026,
         month: 12,
-        day: 16,
-        startMin: 1165,
-        endMin: 1305
+        day: 17,
+        startMin: 1145,
+        endMin: 1285
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff97cee09946f77bd547";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff98cee09946f77bd548";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
