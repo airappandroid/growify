@@ -97,7 +97,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   </div>
   <div class="match-switch" role="group" aria-label="Select match">
     <button type="button" id="matchSABANG" class="active" aria-pressed="true">🇮🇳 India vs Sri Lanka</button>
-    <button type="button" id="matchBHSS" aria-pressed="false">⚡ Hobart Hurricanes vs Brisbane Heat</button>
+    <button type="button" id="matchBHSS" aria-pressed="false">⭐ Melbourne Stars vs Adelaide Strikers</button>
   </div>
 </header>
 
@@ -133,9 +133,9 @@ For privacy questions, contact the app developer: aminurmarch4@gmail.com</p>
 (function(){
 'use strict';
 
-// 16 Dec & 17 Dec 2026 IST (+05:30)
+// 16 Dec & 18 Dec 2026 IST (+05:30)
 const IND_SL_2ND_ODI_START_MS = Date.parse('2026-12-16T14:00:00+05:30');
-const HUR_HEA_4TH_MATCH_START_MS = Date.parse('2026-12-17T13:45:00+05:30');
+const STA_STR_5TH_MATCH_START_MS = Date.parse('2026-12-18T13:45:00+05:30');
 
 const MATCHES={
   sabang:{
@@ -148,13 +148,13 @@ const MATCHES={
     startTimeMs: IND_SL_2ND_ODI_START_MS
   },
   bhss:{
-    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff98cee09946f77bd548',
-    id:'6a92ff98cee09946f77bd548',
-    name:'Hobart Hurricanes vs Brisbane Heat, 4th Match',
-    team1:{flag:'⚡',name:'Hobart Hurricanes',code:'HUR'},
-    team2:{flag:'🔥',name:'Brisbane Heat',code:'HEA'},
-    fallback:'HOBART HURRICANES vs BRISBANE HEAT · 4TH MATCH · 17 DEC, 1:45 PM IST',
-    startTimeMs: HUR_HEA_4TH_MATCH_START_MS
+    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff7ccee09946f77bd533',
+    id:'6a92ff7ccee09946f77bd533',
+    name:'Melbourne Stars vs Adelaide Strikers, 5th Match',
+    team1:{flag:'⭐',name:'Melbourne Stars',code:'STA'},
+    team2:{flag:'⚡',name:'Adelaide Strikers',code:'STR'},
+    fallback:'MELBOURNE STARS vs ADELAIDE STRIKERS · 5TH MATCH · 18 DEC, 1:45 PM IST',
+    startTimeMs: STA_STR_5TH_MATCH_START_MS
   }
 };
 const REFRESH_MS=2 * 60 * 1000;
