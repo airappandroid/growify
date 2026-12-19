@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080d19">
-<title>Melbourne Stars vs Adelaide Strikers — Full Scorecard</title>
+<title>Sydney Thunder vs Sydney Sixers — Full Scorecard</title>
 <style>
 :root{--bg:#080d19;--card:#111a2b;--card2:#18243a;--text:#f5f7ff;--muted:#91a0bb;--accent:#ff8757;--accent2:#ffb184;--green:#4ade80;--yellow:#fbbf24;--line:rgba(255,255,255,.085)}
 *{box-sizing:border-box}
@@ -67,11 +67,11 @@ table.score-table{width:100%;border-collapse:collapse;min-width:310px;font-size:
     <div class="status-row">
       <span class="dot" id="statusDot"></span>
       <span id="statusStr">LIVE</span>
-      <span class="status-sub" id="gameState">· 5TH MATCH · T20</span>
+      <span class="status-sub" id="gameState">· 6TH MATCH · T20</span>
       <span class="updated-top" id="updatedTop">Syncing...</span>
     </div>
-    <div class="match-title" id="matchTitle">Melbourne Stars vs Adelaide Strikers</div>
-    <div class="match-note" id="matchNote">5th Match · 18 Dec · 1:45 PM IST · Auto-refreshes every 2m</div>
+    <div class="match-title" id="matchTitle">Sydney Thunder vs Sydney Sixers</div>
+    <div class="match-note" id="matchNote">6th Match · 19 Dec · 1:45 PM IST · Auto-refreshes every 2m</div>
     <div class="banner-note" id="tossBanner">Syncing live T20 scorecard...</div>
     <div class="teams" id="teamsGrid"></div>
   </section>
@@ -126,9 +126,9 @@ table.score-table{width:100%;border-collapse:collapse;min-width:310px;font-size:
 <script>
 (()=>{
 'use strict';
-const MATCH_ID='6a92ff7ccee09946f77bd533',
-MATCH_START_MS=Date.parse('2026-12-18T13:45:00+05:30'),
-MATCH_LABEL='Melbourne Stars vs Adelaide Strikers',
+const MATCH_ID='6a92ff84cee09946f77bd539',
+MATCH_START_MS=Date.parse('2026-12-19T13:45:00+05:30'),
+MATCH_LABEL='Sydney Thunder vs Sydney Sixers',
 API_URL=`https://cricvoice2.aminurmarch.workers.dev/?matchId=${MATCH_ID}`,
 REFRESH_MS=120000,
 $=id=>document.getElementById(id),
@@ -142,7 +142,7 @@ const MANUAL_STATUS={
   statusText:'',
   subText:'',
   bannerText:'',
-  matchNote:'5th Match · 18 Dec · 1:45 PM IST · Auto-refreshes every 2m'
+  matchNote:'6th Match · 19 Dec · 1:45 PM IST · Auto-refreshes every 2m'
 };
 
 const INITIAL_DATA={
@@ -156,7 +156,7 @@ const INITIAL_DATA={
   }
 };
 
-let busy=false,latestPayload=INITIAL_DATA,latestStamp='',selectedInnIndex=null,userPickedInn=false,isUpcomingState=false,latestChaseLine='Melbourne Stars vs Adelaide Strikers · 5th Match · T20';
+let busy=false,latestPayload=INITIAL_DATA,latestStamp='',selectedInnIndex=null,userPickedInn=false,isUpcomingState=false,latestChaseLine='Sydney Thunder vs Sydney Sixers · 6th Match · T20';
 
 function pad2(n){return String(Math.max(0,Math.floor(n))).padStart(2,'0');}
 
@@ -178,11 +178,11 @@ function tickCountdown(){
   if(!isUpcomingState)return;
   const diff=MATCH_START_MS-Date.now();
   if(diff>0){
-    setBadge('var(--yellow)','UPCOMING','· 18 DEC · 1:45 PM IST');
-    $('tossBanner').textContent=MANUAL_STATUS.bannerText||`STARTS IN ${formatCountdown(diff)} (5th Match · 18 Dec, 1:45 PM IST)`;
+    setBadge('var(--yellow)','UPCOMING','· 19 DEC · 1:45 PM IST');
+    $('tossBanner').textContent=MANUAL_STATUS.bannerText||`STARTS IN ${formatCountdown(diff)} (6th Match · 19 Dec, 1:45 PM IST)`;
   }else{
     isUpcomingState=false;
-    setBadge('var(--green)','LIVE','· BBL · 5TH MATCH · T20');
+    setBadge('var(--green)','LIVE','· BBL · 6TH MATCH · T20');
     $('tossBanner').textContent=MANUAL_STATUS.bannerText||latestChaseLine;
   }
 }
@@ -199,10 +199,10 @@ function extractResult(payload){
 
 function teamMetaFromKey(key){
   const k=String(key||'').toLowerCase().trim();
-  if(k.startsWith('b_')||k.includes('str')||k.includes('ads')||k.includes('adelaide')){
-    return {bat:'Adelaide Strikers',short:'STR',bowl:'Melbourne Stars',bowlShort:'STA'};
+  if(k.startsWith('b_')||k.includes('six')||k.includes('sys')||k.includes('sydney sixers')){
+    return {bat:'Sydney Sixers',short:'SIX',bowl:'Sydney Thunder',bowlShort:'THU'};
   }
-  return {bat:'Melbourne Stars',short:'STA',bowl:'Adelaide Strikers',bowlShort:'STR'};
+  return {bat:'Sydney Thunder',short:'THU',bowl:'Sydney Sixers',bowlShort:'SIX'};
 }
 
 function inningNumber(inn,idx){
@@ -267,7 +267,7 @@ function formatInnScore(inn){
 
 function calculateT20ChaseSummary(innList,currentInn){
   if(!Array.isArray(innList)||innList.length===0){
-    return {staScore:'—',strScore:'—',statusLine:'5th Match starts 18 Dec, 1:45 PM IST'};
+    return {thuScore:'—',sixScore:'—',statusLine:'6th Match starts 19 Dec, 1:45 PM IST'};
   }
   const firstInn=innList[0];
   const secondInn=innList[1];
@@ -294,14 +294,14 @@ function calculateT20ChaseSummary(innList,currentInn){
     const crr=hasVal(firstInn.run_rate)?`CRR ${firstInn.run_rate}`:'';
     statusLine=[`${firstMeta.short} ${formatInnScore(firstInn)}`,crr].filter(Boolean).join(' · ');
   }else{
-    statusLine='Melbourne Stars vs Adelaide Strikers · 5th Match · T20';
+    statusLine='Sydney Thunder vs Sydney Sixers · 6th Match · T20';
   }
 
-  const staInn=innList.find(x=>teamMetaFromKey(x.key).short==='STA');
-  const strInn=innList.find(x=>teamMetaFromKey(x.key).short==='STR');
+  const thuInn=innList.find(x=>teamMetaFromKey(x.key).short==='THU');
+  const sixInn=innList.find(x=>teamMetaFromKey(x.key).short==='SIX');
   return {
-    staScore:staInn&&hasStartedInnings(staInn)?formatInnScore(staInn):'Yet to bat',
-    strScore:strInn&&hasStartedInnings(strInn)?formatInnScore(strInn):'Yet to bat',
+    thuScore:thuInn&&hasStartedInnings(thuInn)?formatInnScore(thuInn):'Yet to bat',
+    sixScore:sixInn&&hasStartedInnings(sixInn)?formatInnScore(sixInn):'Yet to bat',
     statusLine,
     currMeta:teamMetaFromKey(currentInn?.key)
   };
@@ -310,21 +310,21 @@ function calculateT20ChaseSummary(innList,currentInn){
 function applyManualStatus(summary,currentInn,selectedInn,selectedIdx,innList,isUpcoming){
   const mode=String(MANUAL_STATUS.mode||'auto').toLowerCase();
   const selMeta=teamMetaFromKey(selectedInn?.key);
-  latestChaseLine=summary.statusLine||'Melbourne Stars vs Adelaide Strikers · 5th Match · T20';
+  latestChaseLine=summary.statusLine||'Sydney Thunder vs Sydney Sixers · 6th Match · T20';
   const autoNote=innList.length
     ?`Viewing ${inningLabel(selectedInn,selectedIdx)} · ${selMeta.bat} vs ${selMeta.bowl} · ${summary.statusLine}`
-    :'5th Match · 18 Dec · 1:45 PM IST · Auto-refreshes every 2m';
+    :'6th Match · 19 Dec · 1:45 PM IST · Auto-refreshes every 2m';
 
   if(mode==='upcoming' || (mode==='auto' && isUpcoming && Date.now()<MATCH_START_MS)){
     isUpcomingState=true;
     tickCountdown();
-    $('matchNote').textContent=MANUAL_STATUS.matchNote||'5th Match · 18 Dec · 1:45 PM IST · Auto-refreshes every 2m';
+    $('matchNote').textContent=MANUAL_STATUS.matchNote||'6th Match · 19 Dec · 1:45 PM IST · Auto-refreshes every 2m';
     return;
   }
 
   isUpcomingState=false;
   const presets={
-    live:{color:'var(--green)',str:'LIVE',sub:currentInn?.key?`· ${String(currentInn.key).toUpperCase()} · 5TH MATCH`:'· 5TH MATCH · T20'},
+    live:{color:'var(--green)',str:'LIVE',sub:currentInn?.key?`· ${String(currentInn.key).toUpperCase()} · 6TH MATCH`:'· 6TH MATCH · T20'},
     innings_break:{color:'var(--accent2)',str:'INNINGS BREAK',sub:'· T20 INTERVAL'},
     drinks:{color:'var(--yellow)',str:'DRINKS',sub:'· T20 BREAK'},
     result:{color:'var(--green)',str:'RESULT',sub:'· MATCH COMPLETED'}
@@ -344,20 +344,20 @@ function renderTeamsOverview(innList,currentIdx,isUpcoming,summary){
   if(!Array.isArray(innList)||innList.length===0){
     grid.innerHTML=`
       <div class="team-box">
-        <div class="team-name">Melbourne Stars (STA)</div>
-        <div class="team-role">${isUpcoming?'18 DEC · 1:45 PM IST':'SYNCING'}</div>
+        <div class="team-name">Sydney Thunder (THU)</div>
+        <div class="team-role">${isUpcoming?'19 DEC · 1:45 PM IST':'SYNCING'}</div>
         <div class="team-score">—</div>
       </div>
       <div class="team-box">
-        <div class="team-name">Adelaide Strikers (STR)</div>
-        <div class="team-role">${isUpcoming?'18 DEC · 1:45 PM IST':'SYNCING'}</div>
+        <div class="team-name">Sydney Sixers (SIX)</div>
+        <div class="team-role">${isUpcoming?'19 DEC · 1:45 PM IST':'SYNCING'}</div>
         <div class="team-score">—</div>
       </div>
     `;
     return;
   }
 
-  const byShort={STA:null,STR:null};
+  const byShort={THU:null,SIX:null};
   innList.forEach((inn,idx)=>{
     const m=teamMetaFromKey(inn.key);
     byShort[m.short]={inn,idx,isCurrent:idx===currentIdx,hasData:hasStartedInnings(inn),completed:isInningsCompleted(inn)};
@@ -365,8 +365,8 @@ function renderTeamsOverview(innList,currentIdx,isUpcoming,summary){
 
   const isFinalMode=String(MANUAL_STATUS.mode||'').toLowerCase()==='result';
   grid.innerHTML=[
-    {code:'STA',label:'Melbourne Stars (STA)'},
-    {code:'STR',label:'Adelaide Strikers (STR)'}
+    {code:'THU',label:'Sydney Thunder (THU)'},
+    {code:'SIX',label:'Sydney Sixers (SIX)'}
   ].map(item=>{
     const entry=byShort[item.code];
     if(!entry||!entry.hasData){
@@ -463,7 +463,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td>${esc(b.sixes)}</td>
       <td>${esc(b.strike_rate)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'5th Match starts 18 Dec, 1:45 PM IST · Awaiting live feed':'No batting data yet for this innings'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'6th Match starts 19 Dec, 1:45 PM IST · Awaiting live feed':'No batting data yet for this innings'}</td></tr>`;
 
   const bowls=Array.isArray(inn.player_bowling_order)?inn.player_bowling_order:(Array.isArray(inn.bowlers)?inn.bowlers:[]);
   $('bowlBody').innerHTML=bowls.length?bowls.map(p=>{
@@ -476,7 +476,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td><strong>${esc(bw.wickets)}</strong></td>
       <td>${esc(bw.economy??bw.econ)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'5th Match starts 18 Dec, 1:45 PM IST · Awaiting live feed':'No bowling data yet for this innings'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'6th Match starts 19 Dec, 1:45 PM IST · Awaiting live feed':'No bowling data yet for this innings'}</td></tr>`;
 
   $('inningTitle').textContent=(innList.length?inningLabel(inn,selectedInnIndex):'Innings')+' Summary';
   $('inningScore').textContent=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'—'}`:'—');
@@ -494,7 +494,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   const infoBlocks=[];
   if(fow.length)infoBlocks.push(`<div><strong>Fall of Wickets:</strong><div class="chips">${fow.map(w=>`<span class="chip">${esc(w)}</span>`).join('')}</div></div>`);
   if(ytb.length)infoBlocks.push(`<div><strong>Yet to Bat:</strong> ${esc(ytb.join(', '))}</div>`);
-  $('extraInfo').innerHTML=infoBlocks.join('<div style="height:10px"></div>')||`<div><strong>Start Time:</strong> 18 Dec 2026, 1:45 PM IST (5th Match · MCG) · Auto-refreshes every 2m</div>`;
+  $('extraInfo').innerHTML=infoBlocks.join('<div style="height:10px"></div>')||`<div><strong>Start Time:</strong> 19 Dec 2026, 1:45 PM IST (6th Match · Sydney) · Auto-refreshes every 2m</div>`;
 
   renderAllInningsList(innList,selectedInnIndex,currentIdx);
 
