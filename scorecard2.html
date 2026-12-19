@@ -189,6 +189,13 @@ const INITIAL_DATA={
   }
 };
 
+const IND_PLAYERS=new Set([
+  'rohit sharma','shubman gill','virat kohli','shreyas iyer','kl rahul',
+  'rishabh pant','hardik pandya','axar patel','ravindra jadeja','washington sundar',
+  'kuldeep yadav','jasprit bumrah','mohammed siraj','arshdeep singh','khaleel ahmed',
+  'riyan parag','shivam dube'
+]);
+
 const SL_PLAYERS=new Set([
   'pathum nissanka','avishka fernando','kusal mendis','sadeera samarawickrama',
   'charith asalanka','janith liyanage','dunith wellalage','wanindu hasaranga',
@@ -217,18 +224,17 @@ function isSriLankaInning(inn,idx=0,innList=[]){
   if(teamField.includes('sri lanka')||/\bsl\b/.test(teamField))return true;
   if(teamField.includes('india')||/\bind\b/.test(teamField))return false;
 
+  const bats=Array.isArray(inn?.player_batting_order)?inn.player_batting_order:(Array.isArray(inn?.batsmen)?inn.batsmen:[]);
+  const names=bats.map(p=>String(p?.fullname||p?.name||p?.mobileName||'').toLowerCase().trim());
+  const indCount=names.filter(n=>IND_PLAYERS.has(n)).length;
+  const slCount=names.filter(n=>SL_PLAYERS.has(n)).length;
+  if(indCount>slCount)return false;
+  if(slCount>indCount)return true;
+
   if(k.startsWith('s')||k.includes('sl')||k.includes('lanka'))return true;
   if(k.startsWith('i')||k.includes('ind'))return false;
 
-  const bats=Array.isArray(inn?.player_batting_order)?inn.player_batting_order:(Array.isArray(inn?.batsmen)?inn.batsmen:[]);
-  const slCount=bats.filter(p=>SL_PLAYERS.has(String(p?.fullname||p?.name||p?.mobileName||'').toLowerCase().trim())).length;
-  if(slCount>0)return true;
-
-  if(k.includes('2')||k.includes('b_')||idx>0||(Array.isArray(innList)&&innList.length>=2&&idx===innList.length-1)){
-    return true;
-  }
-
-  return false;
+  return idx>0;
 }
 
 function teamMetaForInning(inn,idx=0,innList=[]){
@@ -239,11 +245,14 @@ function teamMetaForInning(inn,idx=0,innList=[]){
 }
 
 function inningLabel(inn,idx,innList=[]){
-  const k=String(inn?.key||'').toLowerCase();
-  const numMatch=k.match(/_(\d+)/)||k.match(/(\d+)/);
+  const k=String(inn?.key||'').trim();
+  const kl=k.toLowerCase();
+  const numMatch=kl.match(/_(\d+)/)||kl.match(/(\d+)/);
   const num=numMatch?Number(numMatch[1]):(inn?.number||idx+1);
   const meta=teamMetaForInning(inn,idx,innList);
-  return `${meta.short} Innings ${num}`;
+  const sameShortCount=innList.filter((x,i)=>teamMetaForInning(x,i,innList).short===meta.short).length;
+  const suffix=sameShortCount>1&&k?` (${k.toUpperCase()})`:'';
+  return `${meta.short} Innings ${num}${suffix}`;
 }
 
 function resolveStatusNote(r){
