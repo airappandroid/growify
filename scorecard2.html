@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080d19">
-<title>India vs Sri Lanka, 2nd ODI — Live Scorecard</title>
+<title>India vs Sri Lanka, 3rd ODI — Live Scorecard</title>
 <style>
 :root{--bg:#080d19;--card:#111a2b;--card2:#18243a;--text:#f5f7ff;--muted:#91a0bb;--accent:#ff8757;--accent2:#ffb184;--green:#4ade80;--yellow:#fbbf24;--line:rgba(255,255,255,.085)}
 *{box-sizing:border-box}
@@ -19,6 +19,9 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:1
 .match-note{font-size:12px;color:#aebbd2;margin-top:4px;line-height:1.45}
 .banner-note{margin-top:10px;padding:9px 12px;border-radius:11px;background:rgba(255,177,132,.1);border:1px solid rgba(255,177,132,.25);color:var(--accent2);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
 .banner-note:empty{display:none}
+.countdown-bar{margin-top:10px;padding:9px 12px;border-radius:11px;background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.24);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-variant-numeric:tabular-nums}
+.countdown-label{color:#c8d4ea;font-weight:700}
+.countdown-val{color:var(--green);font-weight:900;letter-spacing:.5px;white-space:nowrap}
 .teams{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
 .team-box{min-width:0;background:#0c1424;border:1px solid var(--line);border-radius:14px;padding:11px}
 .team-head{display:flex;align-items:center;gap:8px}
@@ -62,9 +65,13 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
       <span class="status-sub" id="gameState"></span>
       <span class="updated-top" id="updatedTop">Syncing...</span>
     </div>
-    <div class="match-title" id="matchTitle">India vs Sri Lanka, 2nd ODI</div>
-    <div class="match-note" id="matchNote">2nd ODI · Live Scorecard</div>
+    <div class="match-title" id="matchTitle">India vs Sri Lanka, 3rd ODI</div>
+    <div class="match-note" id="matchNote">3rd ODI · Live Scorecard</div>
     <div class="banner-note" id="tossBanner"></div>
+    <div class="countdown-bar" aria-live="polite">
+      <span class="countdown-label">Countdown to 2:00 PM IST</span>
+      <span class="countdown-val" id="countdownVal">00:00:00</span>
+    </div>
     <div class="teams" id="teamsGrid"></div>
   </section>
 
@@ -110,13 +117,45 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
 <script>
 (()=>{
 'use strict';
-const MATCH_ID='6a9670e8474dc1787d3e8c66',
-MATCH_LABEL='India vs Sri Lanka, 2nd ODI',
+const MATCH_ID='6a9670eb474dc1787d3e8c68',
+MATCH_LABEL='India vs Sri Lanka, 3rd ODI',
 API_URL=`https://cricvoice2.aminurmarch.workers.dev/?matchId=${MATCH_ID}`,
 REFRESH_MS=120000,
 $=id=>document.getElementById(id),
 hasVal=v=>v!==undefined&&v!==null&&String(v).trim()!==''&&String(v).trim()!=='—',
 esc=v=>hasVal(v)?String(v).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])):'—';
+
+function getToday2PmIstMs(){
+  const parts=new Intl.DateTimeFormat('en-CA',{
+    timeZone:'Asia/Kolkata',
+    year:'numeric',
+    month:'2-digit',
+    day:'2-digit'
+  }).formatToParts(new Date());
+  const y=parts.find(p=>p.type==='year')?.value;
+  const m=parts.find(p=>p.type==='month')?.value;
+  const d=parts.find(p=>p.type==='day')?.value;
+  return Date.parse(`${y}-${m}-${d}T14:00:00+05:30`);
+}
+
+const TARGET_2PM_IST_MS=getToday2PmIstMs();
+
+function updateCountdown(){
+  const el=$('countdownVal');
+  if(!el)return;
+  const diff=TARGET_2PM_IST_MS-Date.now();
+  if(diff<=0){
+    el.textContent='00:00:00 · Reached';
+    el.style.color='var(--accent2)';
+    return;
+  }
+  const totalSec=Math.floor(diff/1000);
+  const h=String(Math.floor(totalSec/3600)).padStart(2,'0');
+  const m=String(Math.floor((totalSec%3600)/60)).padStart(2,'0');
+  const s=String(totalSec%60).padStart(2,'0');
+  el.textContent=`${h}:${m}:${s}`;
+  el.style.color='var(--green)';
+}
 
 const INITIAL_DATA={
   statusCode:1,
@@ -164,7 +203,6 @@ function isSriLankaInning(inn,idx=0,innList=[]){
   const slCount=bats.filter(p=>SL_PLAYERS.has(String(p?.fullname||p?.name||p?.mobileName||'').toLowerCase().trim())).length;
   if(slCount>0)return true;
 
-  // In this 2nd ODI, India bats 1st and Sri Lanka bats 2nd.
   if(k.includes('2')||k.includes('b_')||idx>0||(Array.isArray(innList)&&innList.length>=2&&idx===innList.length-1)){
     return true;
   }
@@ -233,7 +271,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   $('matchTitle').textContent=title;
   $('matchNote').textContent=innList.length>0
     ?`${inningLabel(inn,selectedInnIndex,innList)} · ${meta.bat} batting vs ${meta.bowl}`
-    :'2nd ODI · Live Scorecard';
+    :'3rd ODI · Live Scorecard';
 
   const bannerParts=[];
   if(hasVal(statusNote))bannerParts.push(statusNote);
@@ -244,7 +282,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   const batScoreText=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'0'}`:'—');
   $('teamsGrid').innerHTML=`
     <div class="team-box">
-      <div class="team-head"><div><div class="team-name">${esc(meta.bat)}</div><div class="team-role">BATTING · 2ND ODI</div></div></div>
+      <div class="team-head"><div><div class="team-name">${esc(meta.bat)}</div><div class="team-role">BATTING · 3RD ODI</div></div></div>
       <div class="team-score">${esc(batScoreText)}</div>
     </div>
   `;
@@ -334,11 +372,14 @@ async function fetchMatch(){
   }
 }
 
+updateCountdown();
+setInterval(updateCountdown,1000);
 renderData(INITIAL_DATA,null,{forceLatest:true});
 fetchMatch();
 setInterval(fetchMatch,REFRESH_MS);
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden){
+    updateCountdown();
     fetchMatch();
   }
 });
