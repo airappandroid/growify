@@ -20,6 +20,7 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:1
 .banner-note{margin-top:10px;padding:9px 12px;border-radius:11px;background:rgba(255,177,132,.1);border:1px solid rgba(255,177,132,.25);color:var(--accent2);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
 .banner-note:empty{display:none}
 .countdown-bar{margin-top:10px;padding:9px 12px;border-radius:11px;background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.24);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-variant-numeric:tabular-nums}
+.countdown-bar[hidden]{display:none}
 .countdown-label{color:#c8d4ea;font-weight:700}
 .countdown-val{color:var(--green);font-weight:900;letter-spacing:.5px;white-space:nowrap}
 .teams{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
@@ -68,7 +69,7 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
     <div class="match-title" id="matchTitle">India vs Sri Lanka, 3rd ODI</div>
     <div class="match-note" id="matchNote">3rd ODI · Live Scorecard</div>
     <div class="banner-note" id="tossBanner"></div>
-    <div class="countdown-bar" aria-live="polite">
+    <div class="countdown-bar" id="countdownBar" aria-live="polite">
       <span class="countdown-label">Countdown to 2:00 PM IST</span>
       <span class="countdown-val" id="countdownVal">00:00:00</span>
     </div>
@@ -111,7 +112,7 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
     <div class="info-strip" id="extraInfo"></div>
   </section>
 
-  <div class="footer" id="footerText">Auto refresh every 2 minutes</div>
+  <div class="footer" id="footerText">Auto refresh every 2 minutes after 2:00 PM IST</div>
 </main>
 
 <script>
@@ -139,22 +140,42 @@ function getToday2PmIstMs(){
 }
 
 const TARGET_2PM_IST_MS=getToday2PmIstMs();
+let pollTimer=null,triggeredAt2Pm=false;
 
-function updateCountdown(){
+function isAfter2PmIst(){
+  return Date.now()>=TARGET_2PM_IST_MS;
+}
+
+function startPolling(){
+  if(pollTimer!==null)return;
+  fetchMatch();
+  pollTimer=setInterval(fetchMatch,REFRESH_MS);
+}
+
+function syncCountdownAndPolling(){
+  const bar=$('countdownBar');
   const el=$('countdownVal');
-  if(!el)return;
   const diff=TARGET_2PM_IST_MS-Date.now();
+
   if(diff<=0){
-    el.textContent='00:00:00 · Reached';
-    el.style.color='var(--accent2)';
+    if(bar)bar.hidden=true;
+    if(!triggeredAt2Pm){
+      triggeredAt2Pm=true;
+      startPolling();
+    }
     return;
   }
-  const totalSec=Math.floor(diff/1000);
-  const h=String(Math.floor(totalSec/3600)).padStart(2,'0');
-  const m=String(Math.floor((totalSec%3600)/60)).padStart(2,'0');
-  const s=String(totalSec%60).padStart(2,'0');
-  el.textContent=`${h}:${m}:${s}`;
-  el.style.color='var(--green)';
+
+  if(bar)bar.hidden=false;
+  if(el){
+    const totalSec=Math.floor(diff/1000);
+    const h=String(Math.floor(totalSec/3600)).padStart(2,'0');
+    const m=String(Math.floor((totalSec%3600)/60)).padStart(2,'0');
+    const s=String(totalSec%60).padStart(2,'0');
+    el.textContent=`${h}:${m}:${s}`;
+    el.style.color='var(--green)';
+  }
+  $('updatedTop').textContent='Starts 2:00 PM IST';
 }
 
 const INITIAL_DATA={
@@ -266,7 +287,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   const hasScoreData=innList.length>0&&(hasVal(inn.run_str)||hasVal(inn.runs)||(Array.isArray(inn.player_batting_order)&&inn.player_batting_order.length>0));
 
   $('statusDot').style.background=$('statusStr').style.color='var(--green)';
-  $('statusStr').textContent='LIVE';
+  $('statusStr').textContent=isAfter2PmIst()?'LIVE':'UPCOMING';
   $('gameState').textContent=inn.key?`· ${String(inn.key).toUpperCase()}${isCurrentInn?' · CURRENT':''}`:'';
   $('matchTitle').textContent=title;
   $('matchNote').textContent=innList.length>0
@@ -341,8 +362,10 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   $('extraInfo').innerHTML=infoBlocks.length?infoBlocks.join('<div style="height:10px"></div>'):'Waiting for live innings updates...';
 
   const fStamp=stamp||payload.datetime||payload.modified||'';
-  $('updatedTop').textContent=fStamp.split(' ')[1]||new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
-  $('footerText').textContent=`${fStamp?`Feed: ${fStamp} · `:''}Auto refresh every 2 minutes`;
+  if(isAfter2PmIst()||fStamp){
+    $('updatedTop').textContent=fStamp.split(' ')[1]||new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+  }
+  $('footerText').textContent=`${fStamp?`Feed: ${fStamp} · `:''}Auto refresh every 2 minutes after 2:00 PM IST`;
 }
 
 $('inningTabs').addEventListener('click',e=>{
@@ -354,7 +377,7 @@ $('inningTabs').addEventListener('click',e=>{
 });
 
 async function fetchMatch(){
-  if(busy||document.hidden)return;
+  if(busy||document.hidden||!isAfter2PmIst())return;
   busy=true;
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9e3);
   try{
@@ -372,15 +395,13 @@ async function fetchMatch(){
   }
 }
 
-updateCountdown();
-setInterval(updateCountdown,1000);
 renderData(INITIAL_DATA,null,{forceLatest:true});
-fetchMatch();
-setInterval(fetchMatch,REFRESH_MS);
+syncCountdownAndPolling();
+setInterval(syncCountdownAndPolling,1000);
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden){
-    updateCountdown();
-    fetchMatch();
+    syncCountdownAndPolling();
+    if(isAfter2PmIst())fetchMatch();
   }
 });
 })();
