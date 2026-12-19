@@ -499,35 +499,71 @@ function getUKDateTime() {
     return { year, month, day, minutesNow: hour * 60 + minute };
 }
 
-// BBC Radio 5 Sports Extra Schedule (Fri, 18 Dec 2026 | UK Time)
+// BBC Radio 5 Sports Extra Schedule (Sat, 19 Dec 2026 | UK Time)
 const EVENTS_CONFIG = [
     {
         sport: "CRICKET",
         program: "Big Bash League 2026",
-        title: "Melbourne Stars v Adelaide Strikers",
+        title: "Sydney Thunder v Sydney Sixers",
         timeDisplay: "8:10 AM",
-        dateDisplay: "Fri, 18 Dec",
+        dateDisplay: "Sat, 19 Dec",
         year: 2026,
         month: 12,
-        day: 18,
+        day: 19,
         startMin: 490,
         endMin: 730
     },
     {
-        sport: "RUGBY UNION",
-        program: "Premiership Rugby",
-        title: "Newcastle Red Bulls v Bath",
-        timeDisplay: "7:40 PM",
-        dateDisplay: "Fri, 18 Dec",
+        sport: "FOOTBALL",
+        program: "Women's Super League Football",
+        title: "Brighton & Hove Albion v Chelsea",
+        timeDisplay: "12:30 PM",
+        dateDisplay: "Sat, 19 Dec",
         year: 2026,
         month: 12,
-        day: 18,
-        startMin: 1180,
-        endMin: 1300
+        day: 19,
+        startMin: 750,
+        endMin: 865
+    },
+    {
+        sport: "FOOTBALL",
+        program: "Premier League Football",
+        title: "Manchester City v Hull City",
+        timeDisplay: "2:55 PM",
+        dateDisplay: "Sat, 19 Dec",
+        year: 2026,
+        month: 12,
+        day: 19,
+        startMin: 895,
+        endMin: 1010
+    },
+    {
+        sport: "RUGBY UNION",
+        program: "Rugby Union",
+        title: "Northampton Saints v Exeter Chiefs",
+        timeDisplay: "5:00 PM",
+        dateDisplay: "Sat, 19 Dec",
+        year: 2026,
+        month: 12,
+        day: 19,
+        startMin: 1020,
+        endMin: 1140
+    },
+    {
+        sport: "BOXING",
+        program: "Boxing",
+        title: "Anthony Cacace v Nick Ball and Lewis Crocker v Owen Cooper",
+        timeDisplay: "9:00 PM",
+        dateDisplay: "Sat, 19 Dec",
+        year: 2026,
+        month: 12,
+        day: 19,
+        startMin: 1260,
+        endMin: 1439
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff7ccee09946f77bd533";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff84cee09946f77bd539";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
