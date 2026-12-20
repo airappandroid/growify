@@ -455,12 +455,34 @@
     "logo": "https://ik.imagekit.io/sqt8ptw1k/justodisharadio.jpg"
   },
   {
-    "id": "radio12",
-    "name": "Bhojpuri Dhamaka FM",
+    "id": "radio63",
+    "name": "Bhojpuri Radio.com",
     "category": "Bhojpuri",
-    "trigger": "go:radio12",
-    "logo": "https://images.unsplash.com/photo-1526478806334-5fd488fcaabc?w=300&auto=format&fit=crop&q=80"
+    "trigger": "go:bhoj",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32681888_ico.png"
   },
+  {
+    "id": "radio64",
+    "name": "Bhojpuri Song",
+    "category": "Bhojpuri",
+    "trigger": "go:bhoj2",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32681943_ico.png"
+  },
+  {
+    "id": "radio65",
+    "name": "Hamar Radio",
+    "category": "Bhojpuri",
+    "trigger": "go:hamar",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32681954_ico.png"
+  },
+  {
+    "id": "radio66",
+    "name": "Vrishti Bhojpuri",
+    "category": "Bhojpuri",
+    "trigger": "go:vristi",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32760958_ico.png"
+  },
+  
   {
     "id": "radio13",
     "name": "Radio Nepal Lokvani",
