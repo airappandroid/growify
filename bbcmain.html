@@ -499,71 +499,71 @@ function getUKDateTime() {
     return { year, month, day, minutesNow: hour * 60 + minute };
 }
 
-// BBC Radio 5 Sports Extra Schedule (Sat, 19 Dec 2026 | UK Time)
+// BBC Radio 5 Sports Extra Schedule (Sun, 20 Dec 2026 | UK Time)
 const EVENTS_CONFIG = [
-    {
-        sport: "CRICKET",
-        program: "Big Bash League 2026",
-        title: "Sydney Thunder v Sydney Sixers",
-        timeDisplay: "8:10 AM",
-        dateDisplay: "Sat, 19 Dec",
-        year: 2026,
-        month: 12,
-        day: 19,
-        startMin: 490,
-        endMin: 730
-    },
-    {
-        sport: "FOOTBALL",
-        program: "Women's Super League Football",
-        title: "Brighton & Hove Albion v Chelsea",
-        timeDisplay: "12:30 PM",
-        dateDisplay: "Sat, 19 Dec",
-        year: 2026,
-        month: 12,
-        day: 19,
-        startMin: 750,
-        endMin: 865
-    },
-    {
-        sport: "FOOTBALL",
-        program: "Premier League Football",
-        title: "Manchester City v Hull City",
-        timeDisplay: "2:55 PM",
-        dateDisplay: "Sat, 19 Dec",
-        year: 2026,
-        month: 12,
-        day: 19,
-        startMin: 895,
-        endMin: 1010
-    },
-    {
-        sport: "RUGBY UNION",
-        program: "Rugby Union",
-        title: "Northampton Saints v Exeter Chiefs",
-        timeDisplay: "5:00 PM",
-        dateDisplay: "Sat, 19 Dec",
-        year: 2026,
-        month: 12,
-        day: 19,
-        startMin: 1020,
-        endMin: 1140
-    },
     {
         sport: "BOXING",
         program: "Boxing",
         title: "Anthony Cacace v Nick Ball and Lewis Crocker v Owen Cooper",
-        timeDisplay: "9:00 PM",
-        dateDisplay: "Sat, 19 Dec",
+        timeDisplay: "12:05 AM",
+        dateDisplay: "Sun, 20 Dec",
         year: 2026,
         month: 12,
-        day: 19,
-        startMin: 1260,
-        endMin: 1439
+        day: 20,
+        startMin: 5,
+        endMin: 240
+    },
+    {
+        sport: "CRICKET",
+        program: "Big Bash League 2026",
+        title: "Perth Scorchers v Hobart Hurricanes",
+        timeDisplay: "8:10 AM",
+        dateDisplay: "Sun, 20 Dec",
+        year: 2026,
+        month: 12,
+        day: 20,
+        startMin: 490,
+        endMin: 715
+    },
+    {
+        sport: "FOOTBALL",
+        program: "Sportsound: Scottish Premiership",
+        title: "Aberdeen v Celtic",
+        timeDisplay: "11:55 AM",
+        dateDisplay: "Sun, 20 Dec",
+        year: 2026,
+        month: 12,
+        day: 20,
+        startMin: 715,
+        endMin: 835
+    },
+    {
+        sport: "FOOTBALL",
+        program: "Premier League Football",
+        title: "Sunderland v Crystal Palace",
+        timeDisplay: "1:55 PM",
+        dateDisplay: "Sun, 20 Dec",
+        year: 2026,
+        month: 12,
+        day: 20,
+        startMin: 835,
+        endMin: 1020
+    },
+    {
+        sport: "RUGBY UNION",
+        program: "Rugby Union",
+        title: "Bristol Bears v Harlequins",
+        timeDisplay: "5:00 PM",
+        dateDisplay: "Sun, 20 Dec",
+        year: 2026,
+        month: 12,
+        day: 20,
+        startMin: 1020,
+        endMin: 1160
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff84cee09946f77bd539";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff8fcee09946f77bd541";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
