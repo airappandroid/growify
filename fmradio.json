@@ -484,11 +484,46 @@
   },
   
   {
-    "id": "radio13",
-    "name": "Radio Nepal Lokvani",
+    "id": "radio67",
+    "name": "Radio Nepal",
     "category": "Nepali",
-    "trigger": "go:radio13",
-    "logo": "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=300&auto=format&fit=crop&q=80"
+    "trigger": "go:rnepal",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32706958_ico.png"
+  },
+  {
+    "id": "radio68",
+    "name": "Ujyaalo Radio",
+    "category": "Nepali",
+    "trigger": "go:uradio",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32706927_ico.png"
+  },
+  {
+    "id": "radio69",
+    "name": "Radio Kantipur",
+    "category": "Nepali",
+    "trigger": "go:kanti",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32706933_ico.png"
+  },
+  {
+    "id": "radio70",
+    "name": "Kalika FM",
+    "category": "Nepali",
+    "trigger": "go:kalika",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32706945_ico.png"
+  },
+  {
+    "id": "radio71",
+    "name": "Radio Audio",
+    "category": "Nepali",
+    "trigger": "go:audio",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32706978_ico.png"
+  },
+  {
+    "id": "radio72",
+    "name": "Swadesh FM",
+    "category": "Nepali",
+    "trigger": "go:swad",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32707006_ico.png"
   },
   {
     "id": "radio14",
