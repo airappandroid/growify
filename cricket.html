@@ -97,7 +97,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   </div>
   <div class="match-switch" role="group" aria-label="Select match">
     <button type="button" id="matchSABANG" class="active" aria-pressed="true">🇮🇳 India vs Sri Lanka</button>
-    <button type="button" id="matchBHSS" aria-pressed="false">⚡ Sydney Thunder vs Sydney Sixers</button>
+    <button type="button" id="matchBHSS" aria-pressed="false">⚡ Perth Scorchers vs Hobart Hurricanes</button>
   </div>
 </header>
 
@@ -133,9 +133,9 @@ For privacy questions, contact the app developer: aminurmarch4@gmail.com</p>
 (function(){
 'use strict';
 
-// 19 Dec 2026 IST (+05:30)
+// 20 Dec 2026 IST (+05:30)
 const IND_SL_3RD_ODI_START_MS = Date.parse('2026-12-19T14:00:00+05:30');
-const THU_SIX_6TH_MATCH_START_MS = Date.parse('2026-12-19T13:45:00+05:30');
+const SCO_HUR_7TH_MATCH_START_MS = Date.parse('2026-12-20T13:45:00+05:30');
 
 const MATCHES={
   sabang:{
@@ -144,17 +144,17 @@ const MATCHES={
     name:'India vs Sri Lanka, 3rd ODI',
     team1:{flag:'🇮🇳',name:'India',code:'IND'},
     team2:{flag:'🇱🇰',name:'Sri Lanka',code:'SL'},
-    fallback:'INDIA vs SRI LANKA · 3rd ODI · TODAY, 2:00 PM IST',
+    fallback:'INDIA vs SRI LANKA · 3rd ODI · 2:00 PM IST',
     startTimeMs: IND_SL_3RD_ODI_START_MS
   },
   bhss:{
-    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff84cee09946f77bd539',
-    id:'6a92ff84cee09946f77bd539',
-    name:'Sydney Thunder vs Sydney Sixers, 6th Match',
-    team1:{flag:'⚡',name:'Sydney Thunder',code:'THU'},
-    team2:{flag:'🩷',name:'Sydney Sixers',code:'SIX'},
-    fallback:'SYDNEY THUNDER vs SYDNEY SIXERS · 6TH MATCH · TODAY, 1:45 PM IST',
-    startTimeMs: THU_SIX_6TH_MATCH_START_MS
+    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff8fcee09946f77bd541',
+    id:'6a92ff8fcee09946f77bd541',
+    name:'Perth Scorchers vs Hobart Hurricanes, 7th Match',
+    team1:{flag:'⚡',name:'Perth Scorchers',code:'SCO'},
+    team2:{flag:'🌴',name:'Hobart Hurricanes',code:'HUR'},
+    fallback:'PERTH SCORCHERS vs HOBART HURRICANES · 7TH MATCH · 20 DEC, 1:45 PM IST',
+    startTimeMs: SCO_HUR_7TH_MATCH_START_MS
   }
 };
 const REFRESH_MS=2 * 60 * 1000;
