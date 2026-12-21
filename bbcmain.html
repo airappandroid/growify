@@ -499,71 +499,23 @@ function getUKDateTime() {
     return { year, month, day, minutesNow: hour * 60 + minute };
 }
 
-// BBC Radio 5 Sports Extra Schedule (Sun, 20 Dec 2026 | UK Time)
+// BBC Radio 5 Sports Extra Schedule (Mon, 21 Dec 2026 | UK Time)
 const EVENTS_CONFIG = [
-    {
-        sport: "BOXING",
-        program: "Boxing",
-        title: "Anthony Cacace v Nick Ball and Lewis Crocker v Owen Cooper",
-        timeDisplay: "12:05 AM",
-        dateDisplay: "Sun, 20 Dec",
-        year: 2026,
-        month: 12,
-        day: 20,
-        startMin: 5,
-        endMin: 240
-    },
     {
         sport: "CRICKET",
         program: "Big Bash League 2026",
-        title: "Perth Scorchers v Hobart Hurricanes",
-        timeDisplay: "8:10 AM",
-        dateDisplay: "Sun, 20 Dec",
+        title: "Melbourne Stars v Brisbane Heat",
+        timeDisplay: "8:05 AM",
+        dateDisplay: "Mon, 21 Dec",
         year: 2026,
         month: 12,
-        day: 20,
-        startMin: 490,
-        endMin: 715
-    },
-    {
-        sport: "FOOTBALL",
-        program: "Sportsound: Scottish Premiership",
-        title: "Aberdeen v Celtic",
-        timeDisplay: "11:55 AM",
-        dateDisplay: "Sun, 20 Dec",
-        year: 2026,
-        month: 12,
-        day: 20,
-        startMin: 715,
-        endMin: 835
-    },
-    {
-        sport: "FOOTBALL",
-        program: "Premier League Football",
-        title: "Sunderland v Crystal Palace",
-        timeDisplay: "1:55 PM",
-        dateDisplay: "Sun, 20 Dec",
-        year: 2026,
-        month: 12,
-        day: 20,
-        startMin: 835,
-        endMin: 1020
-    },
-    {
-        sport: "RUGBY UNION",
-        program: "Rugby Union",
-        title: "Bristol Bears v Harlequins",
-        timeDisplay: "5:00 PM",
-        dateDisplay: "Sun, 20 Dec",
-        year: 2026,
-        month: 12,
-        day: 20,
-        startMin: 1020,
-        endMin: 1160
+        day: 21,
+        startMin: 485,
+        endMin: 710
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff8fcee09946f77bd541";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff7ecee09946f77bd534";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
