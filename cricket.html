@@ -97,7 +97,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   </div>
   <div class="match-switch" role="group" aria-label="Select match">
     <button type="button" id="matchSABANG" class="active" aria-pressed="true">🇮🇳 India vs Sri Lanka</button>
-    <button type="button" id="matchBHSS" aria-pressed="false">⚡ Melbourne Stars vs Brisbane Heat</button>
+    <button type="button" id="matchBHSS" aria-pressed="false">⚡ Sydney Sixers vs Melbourne Renegades</button>
   </div>
 </header>
 
@@ -133,9 +133,8 @@ For privacy questions, contact the app developer: aminurmarch4@gmail.com</p>
 (function(){
 'use strict';
 
-// 21 Dec 2026 IST (+05:30)
 const IND_SL_3RD_ODI_START_MS = Date.parse('2026-12-19T14:00:00+05:30');
-const STA_HEA_8TH_MATCH_START_MS = Date.parse('2026-12-21T13:45:00+05:30');
+const SIX_REN_9TH_MATCH_START_MS = Date.parse('2026-12-22T13:45:00+05:30');
 
 const MATCHES={
   sabang:{
@@ -148,13 +147,13 @@ const MATCHES={
     startTimeMs: IND_SL_3RD_ODI_START_MS
   },
   bhss:{
-    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff7ecee09946f77bd534',
-    id:'6a92ff7ecee09946f77bd534',
-    name:'Melbourne Stars vs Brisbane Heat, 8th Match',
-    team1:{flag:'⚡',name:'Melbourne Stars',code:'STA'},
-    team2:{flag:'🔥',name:'Brisbane Heat',code:'HEA'},
-    fallback:'MELBOURNE STARS vs BRISBANE HEAT · 8TH MATCH · 21 DEC, 1:45 PM IST',
-    startTimeMs: STA_HEA_8TH_MATCH_START_MS
+    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff87cee09946f77bd53b',
+    id:'6a92ff87cee09946f77bd53b',
+    name:'Sydney Sixers vs Melbourne Renegades, 9th Match',
+    team1:{flag:'⚡',name:'Sydney Sixers',code:'SIX'},
+    team2:{flag:'🔴',name:'Melbourne Renegades',code:'REN'},
+    fallback:'SYDNEY SIXERS vs MELBOURNE RENEGADES · 9TH MATCH · 22 DEC, 1:45 PM IST',
+    startTimeMs: SIX_REN_9TH_MATCH_START_MS
   }
 };
 const REFRESH_MS=2 * 60 * 1000;
