@@ -106,9 +106,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     <div class="match-head">
       <div class="match-head-left">
         <div class="live"><span class="dot" id="liveDot" style="background:var(--green)"></span><span class="live-text" id="liveLabel">LIVE</span><span class="status" id="status">STARTED</span></div>
-        <div class="note" id="matchNote">INDIA vs SRI LANKA · 3rd ODI · TODAY, 2:00 PM IST</div>
+        <div class="note" id="matchNote">INDIA vs SRI LANKA · 1st T20I · TODAY, 7:00 PM IST</div>
       </div>
-      <button class="inline-audio-btn" id="audioBtn" type="button" aria-label="India vs Sri Lanka, 3rd ODI Audio Commentary">🎙️ Audio</button>
+      <button class="inline-audio-btn" id="audioBtn" type="button" aria-label="India vs Sri Lanka, 1st T20I Audio Commentary">🎙️ Audio</button>
     </div>
     <div class="timer-bar" id="timerBar" hidden>
       <span class="timer-pill" id="matchTimer">00:00</span>
@@ -133,18 +133,18 @@ For privacy questions, contact the app developer: aminurmarch4@gmail.com</p>
 (function(){
 'use strict';
 
-const IND_SL_3RD_ODI_START_MS = Date.parse('2026-12-19T14:00:00+05:30');
+const IND_SL_1ST_T20I_START_MS = Date.parse('2026-12-22T19:00:00+05:30');
 const SIX_REN_9TH_MATCH_START_MS = Date.parse('2026-12-22T13:45:00+05:30');
 
 const MATCHES={
   sabang:{
-    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a9670eb474dc1787d3e8c68',
-    id:'6a9670eb474dc1787d3e8c68',
-    name:'India vs Sri Lanka, 3rd ODI',
+    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a9670e5474dc1787d3e8c64',
+    id:'6a9670e5474dc1787d3e8c64',
+    name:'India vs Sri Lanka, 1st T20I',
     team1:{flag:'🇮🇳',name:'India',code:'IND'},
     team2:{flag:'🇱🇰',name:'Sri Lanka',code:'SL'},
-    fallback:'INDIA vs SRI LANKA · 3rd ODI · 2:00 PM IST',
-    startTimeMs: IND_SL_3RD_ODI_START_MS
+    fallback:'INDIA vs SRI LANKA · 1st T20I · TODAY, 7:00 PM IST',
+    startTimeMs: IND_SL_1ST_T20I_START_MS
   },
   bhss:{
     url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff87cee09946f77bd53b',
