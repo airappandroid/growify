@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080d19">
-<title>India vs Sri Lanka, 3rd ODI — Live Scorecard</title>
+<title>India vs Sri Lanka, 1st T20I, Today, 7 PM — Live Scorecard</title>
 <style>
 :root{--bg:#080d19;--card:#111a2b;--card2:#18243a;--text:#f5f7ff;--muted:#91a0bb;--accent:#ff8757;--accent2:#ffb184;--green:#4ade80;--yellow:#fbbf24;--line:rgba(255,255,255,.085)}
 *{box-sizing:border-box}
@@ -19,6 +19,13 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:1
 .match-note{font-size:12px;color:#aebbd2;margin-top:4px;line-height:1.45}
 .banner-note{margin-top:10px;padding:9px 12px;border-radius:11px;background:rgba(255,177,132,.1);border:1px solid rgba(255,177,132,.25);color:var(--accent2);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
 .banner-note:empty{display:none}
+.countdown-box{margin-top:12px;padding:12px 14px;border-radius:14px;background:#0c1424;border:1px solid rgba(255,135,87,.28)}
+.countdown-box[hidden]{display:none}
+.countdown-label{font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--accent2)}
+.countdown-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.cd-cell{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center}
+.cd-num{font-size:20px;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums}
+.cd-unit{font-size:10px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
 .teams{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
 .team-box{min-width:0;background:#0c1424;border:1px solid var(--line);border-radius:14px;padding:11px}
 .team-head{display:flex;align-items:center;gap:8px}
@@ -58,12 +65,20 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
   <section class="match-card">
     <div class="status-row">
       <span class="dot" id="statusDot"></span>
-      <span id="statusStr">LIVE</span>
+      <span id="statusStr">COUNTDOWN</span>
       <span class="status-sub" id="gameState"></span>
       <span class="updated-top" id="updatedTop">Syncing...</span>
     </div>
-    <div class="match-title" id="matchTitle">India vs Sri Lanka, 3rd ODI</div>
-    <div class="match-note" id="matchNote">3rd ODI · Live Scorecard</div>
+    <div class="match-title" id="matchTitle">India vs Sri Lanka, 1st T20I, Today, 7 PM</div>
+    <div class="match-note" id="matchNote">1st T20I · Rajkot · Starts at 7:00 PM IST</div>
+    <div class="countdown-box" id="countdownBox">
+      <div class="countdown-label">Match Starts In (7:00 PM IST)</div>
+      <div class="countdown-grid">
+        <div class="cd-cell"><div class="cd-num" id="cdHours">00</div><div class="cd-unit">Hours</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cdMins">00</div><div class="cd-unit">Minutes</div></div>
+        <div class="cd-cell"><div class="cd-num" id="cdSecs">00</div><div class="cd-unit">Seconds</div></div>
+      </div>
+    </div>
     <div class="banner-note" id="tossBanner"></div>
     <div class="teams" id="teamsGrid"></div>
   </section>
@@ -104,16 +119,17 @@ table.score-table{width:100%;border-collapse:collapse;min-width:340px;font-size:
     <div class="info-strip" id="extraInfo"></div>
   </section>
 
-  <div class="footer" id="footerText">Auto refresh every 2 minutes</div>
+  <div class="footer" id="footerText">Auto refresh every 2 minutes after 7:00 PM IST</div>
 </main>
 
 <script>
 (()=>{
 'use strict';
-const MATCH_ID='6a9670eb474dc1787d3e8c68',
-MATCH_LABEL='India vs Sri Lanka, 3rd ODI',
+const MATCH_ID='6a9670e5474dc1787d3e8c64',
+MATCH_LABEL='India vs Sri Lanka, 1st T20I, Today, 7 PM',
 API_URL=`https://cricvoice2.aminurmarch.workers.dev/?matchId=${MATCH_ID}`,
 REFRESH_MS=120000,
+START_TIME_IST='2026-12-22T19:00:00+05:30',
 $=id=>document.getElementById(id),
 hasVal=v=>v!==undefined&&v!==null&&String(v).trim()!==''&&String(v).trim()!=='—',
 esc=v=>hasVal(v)?String(v).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])):'—';
@@ -133,17 +149,59 @@ const IND_PLAYERS=new Set([
   'rohit sharma','shubman gill','virat kohli','shreyas iyer','kl rahul',
   'rishabh pant','hardik pandya','axar patel','ravindra jadeja','washington sundar',
   'kuldeep yadav','jasprit bumrah','mohammed siraj','arshdeep singh','khaleel ahmed',
-  'riyan parag','shivam dube'
+  'riyan parag','shivam dube','abhishek sharma','tilak varma','ishan kishan',
+  'vaibhav sooryavanshi','varun chakaravarthy','shahbaz ahmed','naman dhir'
 ]);
 
 const SL_PLAYERS=new Set([
   'pathum nissanka','avishka fernando','kusal mendis','sadeera samarawickrama',
   'charith asalanka','janith liyanage','dunith wellalage','wanindu hasaranga',
   'dasun shanaka','maheesh theekshana','asitha fernando','dilshan madushanka',
-  'dushmantha chameera','jeffrey vandersay','nuwan thushara'
+  'dushmantha chameera','jeffrey vandersay','nuwan thushara','kamindu mendis',
+  'chamindu wickramasinghe','binura fernando','lahiru udara','vijaykanth viyaskanth'
 ]);
 
 let busy=false,latestPayload=INITIAL_DATA,latestStamp='',selectedInnIndex=null,userPickedInn=false;
+let pollTimer=null,countdownTimer=null,liveStarted=false;
+const targetMs=Date.parse(START_TIME_IST);
+
+function isMatchLiveWindow(){
+  return Number.isNaN(targetMs) || Date.now() >= targetMs;
+}
+
+function pad2(n){return String(Math.max(0,n)).padStart(2,'0');}
+
+function updateCountdown(){
+  const box=$('countdownBox');
+  const now=Date.now();
+  const diff=targetMs-now;
+
+  if(Number.isNaN(targetMs) || diff<=0){
+    box.hidden=true;
+    if(countdownTimer){clearInterval(countdownTimer);countdownTimer=null;}
+    if(!liveStarted){
+      liveStarted=true;
+      startLivePolling();
+      if(latestPayload)renderData(latestPayload,latestStamp,{forceLatest:true});
+    }
+    return false;
+  }
+
+  box.hidden=false;
+  const totalSec=Math.floor(diff/1000);
+  const hrs=Math.floor(totalSec/3600);
+  const mins=Math.floor((totalSec%3600)/60);
+  const secs=totalSec%60;
+
+  $('cdHours').textContent=pad2(hrs);
+  $('cdMins').textContent=pad2(mins);
+  $('cdSecs').textContent=pad2(secs);
+  $('statusDot').style.background=$('statusStr').style.color='var(--yellow)';
+  $('statusStr').textContent='COUNTDOWN';
+  $('gameState').textContent='· STARTS 7:00 PM IST';
+  $('updatedTop').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+  return true;
+}
 
 function extractResult(payload){
   if(!payload||typeof payload!=='object')return null;
@@ -213,6 +271,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   const r=extractResult(payload);
   if(!r||typeof r!=='object')return;
 
+  const isLive=isMatchLiveWindow();
   const innList=Array.isArray(r.innings_batting_order)?r.innings_batting_order:(Array.isArray(r.innings)?r.innings:[]);
   const currentIdx=Math.max(0,innList.length-1);
 
@@ -235,13 +294,21 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   const statusNote=resolveStatusNote(r);
   const hasScoreData=innList.length>0&&(hasVal(inn.run_str)||hasVal(inn.runs)||(Array.isArray(inn.player_batting_order)&&inn.player_batting_order.length>0));
 
-  $('statusDot').style.background=$('statusStr').style.color='var(--green)';
-  $('statusStr').textContent=r.match_status_str||r.status_str||'LIVE';
-  $('gameState').textContent=inn.key?`· ${String(inn.key).toUpperCase()}${isCurrentInn?' · CURRENT':''}`:'';
+  if(isLive){
+    $('countdownBox').hidden=true;
+    $('statusDot').style.background=$('statusStr').style.color='var(--green)';
+    $('statusStr').textContent=r.match_status_str||r.status_str||'LIVE';
+    $('gameState').textContent=inn.key?`· ${String(inn.key).toUpperCase()}${isCurrentInn?' · CURRENT':''}`:'';
+  }else{
+    $('statusDot').style.background=$('statusStr').style.color='var(--yellow)';
+    $('statusStr').textContent='COUNTDOWN';
+    $('gameState').textContent='· STARTS 7:00 PM IST';
+  }
+
   $('matchTitle').textContent=title;
   $('matchNote').textContent=innList.length>0
     ?`${inningLabel(inn,selectedInnIndex,innList)} · ${meta.bat} batting vs ${meta.bowl}`
-    :'3rd ODI · Live Scorecard';
+    :'1st T20I · Rajkot · Starts at 7:00 PM IST';
 
   const bannerParts=[];
   if(hasVal(statusNote))bannerParts.push(statusNote);
@@ -252,7 +319,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   const batScoreText=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'0'}`:'—');
   $('teamsGrid').innerHTML=`
     <div class="team-box">
-      <div class="team-head"><div><div class="team-name">${esc(meta.bat)}</div><div class="team-role">BATTING · 3RD ODI</div></div></div>
+      <div class="team-head"><div><div class="team-name">${esc(meta.bat)}</div><div class="team-role">BATTING · 1ST T20I</div></div></div>
       <div class="team-score">${esc(batScoreText)}</div>
     </div>
   `;
@@ -276,7 +343,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td>${esc(b.sixes)}</td>
       <td>${esc(b.strike_rate)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${hasScoreData?'No batting data yet':'Syncing batting data...'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isLive?(hasScoreData?'No batting data yet':'Syncing batting data...'):'Live score starts at 7:00 PM IST'}</td></tr>`;
 
   const bowls=Array.isArray(inn.player_bowling_order)?inn.player_bowling_order:(Array.isArray(inn.bowlers)?inn.bowlers:[]);
   $('bowlBody').innerHTML=bowls.length?bowls.map(p=>{
@@ -289,7 +356,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td><strong>${esc(bw.wickets)}</strong></td>
       <td>${esc(bw.economy??bw.econ)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${hasScoreData?'No bowling data yet':'Syncing bowling data...'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isLive?(hasScoreData?'No bowling data yet':'Syncing bowling data...'):'Bowling figures available after 7:00 PM IST'}</td></tr>`;
 
   $('inningTitle').textContent=(innList.length?inningLabel(inn,selectedInnIndex,innList):'Match')+' Summary';
   $('inningScore').textContent=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'—'}`:'—');
@@ -308,11 +375,13 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   if(hasVal(statusNote))infoBlocks.push(`<div><strong>Match Update:</strong> ${esc(statusNote)}</div>`);
   if(fow.length)infoBlocks.push(`<div><strong>Fall of Wickets:</strong><div class="chips">${fow.map(w=>`<span class="chip">${esc(w)}</span>`).join('')}</div></div>`);
   if(ytb.length)infoBlocks.push(`<div><strong>Yet to Bat:</strong> ${esc(ytb.join(', '))}</div>`);
-  $('extraInfo').innerHTML=infoBlocks.length?infoBlocks.join('<div style="height:10px"></div>'):'Waiting for live innings updates...';
+  $('extraInfo').innerHTML=infoBlocks.length?infoBlocks.join('<div style="height:10px"></div>'):(isLive?'Waiting for live innings updates...':'Countdown active until 7:00 PM IST. Live score polls every 2 minutes after start.');
 
   const fStamp=stamp||payload.datetime||payload.modified||'';
-  $('updatedTop').textContent=fStamp.split(' ')[1]||new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
-  $('footerText').textContent=`${fStamp?`Feed: ${fStamp} · `:''}Auto refresh every 2 minutes`;
+  if(isLive){
+    $('updatedTop').textContent=fStamp.split(' ')[1]||new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+  }
+  $('footerText').textContent=`${fStamp?`Feed: ${fStamp} · `:''}${isLive?'Auto refresh every 2 minutes':'Countdown until 7:00 PM IST · Auto refresh every 2 minutes after start'}`;
 }
 
 $('inningTabs').addEventListener('click',e=>{
@@ -324,7 +393,7 @@ $('inningTabs').addEventListener('click',e=>{
 });
 
 async function fetchMatch(){
-  if(busy||document.hidden)return;
+  if(busy||document.hidden||!isMatchLiveWindow())return;
   busy=true;
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9e3);
   try{
@@ -342,11 +411,28 @@ async function fetchMatch(){
   }
 }
 
+function startLivePolling(){
+  if(pollTimer)return;
+  fetchMatch();
+  pollTimer=setInterval(fetchMatch,REFRESH_MS);
+}
+
 renderData(INITIAL_DATA,null,{forceLatest:true});
-fetchMatch();
-setInterval(fetchMatch,REFRESH_MS);
+if(updateCountdown()){
+  countdownTimer=setInterval(updateCountdown,1000);
+}else{
+  liveStarted=true;
+  startLivePolling();
+}
+
 document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden)fetchMatch();
+  if(!document.hidden){
+    updateCountdown();
+    if(isMatchLiveWindow()){
+      startLivePolling();
+      fetchMatch();
+    }
+  }
 });
 })();
 </script>
