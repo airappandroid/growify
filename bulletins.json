@@ -3,15 +3,15 @@
     "id": "hindi",
     "tabTitle": "Hindi",
     "name": "AIR Hindi Samachar",
-    "time": "22 DEC • 9:00 AM",
-    "streamUrl": "https://newsonair.gov.in/wp-content/uploads/2026/12/Samachar-Prabhat-0800-0815-22.mp3"
+    "time": "22 DEC • 2:00 PM",
+    "streamUrl": "https://newsonair.gov.in/wp-content/uploads/2026/12/dopahar-2.mp3"
   },
   {
     "id": "english",
     "tabTitle": "English",
     "name": "AIR English News",
-    "time": "22 DEC • 9:00 AM",
-    "streamUrl": "https://newsonair.gov.in/wp-content/uploads/2026/12/Morning-News-0815-0830-20.mp3"
+    "time": "22 DEC • 2:00 PM",
+    "streamUrl": "https://newsonair.gov.in/wp-content/uploads/2026/12/midday-eng-3.mp3"
   },
   {
     "id": "bbc",
