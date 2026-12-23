@@ -499,23 +499,23 @@ function getUKDateTime() {
     return { year, month, day, minutesNow: hour * 60 + minute };
 }
 
-// BBC Radio 5 Sports Extra Schedule (Wed, 23 Dec 2026 | UK Time)
+// BBC Radio 5 Sports Extra Schedule (Thu, 24 Dec 2026 | UK Time)
 const EVENTS_CONFIG = [
     {
         sport: "CRICKET",
         program: "Big Bash League 2026",
-        title: "Adelaide Strikers v Sydney Thunder",
+        title: "Melbourne Renegades v Hobart Hurricanes",
         timeDisplay: "8:00 AM",
-        dateDisplay: "Wed, 23 Dec",
+        dateDisplay: "Thu, 24 Dec",
         year: 2026,
         month: 12,
-        day: 23,
+        day: 24,
         startMin: 480,
         endMin: 705
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ffa6cee09946f77bd553";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff74cee09946f77bd52c";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
