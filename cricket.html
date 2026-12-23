@@ -97,7 +97,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   </div>
   <div class="match-switch" role="group" aria-label="Select match">
     <button type="button" id="matchSABANG" class="active" aria-pressed="true">🇮🇳 India vs Sri Lanka</button>
-    <button type="button" id="matchBHSS" aria-pressed="false">⚡ Adelaide Strikers vs Sydney Thunder</button>
+    <button type="button" id="matchBHSS" aria-pressed="false">⚡ Melbourne Renegades vs Hobart Hurricanes</button>
   </div>
 </header>
 
@@ -134,7 +134,7 @@ For privacy questions, contact the app developer: aminurmarch4@gmail.com</p>
 'use strict';
 
 const IND_SL_1ST_T20I_START_MS = Date.parse('2026-12-22T19:00:00+05:30');
-const STR_THU_10TH_MATCH_START_MS = Date.parse('2026-12-23T13:45:00+05:30');
+const REN_HUR_11TH_MATCH_START_MS = Date.parse('2026-12-24T13:45:00+05:30');
 
 const MATCHES={
   sabang:{
@@ -147,13 +147,13 @@ const MATCHES={
     startTimeMs: IND_SL_1ST_T20I_START_MS
   },
   bhss:{
-    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ffa6cee09946f77bd553',
-    id:'6a92ffa6cee09946f77bd553',
-    name:'Adelaide Strikers vs Sydney Thunder, 10th Match',
-    team1:{flag:'⚡',name:'Adelaide Strikers',code:'STR'},
-    team2:{flag:'⚡',name:'Sydney Thunder',code:'THU'},
-    fallback:'ADELAIDE STRIKERS vs SYDNEY THUNDER · 10TH MATCH · 23 DEC, 1:45 PM IST',
-    startTimeMs: STR_THU_10TH_MATCH_START_MS
+    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff74cee09946f77bd52c',
+    id:'6a92ff74cee09946f77bd52c',
+    name:'Melbourne Renegades vs Hobart Hurricanes, 11th Match',
+    team1:{flag:'⚡',name:'Melbourne Renegades',code:'REN'},
+    team2:{flag:'⚡',name:'Hobart Hurricanes',code:'HUR'},
+    fallback:'MELBOURNE RENEGADES vs HOBART HURRICANES · 11TH MATCH · 24 DEC, 1:45 PM IST',
+    startTimeMs: REN_HUR_11TH_MATCH_START_MS
   }
 };
 const REFRESH_MS=2 * 60 * 1000;
