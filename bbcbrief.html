@@ -161,7 +161,7 @@ h1{font-size:clamp(27px,7vw,36px);line-height:1.12;letter-spacing:-.04em;margin:
       <div class="quote-mark" aria-hidden="true">“</div>
       <p class="quote-text" id="dailyQuote"></p>
       <div class="quote-thought"><div class="quote-kicker">THOUGHT OF THE DAY</div><p class="quote-reflection" id="dailyThought"></p></div>
-      <div class="quote-actions"><span class="section-sub" id="quoteStatus" role="status"></span><button class="quote-btn" id="copyQuote" type="button">Copy</button><button class="quote-btn" id="shareQuote" type="button">Share</button></div>
+      <div class="quote-actions"><span class="section-sub" id="quoteStatus" role="status"></span><button class="quote-btn" id="copyQuote" type="button">Copy</button></div>
     </div>
   </section>
 
@@ -405,10 +405,6 @@ async function copyInspiration(){
   catch(e){const t=document.createElement('textarea');t.value=inspirationText();t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy');}catch(e){}t.remove();status.textContent=ok?'Copied!':'Copy unavailable';}
 }
 document.getElementById('copyQuote').addEventListener('click',copyInspiration);
-document.getElementById('shareQuote').addEventListener('click',async()=>{
-  if(navigator.share){try{await navigator.share({title:'Daily Inspiration',text:inspirationText()});}catch(e){if(e.name!=='AbortError')await copyInspiration();}}
-  else await copyInspiration();
-});
 updateInspiration();
 setInterval(updateInspiration,15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateInspiration();});
