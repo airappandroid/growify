@@ -109,6 +109,17 @@ h1{font-size:clamp(27px,7vw,36px);line-height:1.12;letter-spacing:-.04em;margin:
 .podcast-play svg{width:15px;height:15px;fill:#fff;margin-left:2px}
 
 @media(min-width:560px){.page{padding-left:22px;padding-right:22px}.news-list{grid-template-columns:1fr 1fr}.news-item{min-height:104px}}
+
+.quote-card{border-color:rgba(234,182,92,.25)}
+.quote-top,.quote-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.quote-kicker{color:#eab65c;font-size:11px;font-weight:800;letter-spacing:.08em}
+.quote-mark{color:#eab65c;font:700 48px Georgia;line-height:1;margin-top:12px;height:34px}
+.quote-text{font-size:17px;font-weight:600;font-style:italic;line-height:1.55;margin:0 0 15px}
+.quote-thought{border-top:1px solid var(--line);padding-top:13px}
+.quote-reflection{font-size:13px;color:#d5def0;line-height:1.6;margin:7px 0 14px}
+.quote-actions{justify-content:flex-end;flex-wrap:wrap}
+.quote-btn{background:var(--glass);border:1px solid var(--line);color:#dce4f5;border-radius:9px;padding:8px 12px;font-size:12px}
+
 </style>
 </head>
 <body>
@@ -143,6 +154,16 @@ h1{font-size:clamp(27px,7vw,36px);line-height:1.12;letter-spacing:-.04em;margin:
     <div class="news-list" id="newsList"><div class="skeleton"></div><div class="skeleton"></div></div>
   </section>
 
+  <section class="section" aria-labelledby="quoteHeading">
+    <div class="section-head"><h2 class="section-title" id="quoteHeading">💡 Quote &amp; Thought of the Day</h2></div>
+    <div class="card quote-card">
+      <div class="quote-top"><span class="quote-kicker">DAILY INSPIRATION</span><span class="section-sub" id="quoteDate"></span></div>
+      <div class="quote-mark" aria-hidden="true">“</div>
+      <p class="quote-text" id="dailyQuote"></p>
+      <div class="quote-thought"><div class="quote-kicker">THOUGHT OF THE DAY</div><p class="quote-reflection" id="dailyThought"></p></div>
+      <div class="quote-actions"><span class="section-sub" id="quoteStatus" role="status"></span><button class="quote-btn" id="copyQuote" type="button">Copy</button><button class="quote-btn" id="shareQuote" type="button">Share</button></div>
+    </div>
+  </section>
 
   <section class="section" aria-labelledby="podcastHeading">
     <div class="section-head">
@@ -304,8 +325,6 @@ async function loadBriefing() {
 
   try {
     const url = `${API_BASE}?city=${encodeURIComponent(city)}&_=${Date.now()}`;
-    // Do not add custom request headers here. They trigger a CORS preflight
-    // in some Android WebViews, while the Worker only allows simple GET requests.
     const response = await fetch(url, {
       method:"GET",
       mode:"cors",
@@ -320,13 +339,79 @@ async function loadBriefing() {
   } catch (error) {
     if (!currentNews.length) newsList.innerHTML = '<div class="empty">News is temporarily unavailable.</div>';
     if (weatherDetails.querySelector(".skeleton")) renderWeather(null);
-  } finally {
   }
 }
 
 citySelect.addEventListener("change", loadBriefing);
 
 loadBriefing();
+
+const dailyInspiration = [
+  ["Discipline is choosing between what you want now and what you want most.", "Trim one distraction before noon so your main task gets clean focus."],
+  ["Clarity comes from action, not from waiting for certainty.", "Draft a rough first version instead of polishing an idea in your head."],
+  ["Consistency compounds quietly long before anyone applauds.", "Show up for twenty minutes today even if energy feels low."],
+  ["What you measure and review honestly begins to improve.", "Spend two minutes tonight noting one thing that worked and one leak."],
+  ["Calm attention is a competitive advantage in a noisy world.", "Leave your phone in another room for the first half hour of work."],
+  ["Most bottlenecks are decisions you have been avoiding.", "Name the single choice you are delaying and make a provisional call."],
+  ["Simplicity scales; cleverness usually just adds maintenance.", "Remove one step from a routine that already feels heavier than it should."],
+  ["Patience is not passivity; it is staying steady while the work matures.", "Resist changing your plan over one rough session or a single bad day."],
+  ["Listen to understand the premise before defending your position.", "Ask one clarifying question before offering a counter-argument."],
+  ["Energy management matters more than squeezing another hour from the clock.", "Take a real break away from screens before fatigue turns into errors."],
+  ["Standards are set by what you tolerate when nobody is watching.", "Finish the last ten percent of a job with the same care as the first."],
+  ["Good systems protect you on days when motivation disappears.", "Pre-decide tomorrow's top priority before shutting down tonight."],
+  ["Curiosity dissolves defensiveness faster than debate.", "Treat a surprising result as data rather than a personal verdict."],
+  ["Depth beats breadth when you are trying to build real leverage.", "Go one layer deeper on a single skill instead of bookmarking five more."],
+  ["Boundaries are clearer when stated calmly and early.", "Say no to a low-value commitment before your calendar is already full."],
+  ["Gratitude sharpens perspective without dulling ambition.", "Acknowledge one person who made your week easier and send a quick note."],
+  ["Speed without direction only gets you lost faster.", "Verify the metric or goal before optimizing the workflow."],
+  ["Recovery is part of the training cycle, not an interruption to it.", "Protect your sleep window tonight as seriously as a morning appointment."],
+  ["Honest feedback is cheaper than learning the hard way years later.", "Invite one candid critique on something you care about."],
+  ["Focus is mostly subtraction.", "Close the tabs you will not genuinely use in the next hour."],
+  ["A good question often saves hours of the wrong effort.", "Re-state the problem in one sentence before searching for a fix."],
+  ["Confidence grows from kept promises to yourself.", "Pick one modest commitment for today and honour it completely."],
+  ["Perspective returns when you zoom out to a five-year horizon.", "Ask whether this frustration will still matter next winter."],
+  ["Craft lives in the details people only notice by their absence.", "Check edge cases, copy, and timing once more before shipping."],
+  ["Generosity in sharing what you know builds durable trust.", "Write down a short answer or shortcut that could save someone else time."],
+  ["Adaptability beats rigid prediction in fast-moving markets.", "Define your exit or adjustment rule before emotions enter the room."],
+  ["Stillness helps you separate signal from urgency.", "Pause for sixty seconds before reacting to an alarming message."],
+  ["Ownership starts the moment you stop blaming the hand you were dealt.", "Identify the smallest lever inside your direct control right now."],
+  ["Reputation is built in ordinary exchanges, not press releases.", "Keep your tone steady and fair even under pressure."],
+  ["Learning accelerates when you teach what you just figured out.", "Explain today's key lesson aloud in plain language without notes."],
+  ["Finish one meaningful thing before starting the next.", "Resist switching tracks mid-sprint unless new facts demand it."],
+  ["Respect the fundamentals; they rarely go out of fashion.", "Return to core principles whenever a complex strategy stops making sense."],
+  ["A rested mind spots patterns an exhausted one misses.", "Step outside for a short walk when you feel mentally stuck."],
+  ["Trust is earned through predictability over time.", "Under-promise on timelines and communicate early if anything shifts."],
+  ["Joy is easier to find when you stop postponing it for milestones.", "Enjoy a quiet cup of tea or a real conversation without multitasking."]
+];
+
+let inspirationDay = '';
+function updateInspiration(){
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now);
+  const part = name => Number(parts.find(p=>p.type===name).value);
+  const day = Math.floor(Date.UTC(part('year'),part('month')-1,part('day'))/86400000);
+  if(inspirationDay===day)return;
+  inspirationDay=day;
+  const pair=dailyInspiration[((day%dailyInspiration.length)+dailyInspiration.length)%dailyInspiration.length];
+  document.getElementById('dailyQuote').textContent=pair[0];
+  document.getElementById('dailyThought').textContent=pair[1];
+  document.getElementById('quoteDate').textContent=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',timeZone:'Europe/London'}).format(now);
+  document.getElementById('todayDate').textContent=ukDate(now);
+}
+function inspirationText(){return 'Quote of the Day: '+document.getElementById('dailyQuote').textContent+'\n\nThought of the Day: '+document.getElementById('dailyThought').textContent;}
+async function copyInspiration(){
+  const status=document.getElementById('quoteStatus');
+  try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(inspirationText());status.textContent='Copied!';}
+  catch(e){const t=document.createElement('textarea');t.value=inspirationText();t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy');}catch(e){}t.remove();status.textContent=ok?'Copied!':'Copy unavailable';}
+}
+document.getElementById('copyQuote').addEventListener('click',copyInspiration);
+document.getElementById('shareQuote').addEventListener('click',async()=>{
+  if(navigator.share){try{await navigator.share({title:'Daily Inspiration',text:inspirationText()});}catch(e){if(e.name!=='AbortError')await copyInspiration();}}
+  else await copyInspiration();
+});
+updateInspiration();
+setInterval(updateInspiration,15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateInspiration();});
 </script>
 </body>
 </html>
