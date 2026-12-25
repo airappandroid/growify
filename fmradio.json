@@ -526,6 +526,20 @@
     "logo": "https://ik.imagekit.io/sqt8ptw1k/32707006_ico.png"
   },
   {
+    "id": "radio73",
+    "name": "Synergy FM",
+    "category": "Nepali",
+    "trigger": "go:syn",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32707612_ico.png"
+  },
+  {
+    "id": "radio74",
+    "name": "Radio Baadal",
+    "category": "Nepali",
+    "trigger": "go:baad",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32797099_ico.png"
+  },
+  {
     "id": "radio14",
     "name": "Punjabi Dhol Beats",
     "category": "Punjabi",
