@@ -96,8 +96,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     </div>
   </div>
   <div class="match-switch" role="group" aria-label="Select match">
-    <button type="button" id="matchSABANG" class="active" aria-pressed="true">🇮🇳 India vs Sri Lanka (2nd T20I)</button>
-    <button type="button" id="matchBHSS" aria-pressed="false">⚡ Melbourne Renegades vs Hobart Hurricanes</button>
+    <button type="button" id="matchAUSNZ" class="active" aria-pressed="true">🇦🇺 Australia vs New Zealand (3rd Test)</button>
+    <button type="button" id="matchSABANG" aria-pressed="false">🇮🇳 India vs Sri Lanka (2nd T20I)</button>
   </div>
 </header>
 
@@ -106,9 +106,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     <div class="match-head">
       <div class="match-head-left">
         <div class="live"><span class="dot" id="liveDot" style="background:var(--green)"></span><span class="live-text" id="liveLabel">LIVE</span><span class="status" id="status">STARTED</span></div>
-        <div class="note" id="matchNote">INDIA vs SRI LANKA · 2nd T20I · 24 DEC, 7:00 PM IST</div>
+        <div class="note" id="matchNote">AUSTRALIA vs NEW ZEALAND · 3RD TEST · 26 DEC, 5:00 AM IST</div>
       </div>
-      <button class="inline-audio-btn" id="audioBtn" type="button" aria-label="India vs Sri Lanka, 2nd T20I Audio Commentary">🎙️ Audio</button>
+      <button class="inline-audio-btn" id="audioBtn" type="button" aria-label="Australia vs New Zealand, 3rd Test Audio Commentary">🎙️ Audio</button>
     </div>
     <div class="timer-bar" id="timerBar" hidden>
       <span class="timer-pill" id="matchTimer">00:00</span>
@@ -133,10 +133,19 @@ For privacy questions, contact the app developer: aminurmarch4@gmail.com</p>
 (function(){
 'use strict';
 
+const AUS_NZ_3RD_TEST_START_MS = Date.parse('2026-12-26T05:00:00+05:30');
 const IND_SL_2ND_T20I_START_MS = Date.parse('2026-12-24T19:00:00+05:30');
-const REN_HUR_11TH_MATCH_START_MS = Date.parse('2026-12-24T13:45:00+05:30');
 
 const MATCHES={
+  ausnz:{
+    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=69e3a51ea54fc8e6ddf57547',
+    id:'69e3a51ea54fc8e6ddf57547',
+    name:'Australia vs New Zealand, 3rd Test',
+    team1:{flag:'🇦🇺',name:'Australia',code:'AUS'},
+    team2:{flag:'🇳🇿',name:'New Zealand',code:'NZ'},
+    fallback:'AUSTRALIA vs NEW ZEALAND · 3RD TEST · 26 DEC, 5:00 AM IST',
+    startTimeMs: AUS_NZ_3RD_TEST_START_MS
+  },
   sabang:{
     url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a9670e9474dc1787d3e8c67',
     id:'6a9670e9474dc1787d3e8c67',
@@ -145,19 +154,10 @@ const MATCHES={
     team2:{flag:'🇱🇰',name:'Sri Lanka',code:'SL'},
     fallback:'INDIA vs SRI LANKA · 2nd T20I · 24 DEC, 7:00 PM IST',
     startTimeMs: IND_SL_2ND_T20I_START_MS
-  },
-  bhss:{
-    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff74cee09946f77bd52c',
-    id:'6a92ff74cee09946f77bd52c',
-    name:'Melbourne Renegades vs Hobart Hurricanes, 11th Match',
-    team1:{flag:'⚡',name:'Melbourne Renegades',code:'REN'},
-    team2:{flag:'⚡',name:'Hobart Hurricanes',code:'HUR'},
-    fallback:'MELBOURNE RENEGADES vs HOBART HURRICANES · 11TH MATCH · 24 DEC, 1:45 PM IST',
-    startTimeMs: REN_HUR_11TH_MATCH_START_MS
   }
 };
 const REFRESH_MS=2 * 60 * 1000;
-let currentMatch=MATCHES.sabang;
+let currentMatch=MATCHES.ausnz;
 const $=id=>document.getElementById(id);
 const isValidVal=v=>v!==undefined && v!==null && String(v).trim()!=='' && String(v).trim()!=='—';
 const text=v=>(isValidVal(v)?String(v).trim():'—');
@@ -229,10 +229,10 @@ function selectMatch(key){
   currentMatch=next;hasData=false;currentMatchIsActiveOrDone=false;
   if(controller)controller.abort();
   controller=null;busy=false;
+  $('matchAUSNZ').classList.toggle('active',key==='ausnz');
   $('matchSABANG').classList.toggle('active',key==='sabang');
-  $('matchBHSS').classList.toggle('active',key==='bhss');
+  $('matchAUSNZ').setAttribute('aria-pressed',String(key==='ausnz'));
   $('matchSABANG').setAttribute('aria-pressed',String(key==='sabang'));
-  $('matchBHSS').setAttribute('aria-pressed',String(key==='bhss'));
   syncMatchAudioButton();
   if(currentMatch.forceDraw){
     currentMatchIsActiveOrDone=true;
@@ -253,8 +253,8 @@ function selectMatch(key){
   $('scorecardBtn').textContent='Full Scorecard →';
   update();
 }
+$('matchAUSNZ').onclick=()=>selectMatch('ausnz');
 $('matchSABANG').onclick=()=>selectMatch('sabang');
-$('matchBHSS').onclick=()=>selectMatch('bhss');
 
 $('scorecardBtn').onclick=()=>{location.href=currentMatch===MATCHES.sabang?'go:card1':'go:card';};
 $('audioBtn').onclick=()=>{location.href='go:commentary';};
