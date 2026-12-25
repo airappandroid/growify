@@ -540,18 +540,18 @@
     "logo": "https://ik.imagekit.io/sqt8ptw1k/32797099_ico.png"
   },
   {
-    "id": "radio14",
-    "name": "Punjabi Dhol Beats",
+    "id": "radio75",
+    "name": "Dhol Radio",
     "category": "Punjabi",
-    "trigger": "go:radio14",
-    "logo": "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=300&auto=format&fit=crop&q=80"
+    "trigger": "go:dhol",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32893539_ico.png"
   },
   {
-    "id": "radio15",
-    "name": "Desi Punjabi Hits",
+    "id": "radio76",
+    "name": "Punjabi USA",
     "category": "Punjabi",
-    "trigger": "go:radio15",
-    "logo": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&auto=format&fit=crop&q=80"
+    "trigger": "go:pusa",
+    "logo": "https://ik.imagekit.io/sqt8ptw1k/32893545_ico.png"
   },
   {
     "id": "radio16",
