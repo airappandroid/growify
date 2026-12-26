@@ -499,24 +499,72 @@ function getUKDateTime() {
     return { year, month, day, minutesNow: hour * 60 + minute };
 }
 
-// BBC Radio 5 Sports Extra Schedule (Fri, 25 Dec 2026 | UK Time)
+// BBC Radio 5 Sports Extra Schedule (Sat, 26 Dec 2026 | UK Time)
 const EVENTS_CONFIG = [
     {
         sport: "CRICKET",
-        program: "Test Match Special",
-        title: "Australia v New Zealand - 3rd Test, Day 1",
-        timeDisplay: "11:00 PM",
-        dateDisplay: "25 DEC",
+        program: "Big Bash League 2026",
+        title: "Sydney Sixers v Brisbane Heat",
+        timeDisplay: "7:05 AM",
+        dateDisplay: "26 DEC",
         year: 2026,
         month: 12,
-        day: 25,
-        startMin: 1380,
+        day: 26,
+        startMin: 425,
+        endMin: 605
+    },
+    {
+        sport: "CRICKET",
+        program: "Big Bash League 2026",
+        title: "Perth Scorchers v Melbourne Stars",
+        timeDisplay: "10:05 AM",
+        dateDisplay: "26 DEC",
+        year: 2026,
+        month: 12,
+        day: 26,
+        startMin: 605,
+        endMin: 895
+    },
+    {
+        sport: "FOOTBALL",
+        program: "Premier League Football",
+        title: "Everton v Sunderland",
+        timeDisplay: "2:55 PM",
+        dateDisplay: "26 DEC",
+        year: 2026,
+        month: 12,
+        day: 26,
+        startMin: 895,
+        endMin: 1060
+    },
+    {
+        sport: "FOOTBALL",
+        program: "Scottish Premiership Football",
+        title: "Kilmarnock v Rangers",
+        timeDisplay: "5:40 PM",
+        dateDisplay: "26 DEC",
+        year: 2026,
+        month: 12,
+        day: 26,
+        startMin: 1060,
+        endMin: 1385
+    },
+    {
+        sport: "CRICKET",
+        program: "International Cricket",
+        title: "Australia v New Zealand - 3rd Test, Day 2",
+        timeDisplay: "11:05 PM",
+        dateDisplay: "26 DEC",
+        year: 2026,
+        month: 12,
+        day: 26,
+        startMin: 1385,
         endMin: 1440,
         endMinWrap: 420
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=69e3a51ea54fc8e6ddf57547";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ffa4cee09946f77bd551";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
@@ -583,7 +631,7 @@ function updateBannerUI() {
 
     for (const ev of EVENTS_CONFIG) {
         const isToday = ev.year === uk.year && ev.month === uk.month && ev.day === uk.day;
-        const isDayAfter = ev.year === uk.year && ev.month === uk.month && uk.day === ev.day + 1;
+        const isDayAfter = ev.year === uk.year && ev.month === uk.month && ev.day === uk.day + 1;
         const isFuture = ev.year > uk.year ||
             (ev.year === uk.year && (ev.month > uk.month || (ev.month === uk.month && ev.day > uk.day)));
 
