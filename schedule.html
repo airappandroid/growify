@@ -440,7 +440,7 @@
 
       <nav class="filter-bar" role="tablist" aria-label="Match format filter">
         <button class="tab-btn active" data-filter="ALL" role="tab" aria-selected="true">
-          All <span class="tab-count" id="count-ALL">16</span>
+          All <span class="tab-count" id="count-ALL">13</span>
         </button>
         <button class="tab-btn" data-filter="Test" role="tab" aria-selected="false">
           Test <span class="tab-count" id="count-Test">5</span>
@@ -449,7 +449,7 @@
           ODI <span class="tab-count" id="count-ODI">8</span>
         </button>
         <button class="tab-btn" data-filter="T20I" role="tab" aria-selected="false">
-          T20I <span class="tab-count" id="count-T20I">3</span>
+          T20I <span class="tab-count" id="count-T20I">0</span>
         </button>
       </nav>
     </div>
@@ -459,46 +459,13 @@
   <main class="container" id="schedule-root" aria-live="polite"></main>
 
   <footer class="container">
-    Upcoming fixtures only &bull; Start times in Indian Standard Time (IST)
+    Upcoming fixtures from 3 Jan 2027 &bull; Start times in Indian Standard Time (IST)
   </footer>
 
   <script>
     (function () {
-      // Exact 16 upcoming matches in chronological order (IST only)
+      // Upcoming matches from 3 Jan 2027 in chronological order (IST only)
       const MATCHES = [
-        {
-          id: 1,
-          series: "Sri Lanka tour of India, 2026",
-          date: "Tue, 22 Dec 2026",
-          title: "1st T20I",
-          format: "T20I",
-          team1: "India",
-          team2: "Sri Lanka",
-          venue: "Niranjan Shah Stadium, Khandheri, Rajkot",
-          time: "7:00 PM IST"
-        },
-        {
-          id: 2,
-          series: "Sri Lanka tour of India, 2026",
-          date: "Thu, 24 Dec 2026",
-          title: "2nd T20I",
-          format: "T20I",
-          team1: "India",
-          team2: "Sri Lanka",
-          venue: "Barabati Stadium, Cuttack",
-          time: "7:00 PM IST"
-        },
-        {
-          id: 3,
-          series: "Sri Lanka tour of India, 2026",
-          date: "Sun, 27 Dec 2026",
-          title: "3rd T20I",
-          format: "T20I",
-          team1: "India",
-          team2: "Sri Lanka",
-          venue: "Maharashtra Cricket Association Stadium, Pune",
-          time: "7:00 PM IST"
-        },
         {
           id: 4,
           series: "Zimbabwe tour of India, 2027",
@@ -668,6 +635,11 @@
         const filtered = filter === "ALL"
           ? MATCHES
           : MATCHES.filter((m) => m.format === filter);
+
+        if (filtered.length === 0) {
+          root.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 2rem 0;">No upcoming ${escapeHtml(filter)} matches from 3 Jan 2027.</p>`;
+          return;
+        }
 
         // Preserve chronological order while grouping consecutive series matches cleanly
         const groups = [];
