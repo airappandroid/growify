@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080d19">
-<title>India vs Sri Lanka, 2nd T20I — Full Scorecard</title>
+<title>India vs Sri Lanka, 3rd T20I — Full Scorecard</title>
 <style>
 :root{--bg:#080d19;--card:#111a2b;--card2:#18243a;--text:#f5f7ff;--muted:#91a0bb;--accent:#ff8757;--accent2:#ffb184;--green:#4ade80;--yellow:#fbbf24;--line:rgba(255,255,255,.085)}
 *{box-sizing:border-box}
@@ -66,12 +66,12 @@ table.score-table{width:100%;border-collapse:collapse;min-width:310px;font-size:
   <section class="match-card">
     <div class="status-row">
       <span class="dot" id="statusDot"></span>
-      <span id="statusStr">LIVE</span>
-      <span class="status-sub" id="gameState">· 2ND T20I · T20</span>
+      <span id="statusStr">UPCOMING</span>
+      <span class="status-sub" id="gameState">· 27 DEC · 7:00 PM IST</span>
       <span class="updated-top" id="updatedTop">Syncing...</span>
     </div>
-    <div class="match-title" id="matchTitle">India vs Sri Lanka, 2nd T20I</div>
-    <div class="match-note" id="matchNote">2nd T20I · 24 Dec · 7:00 PM IST · Auto-refreshes every 2m</div>
+    <div class="match-title" id="matchTitle">India vs Sri Lanka, 3rd T20I</div>
+    <div class="match-note" id="matchNote">3rd T20I · 27 Dec · 7:00 PM IST · Auto-refreshes every 2m</div>
     <div class="banner-note" id="tossBanner">Syncing live T20 scorecard...</div>
     <div class="teams" id="teamsGrid"></div>
   </section>
@@ -126,9 +126,9 @@ table.score-table{width:100%;border-collapse:collapse;min-width:310px;font-size:
 <script>
 (()=>{
 'use strict';
-const MATCH_ID='6a9670e9474dc1787d3e8c67',
-MATCH_START_MS=Date.parse('2026-12-24T19:00:00+05:30'),
-MATCH_LABEL='India vs Sri Lanka, 2nd T20I',
+const MATCH_ID='6a9670e4474dc1787d3e8c63',
+MATCH_START_MS=Date.parse('2026-12-27T19:00:00+05:30'),
+MATCH_LABEL='India vs Sri Lanka, 3rd T20I',
 API_URL=`https://cricvoice2.aminurmarch.workers.dev/?matchId=${MATCH_ID}`,
 REFRESH_MS=120000,
 $=id=>document.getElementById(id),
@@ -142,7 +142,7 @@ const MANUAL_STATUS={
   statusText:'',
   subText:'',
   bannerText:'',
-  matchNote:'2nd T20I · 24 Dec · 7:00 PM IST · Auto-refreshes every 2m'
+  matchNote:'3rd T20I · 27 Dec · 7:00 PM IST · Auto-refreshes every 2m'
 };
 
 const INITIAL_DATA={
@@ -156,7 +156,7 @@ const INITIAL_DATA={
   }
 };
 
-let busy=false,latestPayload=INITIAL_DATA,latestStamp='',selectedInnIndex=null,userPickedInn=false,isUpcomingState=false,latestChaseLine='India vs Sri Lanka · 2nd T20I · T20';
+let busy=false,latestPayload=INITIAL_DATA,latestStamp='',selectedInnIndex=null,userPickedInn=false,isUpcomingState=false,latestChaseLine='India vs Sri Lanka · 3rd T20I · T20';
 
 function pad2(n){return String(Math.max(0,Math.floor(n))).padStart(2,'0');}
 
@@ -178,11 +178,11 @@ function tickCountdown(){
   if(!isUpcomingState)return;
   const diff=MATCH_START_MS-Date.now();
   if(diff>0){
-    setBadge('var(--yellow)','UPCOMING','· 24 DEC · 7:00 PM IST');
-    $('tossBanner').textContent=MANUAL_STATUS.bannerText||`STARTS IN ${formatCountdown(diff)} (2nd T20I · 24 Dec, 7:00 PM IST)`;
+    setBadge('var(--yellow)','UPCOMING','· 27 DEC · 7:00 PM IST');
+    $('tossBanner').textContent=MANUAL_STATUS.bannerText||`STARTS IN ${formatCountdown(diff)} (3rd T20I · 27 Dec, 7:00 PM IST)`;
   }else{
     isUpcomingState=false;
-    setBadge('var(--green)','LIVE','· IND VS SL · 2ND T20I · T20');
+    setBadge('var(--green)','LIVE','· IND VS SL · 3RD T20I · T20');
     $('tossBanner').textContent=MANUAL_STATUS.bannerText||latestChaseLine;
   }
 }
@@ -267,7 +267,7 @@ function formatInnScore(inn){
 
 function calculateT20ChaseSummary(innList,currentInn){
   if(!Array.isArray(innList)||innList.length===0){
-    return {indScore:'—',slScore:'—',statusLine:'2nd T20I starts 24 Dec, 7:00 PM IST'};
+    return {indScore:'—',slScore:'—',statusLine:'3rd T20I starts 27 Dec, 7:00 PM IST'};
   }
   const firstInn=innList[0];
   const secondInn=innList[1];
@@ -294,7 +294,7 @@ function calculateT20ChaseSummary(innList,currentInn){
     const crr=hasVal(firstInn.run_rate)?`CRR ${firstInn.run_rate}`:'';
     statusLine=[`${firstMeta.short} ${formatInnScore(firstInn)}`,crr].filter(Boolean).join(' · ');
   }else{
-    statusLine='India vs Sri Lanka · 2nd T20I · T20';
+    statusLine='India vs Sri Lanka · 3rd T20I · T20';
   }
 
   const indInn=innList.find(x=>teamMetaFromKey(x.key).short==='IND');
@@ -310,21 +310,21 @@ function calculateT20ChaseSummary(innList,currentInn){
 function applyManualStatus(summary,currentInn,selectedInn,selectedIdx,innList,isUpcoming){
   const mode=String(MANUAL_STATUS.mode||'auto').toLowerCase();
   const selMeta=teamMetaFromKey(selectedInn?.key);
-  latestChaseLine=summary.statusLine||'India vs Sri Lanka · 2nd T20I · T20';
+  latestChaseLine=summary.statusLine||'India vs Sri Lanka · 3rd T20I · T20';
   const autoNote=innList.length
     ?`Viewing ${inningLabel(selectedInn,selectedIdx)} · ${selMeta.bat} vs ${selMeta.bowl} · ${summary.statusLine}`
-    :'2nd T20I · 24 Dec · 7:00 PM IST · Auto-refreshes every 2m';
+    :'3rd T20I · 27 Dec · 7:00 PM IST · Auto-refreshes every 2m';
 
   if(mode==='upcoming' || (mode==='auto' && isUpcoming && Date.now()<MATCH_START_MS)){
     isUpcomingState=true;
     tickCountdown();
-    $('matchNote').textContent=MANUAL_STATUS.matchNote||'2nd T20I · 24 Dec · 7:00 PM IST · Auto-refreshes every 2m';
+    $('matchNote').textContent=MANUAL_STATUS.matchNote||'3rd T20I · 27 Dec · 7:00 PM IST · Auto-refreshes every 2m';
     return;
   }
 
   isUpcomingState=false;
   const presets={
-    live:{color:'var(--green)',str:'LIVE',sub:currentInn?.key?`· ${String(currentInn.key).toUpperCase()} · 2ND T20I`:'· 2ND T20I · T20'},
+    live:{color:'var(--green)',str:'LIVE',sub:currentInn?.key?`· ${String(currentInn.key).toUpperCase()} · 3RD T20I`:'· 3RD T20I · T20'},
     innings_break:{color:'var(--accent2)',str:'INNINGS BREAK',sub:'· T20 INTERVAL'},
     drinks:{color:'var(--yellow)',str:'DRINKS',sub:'· T20 BREAK'},
     result:{color:'var(--green)',str:'RESULT',sub:'· MATCH COMPLETED'}
@@ -345,12 +345,12 @@ function renderTeamsOverview(innList,currentIdx,isUpcoming,summary){
     grid.innerHTML=`
       <div class="team-box">
         <div class="team-name">India (IND)</div>
-        <div class="team-role">${isUpcoming?'24 DEC · 7:00 PM IST':'SYNCING'}</div>
+        <div class="team-role">${isUpcoming?'27 DEC · 7:00 PM IST':'SYNCING'}</div>
         <div class="team-score">—</div>
       </div>
       <div class="team-box">
         <div class="team-name">Sri Lanka (SL)</div>
-        <div class="team-role">${isUpcoming?'24 DEC · 7:00 PM IST':'SYNCING'}</div>
+        <div class="team-role">${isUpcoming?'27 DEC · 7:00 PM IST':'SYNCING'}</div>
         <div class="team-score">—</div>
       </div>
     `;
@@ -463,7 +463,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td>${esc(b.sixes)}</td>
       <td>${esc(b.strike_rate)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'2nd T20I starts 24 Dec, 7:00 PM IST · Awaiting live feed':'No batting data yet for this innings'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'3rd T20I starts 27 Dec, 7:00 PM IST · Awaiting live feed':'No batting data yet for this innings'}</td></tr>`;
 
   const bowls=Array.isArray(inn.player_bowling_order)?inn.player_bowling_order:(Array.isArray(inn.bowlers)?inn.bowlers:[]);
   $('bowlBody').innerHTML=bowls.length?bowls.map(p=>{
@@ -476,7 +476,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td><strong>${esc(bw.wickets)}</strong></td>
       <td>${esc(bw.economy??bw.econ)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'2nd T20I starts 24 Dec, 7:00 PM IST · Awaiting live feed':'No bowling data yet for this innings'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'3rd T20I starts 27 Dec, 7:00 PM IST · Awaiting live feed':'No bowling data yet for this innings'}</td></tr>`;
 
   $('inningTitle').textContent=(innList.length?inningLabel(inn,selectedInnIndex):'Innings')+' Summary';
   $('inningScore').textContent=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'—'}`:'—');
@@ -494,7 +494,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   const infoBlocks=[];
   if(fow.length)infoBlocks.push(`<div><strong>Fall of Wickets:</strong><div class="chips">${fow.map(w=>`<span class="chip">${esc(w)}</span>`).join('')}</div></div>`);
   if(ytb.length)infoBlocks.push(`<div><strong>Yet to Bat:</strong> ${esc(ytb.join(', '))}</div>`);
-  $('extraInfo').innerHTML=infoBlocks.join('<div style="height:10px"></div>')||`<div><strong>Start Time:</strong> 24 Dec 2026, 7:00 PM IST (2nd T20I · T20) · Auto-refreshes every 2m</div>`;
+  $('extraInfo').innerHTML=infoBlocks.join('<div style="height:10px"></div>')||`<div><strong>Start Time:</strong> 27 Dec 2026, 7:00 PM IST (3rd T20I · T20) · Auto-refreshes every 2m</div>`;
 
   renderAllInningsList(innList,selectedInnIndex,currentIdx);
 
