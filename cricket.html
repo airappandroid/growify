@@ -97,7 +97,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   </div>
   <div class="match-switch" role="group" aria-label="Select match">
     <button type="button" id="matchSABANG" class="active" aria-pressed="true">🇮🇳 India vs Sri Lanka (3rd T20I)</button>
-    <button type="button" id="matchTHUREN" aria-pressed="false">🇦🇺 Brisbane Heat vs Adelaide Strikers (15th Match)</button>
+    <button type="button" id="matchTHUREN" aria-pressed="false">🇦🇺 Australia v New Zealand (3rd Test)</button>
   </div>
 </header>
 
@@ -133,7 +133,7 @@ For privacy questions, contact the app developer: aminurmarch4@gmail.com</p>
 (function(){
 'use strict';
 
-const HEA_STR_15TH_START_MS = Date.parse('2026-12-28T08:15:00Z');
+const AUS_NZ_3RD_TEST_START_MS = Date.parse('2026-12-28T23:30:00Z'); // 29 Dec 2026, 5:00 AM IST
 const IND_SL_3RD_T20I_START_MS = Date.parse('2026-12-27T19:00:00+05:30');
 
 const MATCHES={
@@ -147,13 +147,13 @@ const MATCHES={
     startTimeMs: IND_SL_3RD_T20I_START_MS
   },
   thuren:{
-    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff9bcee09946f77bd54a',
-    id:'6a92ff9bcee09946f77bd54a',
-    name:'Brisbane Heat vs Adelaide Strikers, 15th Match',
-    team1:{flag:'🇦🇺',name:'Brisbane Heat',code:'HEA'},
-    team2:{flag:'🇦🇺',name:'Adelaide Strikers',code:'STR'},
-    fallback:'BRISBANE HEAT vs ADELAIDE STRIKERS · 15TH MATCH · 28 DEC, 8:15 AM UK (1:45 PM IST)',
-    startTimeMs: HEA_STR_15TH_START_MS
+    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=69e3a51ea54fc8e6ddf57547',
+    id:'69e3a51ea54fc8e6ddf57547',
+    name:'Australia v New Zealand, 3rd Test, Day 4',
+    team1:{flag:'🇦🇺',name:'Australia',code:'AUS'},
+    team2:{flag:'🇳🇿',name:'New Zealand',code:'NZ'},
+    fallback:'AUSTRALIA vs NEW ZEALAND · 3RD TEST, DAY 4 · 29 DEC, 5:00 AM IST',
+    startTimeMs: AUS_NZ_3RD_TEST_START_MS
   }
 };
 const REFRESH_MS=2 * 60 * 1000;
