@@ -499,71 +499,23 @@ function getUKDateTime() {
     return { year, month, day, minutesNow: hour * 60 + minute };
 }
 
-// BBC Radio 5 Sports Extra Schedule (Sun, 27 Dec 2026 | UK Time)
+// BBC Radio 5 Sports Extra Schedule (Mon, 28 Dec 2026 | UK Time)
 const EVENTS_CONFIG = [
     {
         sport: "CRICKET",
-        program: "International Cricket",
-        title: "Australia v New Zealand - 3rd Test, Day 2",
-        timeDisplay: "4:00 AM",
-        dateDisplay: "27 DEC",
-        year: 2026,
-        month: 12,
-        day: 27,
-        startMin: 240,
-        endMin: 450
-    },
-    {
-        sport: "CRICKET",
         program: "Big Bash League 2026",
-        title: "Sydney Thunder v Melbourne Renegades",
+        title: "Brisbane Heat v Adelaide Strikers",
         timeDisplay: "7:30 AM",
-        dateDisplay: "27 DEC",
+        dateDisplay: "28 DEC",
         year: 2026,
         month: 12,
-        day: 27,
+        day: 28,
         startMin: 450,
-        endMin: 715
-    },
-    {
-        sport: "FOOTBALL",
-        program: "Scottish Premiership Football",
-        title: "Hearts v Hibernian",
-        timeDisplay: "11:55 AM",
-        dateDisplay: "27 DEC",
-        year: 2026,
-        month: 12,
-        day: 27,
-        startMin: 715,
-        endMin: 900
-    },
-    {
-        sport: "RUGBY UNION",
-        program: "Rugby Union",
-        title: "Exeter Chiefs v Saracens",
-        timeDisplay: "3:00 PM",
-        dateDisplay: "27 DEC",
-        year: 2026,
-        month: 12,
-        day: 27,
-        startMin: 900,
-        endMin: 1020
-    },
-    {
-        sport: "RUGBY UNION",
-        program: "Rugby Union",
-        title: "Bath v Leicester Tigers",
-        timeDisplay: "5:00 PM",
-        dateDisplay: "27 DEC",
-        year: 2026,
-        month: 12,
-        day: 27,
-        startMin: 1020,
-        endMin: 1260
+        endMin: 720
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff78cee09946f77bd530";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff9bcee09946f77bd54a";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
