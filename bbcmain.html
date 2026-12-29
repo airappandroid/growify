@@ -512,6 +512,19 @@ const EVENTS_CONFIG = [
         day: 29,
         startMin: 450,
         endMin: 720
+    },
+    {
+        sport: "CRICKET",
+        program: "International Cricket 2026-27",
+        title: "Australia v New Zealand - 3rd Test, Day 5",
+        timeDisplay: "10:30 PM",
+        dateDisplay: "29 DEC",
+        year: 2026,
+        month: 12,
+        day: 29,
+        startMin: 1350, // 22:30 (10:30 PM)
+        endMin: 1440,   // 24:00 (Midnight)
+        endMinWrap: 420 // 07:00 AM next day (30 DEC)
     }
 ];
 
@@ -582,7 +595,7 @@ function updateBannerUI() {
 
     for (const ev of EVENTS_CONFIG) {
         const isToday = ev.year === uk.year && ev.month === uk.month && ev.day === uk.day;
-        const isDayAfter = ev.year === uk.year && ev.month === uk.month && ev.day === uk.day + 1;
+        const isDayAfter = ev.year === uk.year && ev.month === uk.month && ev.day === uk.day - 1;
         const isFuture = ev.year > uk.year ||
             (ev.year === uk.year && (ev.month > uk.month || (ev.month === uk.month && ev.day > uk.day)));
 
