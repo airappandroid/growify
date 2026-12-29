@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080d19">
-<title>Australia v New Zealand 3rd Test, Day 4 — Full Scorecard</title>
+<title>Hobart Hurricanes vs Melbourne Stars, 16th Match — Full Scorecard</title>
 <style>
 :root{--bg:#080d19;--card:#111a2b;--card2:#18243a;--text:#f5f7ff;--muted:#91a0bb;--accent:#ff8757;--accent2:#ffb184;--green:#4ade80;--yellow:#fbbf24;--line:rgba(255,255,255,.085)}
 *{box-sizing:border-box}
@@ -67,12 +67,12 @@ table.score-table{width:100%;border-collapse:collapse;min-width:310px;font-size:
     <div class="status-row">
       <span class="dot" id="statusDot"></span>
       <span id="statusStr">LIVE</span>
-      <span class="status-sub" id="gameState">· 3RD TEST · DAY 4</span>
+      <span class="status-sub" id="gameState">· 16TH MATCH · BBL</span>
       <span class="updated-top" id="updatedTop">Syncing...</span>
     </div>
-    <div class="match-title" id="matchTitle">Australia v New Zealand 3rd Test, Day 4</div>
-    <div class="match-note" id="matchNote">29 Dec · 5:00 AM IST (11:30 PM UK Time, 28 Dec) · Auto-refreshes every 2m</div>
-    <div class="banner-note" id="tossBanner">Syncing live Test scorecard...</div>
+    <div class="match-title" id="matchTitle">Hobart Hurricanes vs Melbourne Stars, 16th Match</div>
+    <div class="match-note" id="matchNote">29 Dec · 1:45 PM IST (8:15 AM UK Time) · Auto-refreshes every 2m</div>
+    <div class="banner-note" id="tossBanner">Syncing live BBL scorecard...</div>
     <div class="teams" id="teamsGrid"></div>
   </section>
 
@@ -126,9 +126,9 @@ table.score-table{width:100%;border-collapse:collapse;min-width:310px;font-size:
 <script>
 (()=>{
 'use strict';
-const MATCH_ID='69e3a51ea54fc8e6ddf57547',
-MATCH_START_MS=Date.parse('2026-12-28T23:30:00Z'), // 29 Dec 2026, 5:00 AM IST
-MATCH_LABEL='Australia v New Zealand 3rd Test, Day 4',
+const MATCH_ID='6a92ffaacee09946f77bd556',
+MATCH_START_MS=Date.parse('2026-12-29T08:15:00Z'), // 29 Dec 2026, 1:45 PM IST
+MATCH_LABEL='Hobart Hurricanes vs Melbourne Stars, 16th Match',
 API_URL=`https://cricvoice2.aminurmarch.workers.dev/?matchId=${MATCH_ID}`,
 REFRESH_MS=120000,
 $=id=>document.getElementById(id),
@@ -142,7 +142,7 @@ const MANUAL_STATUS={
   statusText:'',
   subText:'',
   bannerText:'',
-  matchNote:'29 Dec · 5:00 AM IST (11:30 PM UK Time, 28 Dec) · Auto-refreshes every 2m'
+  matchNote:'29 Dec · 1:45 PM IST (8:15 AM UK Time) · Auto-refreshes every 2m'
 };
 
 const INITIAL_DATA={
@@ -156,7 +156,7 @@ const INITIAL_DATA={
   }
 };
 
-let busy=false,latestPayload=INITIAL_DATA,latestStamp='',selectedInnIndex=null,userPickedInn=false,isUpcomingState=false,latestStatusLine='Australia v New Zealand · 3rd Test, Day 4';
+let busy=false,latestPayload=INITIAL_DATA,latestStamp='',selectedInnIndex=null,userPickedInn=false,isUpcomingState=false,latestStatusLine='Hobart Hurricanes vs Melbourne Stars · 16th Match';
 
 function pad2(n){return String(Math.max(0,Math.floor(n))).padStart(2,'0');}
 
@@ -178,11 +178,11 @@ function tickCountdown(){
   if(!isUpcomingState)return;
   const diff=MATCH_START_MS-Date.now();
   if(diff>0){
-    setBadge('var(--yellow)','UPCOMING','· 29 DEC · 5:00 AM IST · DAY 4');
-    $('tossBanner').textContent=MANUAL_STATUS.bannerText||`DAY 4 STARTS IN ${formatCountdown(diff)} (29 Dec, 5:00 AM IST)`;
+    setBadge('var(--yellow)','UPCOMING','· 29 DEC · 1:45 PM IST · 16TH MATCH');
+    $('tossBanner').textContent=MANUAL_STATUS.bannerText||`MATCH STARTS IN ${formatCountdown(diff)} (29 Dec, 1:45 PM IST)`;
   }else{
     isUpcomingState=false;
-    setBadge('var(--green)','LIVE','· 3RD TEST · DAY 4');
+    setBadge('var(--green)','LIVE','· 16TH MATCH · BBL');
     $('tossBanner').textContent=MANUAL_STATUS.bannerText||latestStatusLine;
   }
 }
@@ -199,10 +199,10 @@ function extractResult(payload){
 
 function teamMetaFromKey(key){
   const k=String(key||'').toLowerCase().trim();
-  if(k.startsWith('b_')||k.includes('nz')||k.includes('new')||k.includes('zealand')||k.includes('kiwi')){
-    return {bat:'New Zealand',short:'NZ',bowl:'Australia',bowlShort:'AUS'};
+  if(k.startsWith('b_')||k.includes('sta')||k.includes('mel')||k.includes('stars')){
+    return {bat:'Melbourne Stars',short:'STA',bowl:'Hobart Hurricanes',bowlShort:'HUR'};
   }
-  return {bat:'Australia',short:'AUS',bowl:'New Zealand',bowlShort:'NZ'};
+  return {bat:'Hobart Hurricanes',short:'HUR',bowl:'Melbourne Stars',bowlShort:'STA'};
 }
 
 function inningNumber(inn,idx){
@@ -228,7 +228,8 @@ function oversToBalls(ov){
 function isInningsCompleted(inn){
   if(!inn||typeof inn!=='object')return false;
   const w=numVal(inn.wickets);
-  return (w!==null&&w>=10)||Boolean(inn.declared)||Boolean(inn.declare)||Boolean(inn.is_completed);
+  const balls=oversToBalls(inn.overs);
+  return (w!==null&&w>=10)||(balls!==null&&balls>=120)||Boolean(inn.declared)||Boolean(inn.declare)||Boolean(inn.is_completed);
 }
 
 function hasStartedInnings(inn){
@@ -259,8 +260,7 @@ function formatInnScore(inn){
   const w=numVal(inn.wickets);
   const o=inn.overs;
   if(r!==null){
-    const decl=(inn.declared||inn.declare)?'d':'';
-    return `${r}/${w!==null?w:0}${decl}${hasVal(o)?` (${o} ov)`:''}`;
+    return `${r}/${w!==null?w:0}${hasVal(o)?` (${o} ov)`:''}`;
   }
   return 'Yet to bat';
 }
@@ -270,31 +270,38 @@ function calculateMatchSummary(resultObj,innList,currentInn){
     return {statusLine:String(resultObj.result_str||resultObj.status_note)};
   }
   if(!Array.isArray(innList)||innList.length===0){
-    return {statusLine:'Day 4 starts 29 Dec, 5:00 AM IST'};
+    return {statusLine:'Match starts 29 Dec, 1:45 PM IST'};
   }
   const currMeta=teamMetaFromKey(currentInn?.key);
   const crr=hasVal(currentInn?.run_rate)?`CRR ${currentInn.run_rate}`:'';
-  return {statusLine:[`${currMeta.short} ${formatInnScore(currentInn)}`,crr].filter(Boolean).join(' · ')||'Australia v New Zealand · 3rd Test, Day 4'};
+  const parts=[`${currMeta.short} ${formatInnScore(currentInn)}`,crr];
+  if(innList.length>=2&&hasStartedInnings(innList[0])&&hasStartedInnings(innList[1])){
+    const target=(numVal(innList[0].runs)??0)+1;
+    const rem=Math.max(0,target-(numVal(innList[1].runs)??0));
+    const ballsLeft=Math.max(0,120-(oversToBalls(innList[1].overs)??0));
+    if(ballsLeft>0&&rem>0)parts.push(`Need ${rem} off ${ballsLeft}b`);
+  }
+  return {statusLine:parts.filter(Boolean).join(' · ')||'Hobart Hurricanes vs Melbourne Stars · 16th Match'};
 }
 
 function applyManualStatus(summary,currentInn,selectedInn,selectedIdx,innList,isUpcoming){
   const mode=String(MANUAL_STATUS.mode||'auto').toLowerCase();
   const selMeta=teamMetaFromKey(selectedInn?.key);
-  latestStatusLine=summary.statusLine||'Australia v New Zealand · 3rd Test, Day 4';
+  latestStatusLine=summary.statusLine||'Hobart Hurricanes vs Melbourne Stars · 16th Match';
   const autoNote=innList.length
     ?`Viewing ${inningLabel(selectedInn,selectedIdx)} · ${selMeta.bat} vs ${selMeta.bowl} · ${summary.statusLine}`
-    :'29 Dec · 5:00 AM IST (11:30 PM UK Time, 28 Dec) · Auto-refreshes every 2m';
+    :'29 Dec · 1:45 PM IST (8:15 AM UK Time) · Auto-refreshes every 2m';
 
   if(mode==='upcoming' || (mode==='auto' && isUpcoming && Date.now()<MATCH_START_MS)){
     isUpcomingState=true;
     tickCountdown();
-    $('matchNote').textContent=MANUAL_STATUS.matchNote||'29 Dec · 5:00 AM IST (11:30 PM UK Time, 28 Dec) · Auto-refreshes every 2m';
+    $('matchNote').textContent=MANUAL_STATUS.matchNote||'29 Dec · 1:45 PM IST (8:15 AM UK Time) · Auto-refreshes every 2m';
     return;
   }
 
   isUpcomingState=false;
   const presets={
-    live:{color:'var(--green)',str:'LIVE',sub:currentInn?.key?`· ${String(currentInn.key).toUpperCase()} · DAY 4`:'· 3RD TEST · DAY 4'},
+    live:{color:'var(--green)',str:'LIVE',sub:currentInn?.key?`· ${String(currentInn.key).toUpperCase()} · 16TH MATCH`:'· 16TH MATCH · BBL'},
     innings_break:{color:'var(--accent2)',str:'INNINGS BREAK',sub:'· MID-INNINGS BREAK'},
     drinks:{color:'var(--yellow)',str:'DRINKS',sub:'· STRATEGIC TIMEOUT'},
     result:{color:'var(--green)',str:'RESULT',sub:'· MATCH COMPLETED'}
@@ -314,20 +321,20 @@ function renderTeamsOverview(innList,currentIdx,isUpcoming){
   if(!Array.isArray(innList)||innList.length===0){
     grid.innerHTML=`
       <div class="team-box">
-        <div class="team-name">Australia (AUS)</div>
-        <div class="team-role">${isUpcoming?'29 DEC · 5:00 AM IST':'SYNCING'}</div>
+        <div class="team-name">Hobart Hurricanes (HUR)</div>
+        <div class="team-role">${isUpcoming?'29 DEC · 1:45 PM IST':'SYNCING'}</div>
         <div class="team-score">—</div>
       </div>
       <div class="team-box">
-        <div class="team-name">New Zealand (NZ)</div>
-        <div class="team-role">${isUpcoming?'29 DEC · 5:00 AM IST':'SYNCING'}</div>
+        <div class="team-name">Melbourne Stars (STA)</div>
+        <div class="team-role">${isUpcoming?'29 DEC · 1:45 PM IST':'SYNCING'}</div>
         <div class="team-score">—</div>
       </div>
     `;
     return;
   }
 
-  const byShort={AUS:[],NZ:[]};
+  const byShort={HUR:[],STA:[]};
   innList.forEach((inn,idx)=>{
     const m=teamMetaFromKey(inn.key);
     if(hasStartedInnings(inn)){
@@ -337,8 +344,8 @@ function renderTeamsOverview(innList,currentIdx,isUpcoming){
 
   const isFinalMode=String(MANUAL_STATUS.mode||'').toLowerCase()==='result';
   grid.innerHTML=[
-    {code:'AUS',label:'Australia (AUS)'},
-    {code:'NZ',label:'New Zealand (NZ)'}
+    {code:'HUR',label:'Hobart Hurricanes (HUR)'},
+    {code:'STA',label:'Melbourne Stars (STA)'}
   ].map(item=>{
     const entries=byShort[item.code];
     if(!entries.length){
@@ -346,18 +353,17 @@ function renderTeamsOverview(innList,currentIdx,isUpcoming){
         <div class="team-name">${item.label}</div>
         <div class="team-role">YET TO BAT</div>
         <div class="team-score">—</div>
-        <div class="team-sub">Awaiting Test innings</div>
+        <div class="team-sub">Awaiting innings</div>
       </div>`;
     }
-    const scoresText=entries.map(e=>e.inn.run_str||formatInnScore(e.inn)).join(' & ');
     const latest=entries[entries.length-1];
     const roleText=isFinalMode?'COMPLETED':(latest.isCurrent?'BATTING':(latest.completed?'INNINGS DONE':'FIELDING'));
     const rrText=hasVal(latest.inn.run_rate)?`CRR ${latest.inn.run_rate}`:'';
     return `<div class="team-box${latest.isCurrent&&!isFinalMode?' active-bat':''}">
       <div class="team-name">${item.label}</div>
       <div class="team-role">${roleText}</div>
-      <div class="team-score">${esc(scoresText)}</div>
-      <div class="team-sub">${esc(rrText||'Test Match')}</div>
+      <div class="team-score">${esc(latest.inn.run_str||formatInnScore(latest.inn))}</div>
+      <div class="team-sub">${esc(rrText||'T20 Match')}</div>
     </div>`;
   }).join('');
 }
@@ -437,7 +443,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td>${esc(b.sixes)}</td>
       <td>${esc(b.strike_rate)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'Day 4 starts 29 Dec, 5:00 AM IST · Awaiting live feed':'No batting data yet for this innings'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'Match starts 29 Dec, 1:45 PM IST · Awaiting live feed':'No batting data yet for this innings'}</td></tr>`;
 
   const bowls=Array.isArray(inn.player_bowling_order)?inn.player_bowling_order:(Array.isArray(inn.bowlers)?inn.bowlers:[]);
   $('bowlBody').innerHTML=bowls.length?bowls.map(p=>{
@@ -450,7 +456,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
       <td><strong>${esc(bw.wickets)}</strong></td>
       <td>${esc(bw.economy??bw.econ)}</td>
     </tr>`;
-  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'Day 4 starts 29 Dec, 5:00 AM IST · Awaiting live feed':'No bowling data yet for this innings'}</td></tr>`;
+  }).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted)">${isUpcomingState?'Match starts 29 Dec, 1:45 PM IST · Awaiting live feed':'No bowling data yet for this innings'}</td></tr>`;
 
   $('inningTitle').textContent=(innList.length?inningLabel(inn,selectedInnIndex):'Innings')+' Summary';
   $('inningScore').textContent=hasVal(inn.run_str)?inn.run_str:(hasVal(inn.runs)?`${inn.runs}/${hasVal(inn.wickets)?inn.wickets:'—'}`:'—');
@@ -468,7 +474,7 @@ function renderData(payload,stamp,{forceLatest=false}={}){
   const infoBlocks=[];
   if(fow.length)infoBlocks.push(`<div><strong>Fall of Wickets:</strong><div class="chips">${fow.map(w=>`<span class="chip">${esc(w)}</span>`).join('')}</div></div>`);
   if(ytb.length)infoBlocks.push(`<div><strong>Yet to Bat:</strong> ${esc(ytb.join(', '))}</div>`);
-  $('extraInfo').innerHTML=infoBlocks.join('<div style="height:10px"></div>')||`<div><strong>Start Time:</strong> 29 Dec 2026, 5:00 AM IST (11:30 PM UK Time, 28 Dec) · Auto-refreshes every 2m</div>`;
+  $('extraInfo').innerHTML=infoBlocks.join('<div style="height:10px"></div>')||`<div><strong>Start Time:</strong> 29 Dec 2026, 1:45 PM IST (8:15 AM UK Time) · Auto-refreshes every 2m</div>`;
 
   renderAllInningsList(innList,selectedInnIndex,currentIdx);
 
