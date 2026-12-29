@@ -502,33 +502,20 @@ function getUKDateTime() {
 // BBC Radio 5 Sports Extra Schedule (UK Time)
 const EVENTS_CONFIG = [
     {
-        sport: "RUGBY UNION",
-        program: "Rugby Union 2026-27",
-        title: "Harlequins v Northampton Saints",
-        timeDisplay: "4:55 PM",
-        dateDisplay: "28 DEC",
-        year: 2026,
-        month: 12,
-        day: 28,
-        startMin: 1015,
-        endMin: 1170
-    },
-    {
         sport: "CRICKET",
-        program: "International Cricket 2026-27",
-        title: "Australia v New Zealand - 3rd Test, Day 4",
-        timeDisplay: "10:30 PM",
-        dateDisplay: "28 DEC",
+        program: "Big Bash League 2026",
+        title: "Hobart Hurricanes v Melbourne Stars",
+        timeDisplay: "7:30 AM",
+        dateDisplay: "29 DEC",
         year: 2026,
         month: 12,
-        day: 28,
-        startMin: 1380,
-        endMin: 1440,
-        endMinWrap: 330
+        day: 29,
+        startMin: 450,
+        endMin: 720
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=69e3a51ea54fc8e6ddf57547";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ffaacee09946f77bd556";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
