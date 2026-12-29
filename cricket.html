@@ -97,7 +97,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   </div>
   <div class="match-switch" role="group" aria-label="Select match">
     <button type="button" id="matchSABANG" class="active" aria-pressed="true">🇮🇳 India vs Sri Lanka (3rd T20I)</button>
-    <button type="button" id="matchTHUREN" aria-pressed="false">🇦🇺 Australia v New Zealand (3rd Test)</button>
+    <button type="button" id="matchTHUREN" aria-pressed="false">🏏 Hobart Hurricanes vs Melbourne Stars (16th)</button>
   </div>
 </header>
 
@@ -133,7 +133,7 @@ For privacy questions, contact the app developer: aminurmarch4@gmail.com</p>
 (function(){
 'use strict';
 
-const AUS_NZ_3RD_TEST_START_MS = Date.parse('2026-12-28T23:30:00Z'); // 29 Dec 2026, 5:00 AM IST
+const BBL_16TH_START_MS = Date.parse('2026-12-29T08:15:00Z'); // 29 Dec 2026, 1:45 PM IST
 const IND_SL_3RD_T20I_START_MS = Date.parse('2026-12-27T19:00:00+05:30');
 
 const MATCHES={
@@ -147,13 +147,13 @@ const MATCHES={
     startTimeMs: IND_SL_3RD_T20I_START_MS
   },
   thuren:{
-    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=69e3a51ea54fc8e6ddf57547',
-    id:'69e3a51ea54fc8e6ddf57547',
-    name:'Australia v New Zealand, 3rd Test, Day 4',
-    team1:{flag:'🇦🇺',name:'Australia',code:'AUS'},
-    team2:{flag:'🇳🇿',name:'New Zealand',code:'NZ'},
-    fallback:'AUSTRALIA vs NEW ZEALAND · 3RD TEST, DAY 4 · 29 DEC, 5:00 AM IST',
-    startTimeMs: AUS_NZ_3RD_TEST_START_MS
+    url:'https://cricvoice2.aminurmarch.workers.dev/?matchId=6a92ffaacee09946f77bd556',
+    id:'6a92ffaacee09946f77bd556',
+    name:'Hobart Hurricanes vs Melbourne Stars, 16th Match',
+    team1:{flag:'🏏',name:'Hobart Hurricanes',code:'HUR'},
+    team2:{flag:'🏏',name:'Melbourne Stars',code:'STA'},
+    fallback:'HOBART HURRICANES vs MELBOURNE STARS · 16th Match · 29 DEC, 1:45 PM IST',
+    startTimeMs: BBL_16TH_START_MS
   }
 };
 const REFRESH_MS=2 * 60 * 1000;
