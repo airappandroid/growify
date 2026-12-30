@@ -503,32 +503,31 @@ function getUKDateTime() {
 const EVENTS_CONFIG = [
     {
         sport: "CRICKET",
-        program: "Big Bash League 2026",
-        title: "Hobart Hurricanes v Melbourne Stars",
+        program: "Big Bash League",
+        title: "Perth Scorchers v Sydney Thunder",
         timeDisplay: "7:30 AM",
-        dateDisplay: "29 DEC",
+        dateDisplay: "30 DEC",
         year: 2026,
         month: 12,
-        day: 29,
-        startMin: 450,
-        endMin: 720
+        day: 30,
+        startMin: 450, // 07:30 AM
+        endMin: 720    // 12:00 PM
     },
     {
-        sport: "CRICKET",
-        program: "International Cricket 2026-27",
-        title: "Australia v New Zealand - 3rd Test, Day 5",
-        timeDisplay: "10:30 PM",
-        dateDisplay: "29 DEC",
+        sport: "FOOTBALL",
+        program: "Scottish Premiership Football (2026–27)",
+        title: "Rangers v Dundee",
+        timeDisplay: "12:00 PM",
+        dateDisplay: "30 DEC",
         year: 2026,
         month: 12,
-        day: 29,
-        startMin: 1350, // 22:30 (10:30 PM)
-        endMin: 1440,   // 24:00 (Midnight)
-        endMinWrap: 420 // 07:00 AM next day (30 DEC)
+        day: 30,
+        startMin: 720, // 12:00 PM
+        endMin: 870    // 02:30 PM
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=69e3a51ea54fc8e6ddf57547";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff92cee09946f77bd543";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
