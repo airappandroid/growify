@@ -503,31 +503,19 @@ function getUKDateTime() {
 const EVENTS_CONFIG = [
     {
         sport: "CRICKET",
-        program: "Big Bash League (2026)",
-        title: "Perth Scorchers v Sydney Thunder",
-        timeDisplay: "7:30 AM",
-        dateDisplay: "30 DEC",
+        program: "Big Bash League 2026",
+        title: "Adelaide Strikers v Melbourne Stars",
+        timeDisplay: "8:15 AM",
+        dateDisplay: "31 DEC",
         year: 2026,
         month: 12,
-        day: 30,
-        startMin: 450, // 07:30 AM
-        endMin: 720    // 12:00 PM
-    },
-    {
-        sport: "FOOTBALL",
-        program: "Scottish Premiership Football (2026–27)",
-        title: "Rangers v Dundee",
-        timeDisplay: "7:40 PM",
-        dateDisplay: "30 DEC",
-        year: 2026,
-        month: 12,
-        day: 30,
-        startMin: 1180, // 07:40 PM
-        endMin: 1340    // 10:20 PM
+        day: 31,
+        startMin: 495, // 08:15 AM UK (01:45 PM IST)
+        endMin: 765    // 12:45 PM UK (06:15 PM IST)
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff92cee09946f77bd543";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff9dcee09946f77bd54c";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
