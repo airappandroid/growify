@@ -97,7 +97,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   </div>
   <div class="match-switch" role="group" aria-label="Select match">
     <button type="button" id="matchSABANG" class="active" aria-pressed="true">🇮🇳 India vs Sri Lanka (3rd T20I)</button>
-    <button type="button" id="matchTHUREN" aria-pressed="false">🏏 Hobart Hurricanes vs Melbourne Stars (16th)</button>
+    <button type="button" id="matchADSSTA" aria-pressed="false">🏏 Adelaide Strikers vs Melbourne Stars (18th)</button>
   </div>
 </header>
 
@@ -133,7 +133,7 @@ For privacy questions, contact the app developer: aminurmarch4@gmail.com</p>
 (function(){
 'use strict';
 
-const BBL_16TH_START_MS = Date.parse('2026-12-29T08:15:00Z'); // 29 Dec 2026, 1:45 PM IST
+const BBL_18TH_START_MS = Date.parse('2026-12-31T08:15:00Z'); // 31 Dec 2026, 1:45 PM IST (8:15 AM GMT)
 const IND_SL_3RD_T20I_START_MS = Date.parse('2026-12-27T19:00:00+05:30');
 
 const MATCHES={
@@ -146,14 +146,14 @@ const MATCHES={
     fallback:'INDIA vs SRI LANKA · 3rd T20I · 27 DEC, 7:00 PM IST',
     startTimeMs: IND_SL_3RD_T20I_START_MS
   },
-  thuren:{
-    url:'https://cricvoice2.aminurmarch.workers.dev/?matchId=6a92ffaacee09946f77bd556',
-    id:'6a92ffaacee09946f77bd556',
-    name:'Hobart Hurricanes vs Melbourne Stars, 16th Match',
-    team1:{flag:'🏏',name:'Hobart Hurricanes',code:'HUR'},
+  adssta:{
+    url:'https://cricvoice2.aminurmarch.workers.dev/?matchId=6a92ff9dcee09946f77bd54c',
+    id:'6a92ff9dcee09946f77bd54c',
+    name:'Adelaide Strikers vs Melbourne Stars, 18th Match',
+    team1:{flag:'🏏',name:'Adelaide Strikers',code:'ADS'},
     team2:{flag:'🏏',name:'Melbourne Stars',code:'STA'},
-    fallback:'HOBART HURRICANES vs MELBOURNE STARS · 16th Match · 29 DEC, 1:45 PM IST',
-    startTimeMs: BBL_16TH_START_MS
+    fallback:'ADELAIDE STRIKERS vs MELBOURNE STARS · 18th Match · 31 DEC, 1:45 PM IST',
+    startTimeMs: BBL_18TH_START_MS
   }
 };
 const REFRESH_MS=2 * 60 * 1000;
@@ -165,6 +165,7 @@ const esc=v=>text(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&g
 const first=(...values)=>values.find(v=>isValidVal(v));
 let busy=false,hasData=false,controller=null;
 let currentMatchIsActiveOrDone=false;
+let lastStartTransitionTriggered=false;
 
 function pad2(n){return String(Math.max(0,Math.floor(n))).padStart(2,'0');}
 
@@ -184,12 +185,17 @@ function tickCountdown(){
   }
   const diff=startMs - Date.now();
   if(diff > 0){
+    lastStartTransitionTriggered=false;
     $('timerBar').hidden=false;
     $('matchTimer').textContent='STARTS IN '+formatCountdown(diff);
     setStatusBadge('UPCOMING','SCHEDULED','var(--yellow)');
   }else{
     $('timerBar').hidden=true;
-    if(!hasData){
+    if(!lastStartTransitionTriggered){
+      lastStartTransitionTriggered=true;
+      setStatusBadge('LIVE','STARTED','var(--green)');
+      update();
+    }else if(!hasData){
       setStatusBadge('MATCH UPDATE','STARTING SOON','var(--accent2)');
     }
   }
@@ -226,12 +232,12 @@ function setStatusBadge(liveLabelText, statusText, dotColor){
 function selectMatch(key){
   const next=MATCHES[key];
   if(!next||next===currentMatch)return;
-  currentMatch=next;hasData=false;currentMatchIsActiveOrDone=false;
+  currentMatch=next;hasData=false;currentMatchIsActiveOrDone=false;lastStartTransitionTriggered=false;
   if(controller)controller.abort();
   controller=null;busy=false;
-  $('matchTHUREN').classList.toggle('active',key==='thuren');
+  $('matchADSSTA').classList.toggle('active',key==='adssta');
   $('matchSABANG').classList.toggle('active',key==='sabang');
-  $('matchTHUREN').setAttribute('aria-pressed',String(key==='thuren'));
+  $('matchADSSTA').setAttribute('aria-pressed',String(key==='adssta'));
   $('matchSABANG').setAttribute('aria-pressed',String(key==='sabang'));
   syncMatchAudioButton();
   if(currentMatch.forceDraw){
@@ -253,7 +259,7 @@ function selectMatch(key){
   $('scorecardBtn').textContent='Full Scorecard →';
   update();
 }
-$('matchTHUREN').onclick=()=>selectMatch('thuren');
+$('matchADSSTA').onclick=()=>selectMatch('adssta');
 $('matchSABANG').onclick=()=>selectMatch('sabang');
 
 $('scorecardBtn').onclick=()=>{location.href=currentMatch===MATCHES.sabang?'go:card1':'go:card';};
