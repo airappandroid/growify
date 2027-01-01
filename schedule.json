@@ -17,12 +17,7 @@
   {
     "channel": "fm rainbow",
     "time": "12:00 AM",
-    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
-  },
-  {
-    "channel": "fm rainbow",
-    "time": "12:02 AM",
-    "title": "ZERO HOUR SHOW — Songs suitable for the Late Night Mood."
+    "title": "JASHN ON AIR - WELCOME - 2027 (New Year's Eve Special Programme)"
   },
   {
     "channel": "indraprastha",
@@ -42,12 +37,17 @@
   {
     "channel": "indraprastha",
     "time": "12:10 AM",
-    "title": "सुरों का सफ़रनामा - RAJESH ROSHAN"
+    "title": "सुरों का सफ़रनामा - NIKHIL VINAY"
   },
   {
     "channel": "fm gold",
     "time": "12:10 AM",
-    "title": "NISHIGANDHA - (SUPERHIT EVERGREENS FILM SONGS SUITABLE FOR THE NIGHT, SOOTHING, MELODIOUS AND SOULFUL NUMBERS)"
+    "title": "\"THE GOLDERN MIDNIGHT SHOW - WELCOME 2027\""
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "12:30 AM",
+    "title": "ZERO HOUR SHOW — Songs suitable for the Late Night Mood / 12:40 AM New Year Wishes 2027"
   },
   {
     "channel": "indraprastha",
@@ -72,7 +72,7 @@
   {
     "channel": "fm rainbow",
     "time": "1:02 AM",
-    "title": "SUHANI RAAT (Soft Romantic Songs. mix basket of (90s) and new songs-non stop)"
+    "title": "SUHANI RAAT (Soft Romantic Songs. mix basket of (90s) and new songs-non stop) / 01:10 AM New Year Wishes 2027"
   },
   {
     "channel": "indraprastha",
@@ -107,7 +107,7 @@
   {
     "channel": "vividh bharati",
     "time": "2:00 AM",
-    "title": "सदाबहार नग्मे - फिल्मी गीत (Golden Hits from 1955-1965) (Repeat of previous day progm)"
+    "title": "सदाबहार नग्मे - फिल्मी गीत (Golden Hits from 1955 - 1965) (Repeat of previous day progm)"
   },
   {
     "channel": "fm rainbow",
@@ -117,7 +117,7 @@
   {
     "channel": "fm rainbow",
     "time": "2:02 AM",
-    "title": "BHULAYE NA BANE (Soft melodious songs-non stop)"
+    "title": "BHULAYE NA BANE (Soft melodious songs-non stop) / 02:10 AM New Year Wishes 2027"
   },
   {
     "channel": "indraprastha",
@@ -152,7 +152,7 @@
   {
     "channel": "vividh bharati",
     "time": "3:00 AM",
-    "title": "सखी सहेली - 1) बीती कड़वी यादों को भूलना ज़रूरी 2) साड़ियों का संसार ज़रदोज़ी साड़ी (उत्तरप्रदेश) 3) शब्द हमारा विचार आपके - संकल्प 4) व्यंजन - सर्दियों के अचार (Repeat of previous day progm)"
+    "title": "सखी सहेली - 1) कुछ ख्वाब पुराने, कुछ इरादे नए 2) कहानी पद्मश्री की - बीबी प्रकाश कौर 3) मुझे कुछ कहना है 4) बीते साल का सबसे खूबसूरत लम्हा (WOMEN'S PROGM) (Repeat of previous day progm)"
   },
   {
     "channel": "fm rainbow",
@@ -162,7 +162,7 @@
   {
     "channel": "fm rainbow",
     "time": "3:02 AM",
-    "title": "MID NIGHT MELODIES (Non stop bollywood music)"
+    "title": "MID NIGHT MELODIES (Non stop bollywood music) / 03:10 AM New Year Wishes 2027"
   },
   {
     "channel": "indraprastha",
@@ -187,7 +187,7 @@
   {
     "channel": "indraprastha",
     "time": "4:00 AM",
-    "title": "Archana (Devotional Programme in Carnatic Style) DEVOTIONAL MUSIC BY VANI JAYARAM, RAJ KUMAR BHARATI & CHORUS"
+    "title": "ARCHANA - DEVOTIONAL MUSIC, VOCALS BY S. SHYLAJA AND S. SOUNDHARYA"
   },
   {
     "channel": "fm gold",
@@ -207,7 +207,7 @@
   {
     "channel": "fm rainbow",
     "time": "4:02 AM",
-    "title": "SA RE GA MA (Morning Mood Songs - non stop)"
+    "title": "SA RE GA MA (Morning Mood Songs - non stop) / 04:10 AM New Year Wishes 2027"
   },
   {
     "channel": "fm gold",
@@ -252,7 +252,7 @@
   {
     "channel": "fm rainbow",
     "time": "5:02 AM",
-    "title": "ARADHANA (Devotional songs - non stop)"
+    "title": "ARADHANA (Devotional songs - non stop) / 05:10 AM New Year Wishes 2027"
   },
   {
     "channel": "indraprastha",
@@ -267,7 +267,7 @@
   {
     "channel": "indraprastha",
     "time": "5:10 AM",
-    "title": "आओ योग करें (Yoga for Wellness) - योग: बद्ध पद्मासन"
+    "title": "आओ योग करें (Yoga for Wellness) - योग: भद्रासन और अश्वथासन"
   },
   {
     "channel": "fm gold",
@@ -277,12 +277,12 @@
   {
     "channel": "indraprastha",
     "time": "5:20 AM",
-    "title": "देश भक्ति गीत - फिल्मों से - Dharti Maa Tujhe So-So Pranaam"
+    "title": "देश भक्ति संगीत - हिंदी फिल्मों से - Pyari Janam Bhoomi"
   },
   {
     "channel": "indraprastha",
     "time": "5:30 AM",
-    "title": "स्वर रंजनी (HINDUSANI CLASSICAL MUSIC) - PT. MADAN SHANKAR MISHRA - SITAR RECITAL - RAAG RAMKALI"
+    "title": "स्वर रंजनी (HINDUSANI CLASSICAL MUSIC) - SAURABH BANAUDHA - FLUTE RECITAL - RAAG NAT BHAIRAV"
   },
   {
     "channel": "vividh bharati",
@@ -332,7 +332,7 @@
   {
     "channel": "fm rainbow",
     "time": "6:02 AM",
-    "title": "SUPRABHAT (A compered programme to start the day on a positive note) / SPONSORED PROGRAMME - 'SATYA VACHAN'"
+    "title": "SUPRABHAT (A compered programme to start the day on a positive note) / SPONSORED PROGRAMME - 'SATYA VACHAN' / 06:25 AM New Year Wishes 2027"
   },
   {
     "channel": "indraprastha",
@@ -362,32 +362,32 @@
   {
     "channel": "vividh bharati",
     "time": "6:30 AM",
-    "title": "झरोखा (रूपरेखा) (PROGRAMME SUMMERY)"
+    "title": "झरोखा (रूपरेखा)"
   },
   {
     "channel": "vividh bharati",
     "time": "6:35 AM",
-    "title": "श्रीराम चरित मानस (भाग - 11) (DEVOTIONAL)"
+    "title": "श्रीराम चरित मानस (भाग - 12) (DEVOTIONAL)"
   },
   {
     "channel": "indraprastha",
     "time": "6:40 AM",
-    "title": "चिंतन - अरस्तू के विचार"
+    "title": "चिंतन - दया और विनम्रता"
   },
   {
     "channel": "fm gold",
     "time": "6:44 AM",
-    "title": "Shri Ram Charit Manas Gaan - सुन्दर कांड - भाग 14"
+    "title": "Shri Ram Charit Manas Gaan - सुन्दर कांड - भाग 15"
   },
   {
     "channel": "indraprastha",
     "time": "6:45 AM",
-    "title": "सुंदर कांड भाग - 09"
+    "title": "सुंदर कांड भाग - 10"
   },
   {
     "channel": "vividh bharati",
     "time": "6:45 AM",
-    "title": "संगीत सरिता - विविध भारती के खजाने से संतूर वादक पं शिवकुमार शर्मा से मदनलाल की बातचीत (CLASSICAL MUSIC BASED PROG)"
+    "title": "संगीत सरिता - श्रृंखला: भैरव थाट के राग (भाग - 1) - आमंत्रित कलाकार डॉ उत्तरा चौसालकर"
   },
   {
     "channel": "indraprastha",
@@ -422,7 +422,7 @@
   {
     "channel": "fm rainbow",
     "time": "7:02 AM",
-    "title": "GOOD MORNING DELHI / NCR (Morning Informative Programme covering important topics)"
+    "title": "GOOD MORNING DELHI / NCR (Morning Informative Programme covering important topics / 07:10 AM New Year Wishes 2027 / Birth Anniversary of Acharya Satyendra Nath Bose)"
   },
   {
     "channel": "indraprastha",
@@ -437,7 +437,7 @@
   {
     "channel": "indraprastha",
     "time": "7:10 AM",
-    "title": "SANGEETIKA - Tabbu - Bhajan"
+    "title": "SANGEETIKA - Madhuri Dhupar - Bhajan"
   },
   {
     "channel": "fm gold",
@@ -482,7 +482,7 @@
   {
     "channel": "fm rainbow",
     "time": "8:02 AM",
-    "title": "GOOD MORNING DELHI / NCR (Latest city happenings and important news from news paper)"
+    "title": "GOOD MORNING DELHI / NCR (Latest city happenings and important news from news paper / 08:10 AM New Year Wishes 2027)"
   },
   {
     "channel": "indraprastha",
@@ -497,7 +497,7 @@
   {
     "channel": "vividh bharati",
     "time": "8:15 AM",
-    "title": "त्रिवेणी (FILM SONGS & MUSIC BASED PROGM)"
+    "title": "\"त्रिवेणी\" (FILM SONGS & MUSIC BASED PROG)"
   },
   {
     "channel": "indraprastha",
@@ -517,7 +517,7 @@
   {
     "channel": "indraprastha",
     "time": "8:45 AM",
-    "title": "स्वर गंगा - शास्त्रीय संगीत (Hindustani Classical Music) - UJWAL NAGAR - VOCAL - RAAG GUJARI TODI & TARANA IN RAAG MIYA KI TODI"
+    "title": "स्वर गंगा - शास्त्रीय संगीत (Hindustani Classical Music) - SITAR: CHANDRANATH BHATTACHARYA - RAAG MIYA KI TODI"
   },
   {
     "channel": "fm gold",
@@ -537,7 +537,7 @@
   {
     "channel": "fm rainbow",
     "time": "9:02 AM",
-    "title": "DIL KE TARANE GAANE NAYE PURANE (Nonstop latest bollywood numbers with three songs from old classics)"
+    "title": "DIL KE TARANE GAANE NAYE PURANE (Nonstop latest bollywood numbers with three songs from old classics / 09:10 AM New Year Wishes 2027)"
   },
   {
     "channel": "fm gold",
@@ -547,22 +547,22 @@
   {
     "channel": "fm gold",
     "time": "9:10 AM",
-    "title": "MUSICAL DILLAGI - नशा मुक्त भारत अभियान / Death Anniversary of Pt. Ravi Shankar Shukla"
+    "title": "MUSICAL DILLAGI - पहल (प्रत्यक्ष हस्तांतरित लाभ / DBTL) योजना / New Year's Day / Birth Anniversary of Acharya Satyendra Nath Bose & Dr. Sampurnanand"
   },
   {
     "channel": "indraprastha",
     "time": "9:15 AM",
-    "title": "उद्योग पत्रिका - \"स्टार्टअप, नवाचार और एंटरप्रेन्योरशिप के विकास में आर्टिफिशियल इंटेलिजेंस का बढ़ता समन्वय\""
+    "title": "गाँधी चर्चा : वार्ता - महात्मा गाँधी और प्राकृतिक चिकित्सा (वार्ताकार - निशा जिंदल)"
   },
   {
     "channel": "indraprastha",
     "time": "9:30 AM",
-    "title": "मिटटी दी महक - पंजाबी कार्यक्रम (Vichar Vatandara / Lok Geet / Death Anniversary of Pt. Ravi Shankar Shukla)"
+    "title": "मिटटी दी महक - पंजाबी कार्यक्रम (New Year Special Programme / Nave Saal De Geet)"
   },
   {
     "channel": "vividh bharati",
     "time": "9:30 AM",
-    "title": "आज के फ़नकार - विशेष फनकार: साल 2026 का फिल्मी लेखा जोखा"
+    "title": "BRANDED \"HELLO DOCTOR\" (RELAY NAGPUR)"
   },
   {
     "channel": "indraprastha",
@@ -577,7 +577,7 @@
   {
     "channel": "vividh bharati",
     "time": "10:00 AM",
-    "title": "पिटारा : आज के मेहमान - तबला वादक विदुषी अनुराधा पाल से ममता सिंह की बातचीत (भाग - 1) (REPEAT OF PREVIOUS DAY)"
+    "title": "पिटारा : विविधा - सितारे जो इस बरस विविध भारती पधारे (Repeat of previous program)"
   },
   {
     "channel": "fm rainbow",
@@ -587,7 +587,7 @@
   {
     "channel": "fm rainbow",
     "time": "10:02 AM",
-    "title": "WESTERN MUSIC: (MATCHLESS MUSIC HOUR)"
+    "title": "WESTERN MUSIC: (MATCHLESS MUSIC HOUR) / 10:10 AM New Year Wishes 2027"
   },
   {
     "channel": "indraprastha",
@@ -602,7 +602,7 @@
   {
     "channel": "indraprastha",
     "time": "10:10 AM",
-    "title": "फिल्म संगीत आप की पसंद"
+    "title": "फिल्म संगीत-आपकी पसंद"
   },
   {
     "channel": "fm gold",
@@ -647,7 +647,7 @@
   {
     "channel": "fm rainbow",
     "time": "11:02 AM",
-    "title": "BOLLYWOOD TRAILS (Bollywood updates and songs.)"
+    "title": "BOLLYWOOD TRAILS (Bollywood updates and songs / 11:10 AM New Year Wishes 2027)"
   },
   {
     "channel": "indraprastha",
@@ -662,12 +662,22 @@
   {
     "channel": "indraprastha",
     "time": "11:10 AM",
-    "title": "स्वरांजली - CLASSICAL GUITAR RECITAL - VIDUSHI DR. KAMLA SHANKAR"
+    "title": "सबरस"
   },
   {
     "channel": "fm gold",
     "time": "11:10 AM",
-    "title": "तस्वीर - श्रीनगर (जम्मू और कश्मीर) (New Year Eve)"
+    "title": "SPONSORED PROG. \"MERA WAZOOD\""
+  },
+  {
+    "channel": "fm gold",
+    "time": "11:25 AM",
+    "title": "तस्वीर - लैंसडाउन (उत्तराखंड) (BASED ON EK BHARAT SHRESHTH BHARAT)"
+  },
+  {
+    "channel": "indraprastha",
+    "time": "11:30 AM",
+    "title": "स्वर मंजूषा - हिन्दुस्तानी शास्त्रीय संगीत (Hindustani Classical Music) - SUNIL KUMAR - VOCAL - RAAG JAUNPURI"
   },
   {
     "channel": "indraprastha",
@@ -692,7 +702,7 @@
   {
     "channel": "fm rainbow",
     "time": "12:02 PM",
-    "title": "WESTERN MUSIC: (PLAY IT COOL)"
+    "title": "WESTERN MUSIC: (PLAY IT COOL) / 12:10 PM New Year Wishes 2027"
   },
   {
     "channel": "indraprastha",
@@ -712,12 +722,12 @@
   {
     "channel": "indraprastha",
     "time": "12:10 PM",
-    "title": "महिला कार्यक्रम - पं. रविशंकर शुक्ल की पुण्यतिथि / प्रयोगशाला से आसमान तक / खेलों में सुनहरा साल / साल भर की झलक और विदाई"
+    "title": "महिला कार्यक्रम - घर आंगन (एक कदम बुजुर्गों की ओर)"
   },
   {
     "channel": "fm gold",
     "time": "12:10 PM",
-    "title": "AKASHVANI FM GOLD WOMEN & FAMILY SHOW - GHAR AANGAN"
+    "title": "एक कदम बुजुर्गों की ओर (SPECIAL PROGRAMME FOR SENIOR CITIZENS)"
   },
   {
     "channel": "indraprastha",
@@ -742,7 +752,7 @@
   {
     "channel": "fm rainbow",
     "time": "1:02 PM",
-    "title": "MERAWALA SONG (Song requests by the listeners)"
+    "title": "MERAWALA SONG (Song requests by the listeners / 01:05 PM SPONSORED PROGRAMME - 'CANCER AWARENESS' / 01:25 PM New Year Wishes 2027)"
   },
   {
     "channel": "indraprastha",
@@ -757,12 +767,12 @@
   {
     "channel": "indraprastha",
     "time": "1:10 PM",
-    "title": "एक ही फिल्म से - KINARA"
+    "title": "एक ही फिल्म से - 2 STATES"
   },
   {
     "channel": "fm gold",
     "time": "1:10 PM",
-    "title": "कलाकार बेमिसाल - अभिनेता कादर खान"
+    "title": "कलाकार बेमिसाल - अभिनेत्री विद्या बालन"
   },
   {
     "channel": "indraprastha",
@@ -792,7 +802,7 @@
   {
     "channel": "vividh bharati",
     "time": "2:00 PM",
-    "title": "त्रिवेणी (Repeat of Morning)"
+    "title": "\"त्रिवेणी\" (Repeat of Morning)"
   },
   {
     "channel": "fm rainbow",
@@ -802,7 +812,7 @@
   {
     "channel": "fm rainbow",
     "time": "2:02 PM",
-    "title": "AASHIYANA (Akshay Vat - Programme based on senior citizens / SPONSORED PROGRAMME - 'NCERT')"
+    "title": "AASHIYANA (Rainbow Destinations - Topic: Auli - The Snow Paradise of Uttarakhand / 02:10 PM New Year Wishes 2027 / SPONSORED PROGRAMME - 'NCERT')"
   },
   {
     "channel": "indraprastha",
@@ -822,7 +832,7 @@
   {
     "channel": "indraprastha",
     "time": "2:30 PM",
-    "title": "एक ही कलाकार - BOMAN IRANI"
+    "title": "एक ही कलाकार - VIDYA BALAN"
   },
   {
     "channel": "fm gold",
@@ -837,7 +847,7 @@
   {
     "channel": "indraprastha",
     "time": "3:00 PM",
-    "title": "स्वर माधुरी (कर्नाटक संगीत) - VOCAL RECITAL BY S. R. JANAKI RAMAN"
+    "title": "स्वर माधुरी (कर्नाटक संगीत) - VOCAL RENDITION BY ANANYA VENKATESAN"
   },
   {
     "channel": "fm gold",
@@ -847,12 +857,12 @@
   {
     "channel": "vividh bharati",
     "time": "3:00 PM",
-    "title": "सखी सहेली - 1) कुछ ख्वाब पुराने, कुछ इरादे नए 2) कहानी पद्मश्री की - बीबी प्रकाश कौर 3) मुझे कुछ कहना है 4) बीते साल का सबसे खूबसूरत लम्हा (WOMEN'S PROGM)"
+    "title": "हैलो सहेली (WOMEN'S PROGM)"
   },
   {
     "channel": "fm rainbow",
     "time": "3:00 PM",
-    "title": "RADIO DOCTOR (PHONE-IN: TOPIC - Dry eyes - causes & Treatment)"
+    "title": "RADIO DOCTOR (PHONE-IN: TOPIC - Child Care in Winters)"
   },
   {
     "channel": "fm gold",
@@ -867,7 +877,7 @@
   {
     "channel": "indraprastha",
     "time": "3:30 PM",
-    "title": "URDU MAJLIS - Andaz-e-Nazar (Discussion: Guzista Saal Ke Ayine Mein - Alvida-2026)"
+    "title": "URDU MAJLIS - Special Prog on New Year: Amaad-e-Naya Saal 2027: Ek Naya Safar"
   },
   {
     "channel": "indraprastha",
@@ -882,7 +892,7 @@
   {
     "channel": "vividh bharati",
     "time": "4:00 PM",
-    "title": "पिटारा : विविधा - सितारे जो इस बरस विविध भारती पधारे"
+    "title": "पिटारा : गीतों भरी कहानी - अंजाना डर (STORY & SONGS)"
   },
   {
     "channel": "fm rainbow",
@@ -892,7 +902,7 @@
   {
     "channel": "fm rainbow",
     "time": "4:02 PM",
-    "title": "SANDESH TO SOLDIERS (A special programme for the Soldiers)"
+    "title": "ALPHA GEN (Thank God It's Friday / 04:05 PM SPONSORED PROGRAMME - 'LAMHE' / 04:20 PM New Year Wishes 2027)"
   },
   {
     "channel": "indraprastha",
@@ -907,7 +917,7 @@
   {
     "channel": "indraprastha",
     "time": "4:10 PM",
-    "title": "गुमशुदा व्यक्तियों के सम्बन्ध में सूचना / कार्यक्रम विवरण / प्रोमो / जिंगल"
+    "title": "SOS (गुमशुदा व्यक्तियों के सम्बन्ध में सूचना) / कार्यक्रम विवरण / प्रोमो / जिंगल"
   },
   {
     "channel": "fm gold",
@@ -967,22 +977,17 @@
   {
     "channel": "indraprastha",
     "time": "5:10 PM",
-    "title": "लोक संगीत का कार्यक्रम - लोक रंजनी"
+    "title": "लोक संगीत का कार्यक्रम लोक रंजनी"
   },
   {
     "channel": "fm gold",
-    "time": "5:10 PM",
-    "title": "गाते गुनगुनाते (MELODIOUS OLD CLASSICS OF 80'S & 90'S ERA)"
+    "time": "5:10 AM",
+    "title": "पानी पर लिखी कहानी - गुड की डली"
   },
   {
     "channel": "indraprastha",
     "time": "5:30 PM",
-    "title": "दैनिक कार्यक्रम - खेल खिलाड़ी"
-  },
-  {
-    "channel": "fm gold",
-    "time": "5:30 PM",
-    "title": "NORTH EAST DIARY (RECORDED) (THURSDAY)"
+    "title": "दैनिक कार्यक्रम \" खेल खिलाड़ी \""
   },
   {
     "channel": "vividh bharati",
@@ -1012,7 +1017,7 @@
   {
     "channel": "fm rainbow",
     "time": "6:02 PM",
-    "title": "MESSAGE MASALA MIX (New Year Special / 06:10 PM New Year Wishes 2027)"
+    "title": "MESSAGE MASALA MIX (Audience engagement through Whatsapp over a topic / 06:10 PM New Year Wishes 2027)"
   },
   {
     "channel": "indraprastha",
@@ -1032,7 +1037,7 @@
   {
     "channel": "indraprastha",
     "time": "6:10 PM",
-    "title": "SCIENCE TALK - \"Role of universities in Academic Excellence, visionary innovation and research for viksit Bharat 2047\""
+    "title": "संस्कृत वार्ता - संस्कृत संस्कृति से एकता की भावना (डॉ मोहर सिंह)"
   },
   {
     "channel": "fm gold",
@@ -1052,7 +1057,7 @@
   {
     "channel": "indraprastha",
     "time": "6:30 PM",
-    "title": "कार्यक्रम - ग्राम संसार (चर्चा: नववर्ष की अग्रिम शुभकामनाएं)"
+    "title": "GRAM SANSAAR - श्रोताओं को नव वर्ष की शुभकामनाएँ / नया साल, नई शुरुआत: गाँव की तरक्की और युवाओं के लिए स्थानीय अवसर / राष्ट्रीय दलहन मिशन"
   },
   {
     "channel": "fm gold",
@@ -1072,7 +1077,7 @@
   {
     "channel": "vividh bharati",
     "time": "6:45 PM",
-    "title": "संगीत सरिता - विविध भारती के खजाने से संतूर वादक पं शिवकुमार शर्मा से मदनलाल की बातचीत (Repeat of 06.45am Progm)"
+    "title": "संगीत सरिता - श्रृंखला: भैरव थाट के राग (भाग - 1) - आमंत्रित कलाकार डॉ उत्तरा चौसालकर (Repeat of 06.45am Progm)"
   },
   {
     "channel": "indraprastha",
@@ -1087,17 +1092,22 @@
   {
     "channel": "vividh bharati",
     "time": "7:00 PM",
-    "title": "जयमाला (PROGM BASED ON FILM SONGS FOR SOLDIERS)"
+    "title": "जयमाला (Mixed Hit Songs) (PROGM BASED ON FILM SONGS FOR SOLDIERS)"
   },
   {
     "channel": "fm rainbow",
     "time": "7:00 PM",
-    "title": "REWIND 2026 (Year end round up / 07:10 PM New Year Wishes 2027)"
+    "title": "News Headlines in English (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "7:02 PM",
+    "title": "WESTERN MUSIC (Friday fiesta) / 07:10 PM New Year Wishes 2027"
   },
   {
     "channel": "indraprastha",
     "time": "7:05 PM",
-    "title": "किसान वाणी (विषय: पाले और शीत लहर से फसलों का बचाव)"
+    "title": "कार्यक्रम - कृषि जगत (फल, सब्जी और मिलेट्स लोकसंगीत के साथ / योजना: राष्ट्रीय कृषि विकास योजना)"
   },
   {
     "channel": "fm gold",
@@ -1132,12 +1142,12 @@
   {
     "channel": "vividh bharati",
     "time": "7:45 PM",
-    "title": "इंद्रधनुष : इनसे मिलिये - गायक और संगीतकार सतीश देहरा से मन्दाकिनी जोशी की बातचीत (भाग - 2)"
+    "title": "इंद्रधनुष : गुलदस्ता (PROG OF FILM & NON FILM GAZAL)"
   },
   {
     "channel": "indraprastha",
     "time": "8:00 PM",
-    "title": "गीत मालिका - फिल्म संगीत"
+    "title": "गीत मालिका - फ़िल्म संगीत"
   },
   {
     "channel": "fm gold",
@@ -1147,7 +1157,7 @@
   {
     "channel": "vividh bharati",
     "time": "8:00 PM",
-    "title": "हवामहल - नाटिका: मायके का नौकर (भाग 2) (SKIT & SHORT PLAY)"
+    "title": "हवामहल - झलकी: उदयपुर की ट्रेन (SKIT & SHORT PLAY)"
   },
   {
     "channel": "fm rainbow",
@@ -1157,7 +1167,7 @@
   {
     "channel": "fm rainbow",
     "time": "8:02 PM",
-    "title": "REWIND 2026 (Year end round up / 08:10 PM New Year Wishes 2027)"
+    "title": "MUSIC MASTI (Non-Stop dance Hits) / 08:10 PM New Year Wishes 2027"
   },
   {
     "channel": "fm gold",
@@ -1207,12 +1217,17 @@
   {
     "channel": "vividh bharati",
     "time": "9:00 PM",
-    "title": "विशेष कार्यक्रम - सृजन भारती के अंतर्गत नए साल का आगमन"
+    "title": "आप के लिए (Film Songs)"
   },
   {
     "channel": "fm rainbow",
     "time": "9:00 PM",
-    "title": "JASHN ON AIR - WELCOME - 2027 (New Year's Eve Special Programme)"
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "9:02 PM",
+    "title": "AAPKI YAAD AATI RAHI (Numbers from 1990's and onwards with minimum compering)"
   },
   {
     "channel": "indraprastha",
@@ -1227,22 +1242,17 @@
   {
     "channel": "indraprastha",
     "time": "9:30 PM",
-    "title": "Special Year-End Programme (English)"
+    "title": "Current Affairs"
   },
   {
     "channel": "fm gold",
     "time": "9:30 PM",
-    "title": "COUNTRYWIDE (RECORDED)"
+    "title": "CURRENT AFFAIRS (RECORDED)"
   },
   {
     "channel": "vividh bharati",
     "time": "9:30 PM",
-    "title": "आज के फ़नकार - विशेष फनकार: साल 2026 का फिल्मी लेखा जोखा"
-  },
-  {
-    "channel": "fm gold",
-    "time": "9:45 PM",
-    "title": "INSIGHTS (RECORDED)"
+    "title": "आज के फनकार - अभिनेत्री विद्या बालन"
   },
   {
     "channel": "indraprastha",
@@ -1260,6 +1270,16 @@
     "title": "छायागीत (ANNOUNCER CHOICE PROGM)"
   },
   {
+    "channel": "fm rainbow",
+    "time": "10:00 PM",
+    "title": "News Headlines in English (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "10:02 PM",
+    "title": "WESTERN MUSIC (Weekender)"
+  },
+  {
     "channel": "indraprastha",
     "time": "10:05 PM",
     "title": "NEWS IN ENGLISH"
@@ -1272,7 +1292,7 @@
   {
     "channel": "indraprastha",
     "time": "10:10 PM",
-    "title": "GULDASTA - GHAZAL BY KASHIF AHMED"
+    "title": "MAATI KE RANG - Prachi - Gadwali Geet"
   },
   {
     "channel": "fm gold",
@@ -1287,12 +1307,12 @@
   {
     "channel": "indraprastha",
     "time": "10:30 PM",
-    "title": "हिंदुस्तानी शास्त्रीय संगीत - VOCAL: SARITA PATHAK YAJURVEDI - RAAG MIYA MALHAAR"
+    "title": "राग रंजन - हिन्दुस्तानी शास्त्रीय संगीत - GUITAR BY NEEL RANJAN MUKHARJEE - RAAG CHANDRAKAUNS"
   },
   {
     "channel": "fm gold",
     "time": "10:30 PM",
-    "title": "\"2026 YAADON KA REPLAY\""
+    "title": "हरसिंगार - (COMPERED PROGRAMME WITH ROMANTIC FILM SONGS)"
   },
   {
     "channel": "vividh bharati",
@@ -1315,6 +1335,16 @@
     "title": "मनचाहे गीत (LISTENERS CHOICE SONGS THROUGH LETTER) (Repeat of 11.00 am progm)"
   },
   {
+    "channel": "fm rainbow",
+    "time": "11:00 PM",
+    "title": "हिन्दी मे मुख्य समाचार (News headline to be read live by AOD)"
+  },
+  {
+    "channel": "fm rainbow",
+    "time": "11:02 PM",
+    "title": "RANGE-MEHFIL (Ghazal based program)"
+  },
+  {
     "channel": "indraprastha",
     "time": "11:05 PM",
     "title": "NEWS IN ENGLISH"
@@ -1327,7 +1357,7 @@
   {
     "channel": "indraprastha",
     "time": "11:10 PM",
-    "title": "फिल्म संगीत - आप की फरमाइश"
+    "title": "आपकी फरमाइश"
   },
   {
     "channel": "fm gold",
@@ -1342,6 +1372,6 @@
   {
     "channel": "fm gold",
     "time": "11:50 PM",
-    "title": "\"PRERNA 2026\""
+    "title": "GEET MERE MANMEET - (NONSTOP EVERGREEN OLD FILM HITS FROM GOLDENERA)"
   }
 ]
