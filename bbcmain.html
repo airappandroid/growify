@@ -503,19 +503,31 @@ function getUKDateTime() {
 const EVENTS_CONFIG = [
     {
         sport: "CRICKET",
-        program: "Big Bash League 2026",
-        title: "Adelaide Strikers v Melbourne Stars",
-        timeDisplay: "8:15 AM",
-        dateDisplay: "31 DEC",
-        year: 2026,
-        month: 12,
-        day: 31,
-        startMin: 495, // 08:15 AM UK (01:45 PM IST)
-        endMin: 765    // 12:45 PM UK (06:15 PM IST)
+        program: "Big Bash League (2026)",
+        title: "Brisbane Heat v Hobart Hurricanes (Live commentary)",
+        timeDisplay: "8:00 AM",
+        dateDisplay: "1 JAN",
+        year: 2027,
+        month: 1,
+        day: 1,
+        startMin: 480, // 08:00 AM UK
+        endMin: 750    // 12:30 PM UK
+    },
+    {
+        sport: "RUGBY UNION",
+        program: "Rugby Union (2026–27)",
+        title: "Gloucester v Bristol Bears (Live commentary in the PREM)",
+        timeDisplay: "7:40 PM",
+        dateDisplay: "1 JAN",
+        year: 2027,
+        month: 1,
+        day: 1,
+        startMin: 1180, // 07:40 PM UK
+        endMin: 1360  // 10:40 PM UK
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff9dcee09946f77bd54c";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff8acee09946f77bd53d";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
@@ -582,7 +594,7 @@ function updateBannerUI() {
 
     for (const ev of EVENTS_CONFIG) {
         const isToday = ev.year === uk.year && ev.month === uk.month && ev.day === uk.day;
-        const isDayAfter = ev.year === uk.year && ev.month === uk.month && ev.day === uk.day - 1;
+        const isDayAfter = ev.year === uk.year && ev.month === uk.month && uk.day === ev.day + 1;
         const isFuture = ev.year > uk.year ||
             (ev.year === uk.year && (ev.month > uk.month || (ev.month === uk.month && ev.day > uk.day)));
 
