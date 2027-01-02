@@ -499,35 +499,59 @@ function getUKDateTime() {
     return { year, month, day, minutesNow: hour * 60 + minute };
 }
 
-// BBC Radio 5 Sports Extra Schedule (UK Time)
+// BBC Radio 5 Sports Extra Schedule (UK Time) - 2 JAN 2027
 const EVENTS_CONFIG = [
     {
         sport: "CRICKET",
-        program: "Big Bash League (2026)",
-        title: "Brisbane Heat v Hobart Hurricanes (Live commentary)",
-        timeDisplay: "8:00 AM",
-        dateDisplay: "1 JAN",
+        program: "Big Bash League",
+        title: "Sydney Thunder v Perth Scorchers (Live commentary)",
+        timeDisplay: "7:30 AM",
+        dateDisplay: "2 JAN",
         year: 2027,
         month: 1,
-        day: 1,
-        startMin: 480, // 08:00 AM UK
-        endMin: 750    // 12:30 PM UK
+        day: 2,
+        startMin: 450,  // 07:30 AM UK
+        endMin: 710     // 11:50 AM UK
+    },
+    {
+        sport: "FOOTBALL",
+        program: "Sportsound: Scottish Premiership",
+        title: "Dundee v Dundee United (Live football commentary)",
+        timeDisplay: "12:00 PM",
+        dateDisplay: "2 JAN",
+        year: 2027,
+        month: 1,
+        day: 2,
+        startMin: 720,  // 12:00 PM UK
+        endMin: 860     // 02:20 PM UK
+    },
+    {
+        sport: "FOOTBALL",
+        program: "Premier League Football (2026–27)",
+        title: "Liverpool v Coventry City (Live football commentary)",
+        timeDisplay: "2:30 PM",
+        dateDisplay: "2 JAN",
+        year: 2027,
+        month: 1,
+        day: 2,
+        startMin: 870,  // 02:30 PM UK
+        endMin: 1010    // 04:50 PM UK
     },
     {
         sport: "RUGBY UNION",
         program: "Rugby Union (2026–27)",
-        title: "Gloucester v Bristol Bears (Live commentary in the PREM)",
-        timeDisplay: "7:40 PM",
-        dateDisplay: "1 JAN",
+        title: "Leicester Tigers v Exeter Chiefs (Live commentary in the PREM)",
+        timeDisplay: "5:00 PM",
+        dateDisplay: "2 JAN",
         year: 2027,
         month: 1,
-        day: 1,
-        startMin: 1180, // 07:40 PM UK
-        endMin: 1360  // 10:40 PM UK
+        day: 2,
+        startMin: 1020, // 05:00 PM UK
+        endMin: 1200    // 08:00 PM UK
     }
 ];
 
-const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff8acee09946f77bd53d";
+const CRIC_API_ENDPOINT = "https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff9fcee09946f77bd54d";
 
 function formatInningScore(teamObj, prefix) {
     if (!teamObj) return "";
