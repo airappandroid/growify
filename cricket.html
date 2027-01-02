@@ -97,7 +97,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   </div>
   <div class="match-switch" role="group" aria-label="Select match">
     <button type="button" id="matchSABANG" class="active" aria-pressed="true">🇮🇳 India vs Sri Lanka (3rd T20I)</button>
-    <button type="button" id="matchBRHHBH" aria-pressed="false">🏏 Brisbane Heat vs Hobart Hurricanes (20th)</button>
+    <button type="button" id="matchSTHPS" aria-pressed="false">🏏 Sydney Thunder vs Perth Scorchers (21st)</button>
   </div>
 </header>
 
@@ -133,7 +133,7 @@ For privacy questions, contact the app developer: aminurmarch4@gmail.com</p>
 (function(){
 'use strict';
 
-const BBL_20TH_START_MS = Date.parse('2027-01-01T13:45:00+05:30'); // 1 Jan 2027, 1:45 PM IST
+const BBL_21ST_START_MS = Date.parse('2027-01-02T13:45:00+05:30'); // 2 Jan 2027, 1:45 PM IST
 const IND_SL_3RD_T20I_START_MS = Date.parse('2026-12-27T19:00:00+05:30');
 
 const MATCHES={
@@ -146,14 +146,14 @@ const MATCHES={
     fallback:'INDIA vs SRI LANKA · 3rd T20I · 27 DEC, 7:00 PM IST',
     startTimeMs: IND_SL_3RD_T20I_START_MS
   },
-  brhhbh:{
-    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff8acee09946f77bd53d',
-    id:'6a92ff8acee09946f77bd53d',
-    name:'Brisbane Heat vs Hobart Hurricanes, 20th Match',
-    team1:{flag:'🏏',name:'Brisbane Heat',code:'HEA'},
-    team2:{flag:'🏏',name:'Hobart Hurricanes',code:'HUR'},
-    fallback:'BRISBANE HEAT vs HOBART HURRICANES · 20th Match · 1 JAN, 1:45 PM IST',
-    startTimeMs: BBL_20TH_START_MS
+  sthps:{
+    url:'https://cricvoice.aminurmarch.workers.dev/?matchId=6a92ff9fcee09946f77bd54d',
+    id:'6a92ff9fcee09946f77bd54d',
+    name:'Sydney Thunder vs Perth Scorchers, 21st Match',
+    team1:{flag:'🏏',name:'Sydney Thunder',code:'THU'},
+    team2:{flag:'🏏',name:'Perth Scorchers',code:'PER'},
+    fallback:'SYDNEY THUNDER vs PERTH SCORCHERS · 21st Match · 2 JAN, 1:45 PM IST',
+    startTimeMs: BBL_21ST_START_MS
   }
 };
 const REFRESH_MS=2 * 60 * 1000;
@@ -235,9 +235,9 @@ function selectMatch(key){
   currentMatch=next;hasData=false;currentMatchIsActiveOrDone=false;lastStartTransitionTriggered=false;
   if(controller)controller.abort();
   controller=null;busy=false;
-  $('matchBRHHBH').classList.toggle('active',key==='brhhbh');
+  $('matchSTHPS').classList.toggle('active',key==='sthps');
   $('matchSABANG').classList.toggle('active',key==='sabang');
-  $('matchBRHHBH').setAttribute('aria-pressed',String(key==='brhhbh'));
+  $('matchSTHPS').setAttribute('aria-pressed',String(key==='sthps'));
   $('matchSABANG').setAttribute('aria-pressed',String(key==='sabang'));
   syncMatchAudioButton();
   if(currentMatch.forceDraw){
@@ -259,7 +259,7 @@ function selectMatch(key){
   $('scorecardBtn').textContent='Full Scorecard →';
   update();
 }
-$('matchBRHHBH').onclick=()=>selectMatch('brhhbh');
+$('matchSTHPS').onclick=()=>selectMatch('sthps');
 $('matchSABANG').onclick=()=>selectMatch('sabang');
 
 $('scorecardBtn').onclick=()=>{location.href=currentMatch===MATCHES.sabang?'go:card1':'go:card';};
